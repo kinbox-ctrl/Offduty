@@ -196,7 +196,7 @@ em { font-style: italic; color: var(--orange); font-weight: 300; }
 .moment:hover::before { transform: scale(1.06); }
 .moment > * { position: relative; z-index: 1; }
 .moment__time { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .2em; padding: 8px 14px; border-radius: 99px; background: var(--orange); color: var(--black); }
-.moment h4 { font-family: var(--serif); font-weight: 300; font-size: 36px; margin: 0 0 6px; }
+.moment h4 { font-family: var(--serif); font-weight: 300; font-size: 36px; line-height: 1.1; margin: 0 0 8px; }
 .moment p { margin: 0; color: var(--muted); }
 
 /* ---------- destinations ---------- */
@@ -326,4 +326,88 @@ em { font-style: italic; color: var(--orange); font-weight: 300; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
+}
+
+/* =====================================================
+   MOTION LAYER
+   ===================================================== */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--orange); z-index: 60; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* cursor */
+.cursor { position: fixed; top: 0; left: 0; z-index: 200; pointer-events: none; width: 0; height: 0; opacity: 0; transition: opacity .3s; mix-blend-mode: difference; }
+.cursor.on { opacity: 1; }
+.cursor span { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #fff; transition: scale .45s var(--ease), background .3s; }
+.cursor.hover span { scale: 1.9; background: #fff; }
+.cursor.down span { scale: .7; }
+
+/* destination hover preview */
+.dest-preview { position: fixed; top: 0; left: 0; z-index: 30; width: 260px; height: 340px; margin: -170px 0 0 28px; border-radius: 18px; background: center/cover no-repeat var(--char); pointer-events: none; opacity: 0; scale: .7; rotate: -4deg; transition: opacity .4s, scale .6s var(--ease), rotate .6s var(--ease); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.dest-preview.on { opacity: 1; scale: 1; rotate: 3deg; }
+
+/* hero slideshow */
+.hero__slides { position: absolute; inset: -6% 0; will-change: translate; }
+.hero__slide { position: absolute; inset: 0; background: var(--img) center/cover no-repeat, #1a1410; opacity: 0; transition: opacity 1.8s ease; }
+.hero__slide.active { opacity: 1; animation: kenburns 6.2s ease-out forwards; }
+@keyframes kenburns { from { transform: scale(1.18); } to { transform: scale(1); } }
+.hero__shade { position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.15) 35%, rgba(10,10,10,.6) 72%, var(--black) 100%),
+  radial-gradient(120% 70% at 80% 20%, rgba(255,90,31,.22), transparent 60%); }
+.hero__dots { position: absolute; left: var(--pad); bottom: 34px; display: flex; gap: 20px; z-index: 2; }
+.hero__dot { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .2em; color: var(--muted); padding: 8px 0; transition: color .4s; }
+.hero__dot.active { color: var(--white); }
+.hero__dot i { display: block; width: 24px; height: 1px; background: var(--line-strong); position: relative; overflow: hidden; transition: width .6s var(--ease); }
+.hero__dot.active i { width: 64px; }
+.hero__dot i::after { content: ''; position: absolute; inset: 0; background: var(--orange); transform: scaleX(0); transform-origin: left; }
+.hero__dot.active i::after { animation: dotfill 6s linear forwards; }
+@keyframes dotfill { to { transform: scaleX(1); } }
+
+/* split-line headings */
+.ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.ln__in { display: block; transform: translateY(108%) rotate(3deg); transform-origin: left bottom; transition: transform 1.25s var(--ease); }
+.lines.in .ln__in { transform: none; }
+
+/* image wipe + parallax */
+.wipe { clip-path: inset(100% 0 0 0 round 28px); transition: clip-path 1.5s var(--ease); }
+.wipe.in { clip-path: inset(0 0 0 0 round 28px); }
+.community__frame { aspect-ratio: 4/5; border-radius: 28px; overflow: hidden; }
+.community__frame .community__photo { aspect-ratio: auto; height: 100%; border-radius: 0; }
+[data-parallax] { scale: 1.16; will-change: translate; }
+.ticket__img, .ticket:hover .ticket__img { transform: none; }
+
+/* film: grows as you scroll into it */
+.film__frame { will-change: transform; transform-origin: center; }
+.film__overlay { will-change: transform; }
+
+/* marquee driven by scroll */
+.marquee.js .marquee__track { animation: none; will-change: transform; }
+
+/* magnetic buttons */
+.btn--solid, .btn--dark { transition: background .4s var(--ease), color .4s var(--ease), transform .4s var(--ease), translate .5s var(--ease); }
+
+/* card tilt */
+.card, .adv__item { transform-style: preserve-3d; }
+.cards, .adv { perspective: 1200px; }
+
+/* pinned horizontal experiences */
+.moment--cta { background: var(--orange); color: var(--black); }
+.moment--cta::before, .moment--cta::after { display: none; }
+.moment--cta .moment__time { background: var(--black); color: var(--white); }
+.moment--cta p { color: rgba(10,10,10,.7); margin-bottom: 22px; }
+.experiences.pinned { padding: 0; }
+.pinned .pin__sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: clip; padding-top: 64px; }
+.pinned .section-head { margin-bottom: 28px; }
+.pinned .section-head .lead { margin-bottom: 18px; }
+.pinned .display { font-size: clamp(40px, 5vw, 76px); margin-bottom: 18px; }
+.pinned .label { margin-bottom: 20px; }
+.pinned .moments { overflow: visible; cursor: default; scroll-snap-type: none; will-change: transform; }
+.pinned .moment { flex: 0 0 min(44vw, 600px); aspect-ratio: auto; height: min(50vh, 520px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ln__in { transform: none; }
+  .wipe { clip-path: none; }
+  .cursor, .dest-preview { display: none; }
+}
+@media (max-width: 860px) {
+  .hero__dots { bottom: 26px; }
+  .scroll-cue { display: none; }
 }

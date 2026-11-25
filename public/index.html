@@ -10,9 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=4">
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+  <div class="dest-preview" id="destPreview" aria-hidden="true"></div>
   <!-- Intro curtain -->
   <div class="intro" id="intro" aria-hidden="true">
     <div class="intro__word"><span>OFF</span><span class="intro__dot"></span><span>DUTY</span></div>
@@ -45,7 +48,12 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero__media" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/mountain.webp')"></div>
+      <div class="hero__slides" id="slides">
+        <div class="hero__slide active" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/mountain.webp')"></div>
+        <div class="hero__slide" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/destination.webp')"></div>
+        <div class="hero__slide" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/fire.webp')"></div>
+      </div>
+      <div class="hero__shade"></div>
       <div class="hero__grain"></div>
       <div class="hero__inner">
         <p class="eyebrow reveal">The Mountain Escape &nbsp;·&nbsp; Batch 001</p>
@@ -63,6 +71,11 @@
         <div><small>Origin</small><b>Delhi</b></div>
         <div><small>Altitude</small><b>2,050 m</b></div>
         <div><small>Duration</small><b>3N · 4D</b></div>
+      </div>
+      <div class="hero__dots" id="dots">
+        <button class="hero__dot active" aria-label="Slide 1">01<i></i></button>
+        <button class="hero__dot" aria-label="Slide 2">02<i></i></button>
+        <button class="hero__dot" aria-label="Slide 3">03<i></i></button>
       </div>
       <a href="#experience" class="scroll-cue" aria-label="Scroll"><span></span></a>
     </section>
@@ -92,7 +105,7 @@
 
     <!-- FILM -->
     <section class="film" id="film">
-      <div class="film__frame reveal" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/destination.webp')">
+      <div class="film__frame" id="filmFrame" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/destination.webp')">
         <div class="film__overlay">
           <p class="eyebrow">The Film</p>
           <h3 class="display display--md">Slow down.<br><em>Turn up.</em></h3>
@@ -112,7 +125,7 @@
           </div>
 
           <article class="ticket reveal">
-            <div class="ticket__img" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/stay.webp')" role="img" aria-label="Illustrative mountain lodge with panoramic windows"></div>
+            <div class="ticket__img" data-parallax style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/stay.webp')" role="img" aria-label="Illustrative mountain lodge with panoramic windows"></div>
             <div class="ticket__body">
               <p class="eyebrow eyebrow--orange">Illustrative itinerary</p>
               <h3 class="ticket__title">The Manali Escape</h3>
@@ -164,6 +177,7 @@
 
     <!-- EXPERIENCES -->
     <section class="section experiences" id="experiences">
+      <div class="pin__sticky">
       <div class="container">
         <div class="section-head">
           <div>
@@ -190,6 +204,11 @@
           <span class="moment__time">22:00</span>
           <div><h4>After dark</h4><p>Bonfire, live music or a DJ set.</p></div>
         </article>
+        <article class="moment moment--cta">
+          <span class="moment__time">Next</span>
+          <div><h4>Your turn.</h4><p>Be first to hear when the getaway opens.</p><button class="btn btn--dark" data-join>Join the community <span class="arrow">→</span></button></div>
+        </article>
+      </div>
       </div>
     </section>
 
@@ -205,13 +224,13 @@
         </div>
 
         <ul class="dest-list">
-          <li class="reveal"><span class="idx">01</span><span class="name">Manali</span><span class="tag">Kullu Valley</span><span class="status status--live">First up</span></li>
-          <li class="reveal"><span class="idx">02</span><span class="name">Kasol</span><span class="tag">Parvati Valley</span><span class="status">Scouting</span></li>
-          <li class="reveal"><span class="idx">03</span><span class="name">Jibhi</span><span class="tag">Banjar</span><span class="status">Scouting</span></li>
-          <li class="reveal"><span class="idx">04</span><span class="name">Tirthan Valley</span><span class="tag">Great Himalayan NP</span><span class="status">Scouting</span></li>
-          <li class="reveal"><span class="idx">05</span><span class="name">Sissu</span><span class="tag">Lahaul</span><span class="status">Scouting</span></li>
-          <li class="reveal"><span class="idx">06</span><span class="name">McLeodganj</span><span class="tag">Dharamshala</span><span class="status">Scouting</span></li>
-          <li class="reveal"><span class="idx">07</span><span class="name">Shimla</span><span class="tag">The Queen of Hills</span><span class="status">Scouting</span></li>
+          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/mountain.webp"><span class="idx">01</span><span class="name">Manali</span><span class="tag">Kullu Valley</span><span class="status status--live">First up</span></li>
+          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/destination.webp"><span class="idx">02</span><span class="name">Kasol</span><span class="tag">Parvati Valley</span><span class="status">Scouting</span></li>
+          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/stay.webp"><span class="idx">03</span><span class="name">Jibhi</span><span class="tag">Banjar</span><span class="status">Scouting</span></li>
+          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/fire.webp"><span class="idx">04</span><span class="name">Tirthan Valley</span><span class="tag">Great Himalayan NP</span><span class="status">Scouting</span></li>
+          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/mountain.webp"><span class="idx">05</span><span class="name">Sissu</span><span class="tag">Lahaul</span><span class="status">Scouting</span></li>
+          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/destination.webp"><span class="idx">06</span><span class="name">McLeodganj</span><span class="tag">Dharamshala</span><span class="status">Scouting</span></li>
+          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/stay.webp"><span class="idx">07</span><span class="name">Shimla</span><span class="tag">The Queen of Hills</span><span class="status">Scouting</span></li>
         </ul>
 
         <div class="build reveal">
@@ -236,8 +255,8 @@
     <!-- COMMUNITY -->
     <section class="section community" id="community">
       <div class="container split split--reverse">
-        <figure class="community__img reveal">
-          <div class="community__photo" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/fire.webp')" role="img" aria-label="Illustrative scene of friends gathered around a mountain bonfire"></div>
+        <figure class="community__img">
+          <div class="community__frame wipe"><div class="community__photo" data-parallax style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/fire.webp')" role="img" aria-label="Illustrative scene of friends gathered around a mountain bonfire"></div></div>
           <figcaption>Destination and experience imagery is illustrative.</figcaption>
         </figure>
         <div>
@@ -350,6 +369,6 @@
     </div>
   </div>
 
-  <script src="/app.js" defer></script>
+  <script src="/app.js?v=4" defer></script>
 </body>
 </html>
