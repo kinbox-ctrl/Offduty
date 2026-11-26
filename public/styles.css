@@ -411,3 +411,44 @@ em { font-style: italic; color: var(--orange); font-weight: 300; }
   .hero__dots { bottom: 26px; }
   .scroll-cue { display: none; }
 }
+
+/* =====================================================
+   PACKAGE DIAGRAM (hub + spine + 4 inclusions)
+   ===================================================== */
+.pack { max-width: 1040px; margin: 0 auto; padding: clamp(16px, 3vw, 44px); border: 1px solid var(--line); border-radius: 32px;
+  background: radial-gradient(70% 45% at 50% 0%, rgba(255,90,31,.16), transparent 70%), var(--ink); }
+.pack__hub { position: relative; z-index: 1; width: min(440px, 100%); margin: 0 auto; padding: 30px 24px 26px; text-align: center; border-radius: 22px;
+  border: 1px solid rgba(255,90,31,.55); background: linear-gradient(180deg, rgba(255,90,31,.14), rgba(255,90,31,.03)), var(--black);
+  box-shadow: 0 0 60px rgba(255,90,31,.14), inset 0 0 30px rgba(255,90,31,.06); animation: hubGlow 4.5s ease-in-out infinite; }
+.pack__hub .brand { font-size: 17px; }
+.pack__hub h4 { font-family: var(--serif); font-weight: 300; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; margin: 10px 0 6px; }
+.pack__hub p { margin: 0; color: var(--orange); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; }
+@keyframes hubGlow { 0%, 12%, 100% { box-shadow: 0 0 80px rgba(255,90,31,.3), inset 0 0 30px rgba(255,90,31,.1); } 40%, 80% { box-shadow: 0 0 40px rgba(255,90,31,.08), inset 0 0 30px rgba(255,90,31,.04); } }
+
+.pack .cards { position: relative; grid-template-columns: 1fr 1fr; gap: 20px clamp(40px, 7vw, 88px); border: 0; padding-top: 44px; }
+.pack__spine { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: 1px dashed rgba(255,90,31,.5); }
+.pack__spine i { position: absolute; left: 0; top: 0; translate: -50% -50%; font-style: normal; font-size: 20px; line-height: 1; color: var(--orange-2);
+  text-shadow: 0 0 12px var(--orange), 0 0 28px var(--orange), 0 0 4px #fff; animation: spark 4.5s cubic-bezier(.5,0,.5,1) infinite; }
+@keyframes spark { 0% { top: 0; opacity: 0; scale: .4; } 8% { opacity: 1; scale: 1; } 90% { opacity: 1; scale: 1; } 100% { top: 100%; opacity: 0; scale: .4; } }
+
+.pack .card { border: 1px solid var(--line); border-radius: 20px; overflow: visible; background: var(--black); padding: 32px 28px 34px; animation: rowPulse 4.5s ease-in-out infinite; }
+.pack .card:nth-of-type(n+3) { animation-name: rowPulse2; }
+.pack .card::after { left: 20px; right: 20px; width: auto; }
+/* connector stub from each card to the spine */
+.pack .card::before { content: ''; position: absolute; top: 50%; width: clamp(20px, 3.5vw, 44px); border-top: 1px dashed rgba(255,90,31,.5); }
+.pack .card:nth-of-type(odd)::before { left: 100%; }
+.pack .card:nth-of-type(even)::before { right: 100%; }
+.pack .card .card__icon { margin-bottom: 36px; }
+@keyframes rowPulse { 0%, 22%, 48%, 100% { border-color: var(--line); box-shadow: none; } 33% { border-color: rgba(255,90,31,.8); box-shadow: 0 0 36px rgba(255,90,31,.16); } }
+@keyframes rowPulse2 { 0%, 56%, 84%, 100% { border-color: var(--line); box-shadow: none; } 70% { border-color: rgba(255,90,31,.8); box-shadow: 0 0 36px rgba(255,90,31,.16); } }
+
+@media (max-width: 560px) {
+  .pack { border-radius: 24px; }
+  .pack .cards { grid-template-columns: 1fr 1fr; gap: 12px 24px; padding-top: 30px; }
+  .pack .card { padding: 18px 14px 20px; border-radius: 16px; }
+  .pack .card::before { width: 12px; }
+  .pack .card .card__icon { width: 30px; height: 30px; margin-bottom: 16px; }
+  .pack .card h4 { font-size: 17px; }
+  .pack .card p { font-size: 13px; line-height: 1.5; }
+  .pack .card__num { top: 14px; right: 14px; font-size: 13px; }
+}
