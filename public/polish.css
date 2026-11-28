@@ -186,3 +186,8 @@ main.arriving{animation:arrive 1.1s cubic-bezier(.2,.7,.1,1)}
   #destinations .itinerary-card .itinerary-stats div{padding:.3rem .45rem}
   #destinations .itinerary-card .itinerary-stats dd{font-size:.7rem}
 }
+
+/* intro: the orbiting star passes behind the badge circles, not over them */
+.opening-orbit::after{z-index:0}
+.opening-badges{z-index:1}
+.opening-badges li{background:#181818}
