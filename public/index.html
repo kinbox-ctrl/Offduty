@@ -1,382 +1,376 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OFF DUTY | The Mountain Escape</title>
-  <meta name="description" content="OFF DUTY — curated mountain getaways in the Himalayas. Stays, travel, music and good company in one package.">
-  <meta name="theme-color" content="#0a0a0a">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0a0a'/><path d='M12 46 L28 22 L36 34 L42 26 L54 46 Z' fill='%23ff5a1f'/></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Curated escapes by OFF DUTY. Mountain stays, good food, live music and the people you’ll remember the trip with.">
+<title>OFF DUTY | The Mountain Escape</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="polish.css?v=2">
+<link rel="preload" as="image" href="himalayan-intro.webp" fetchpriority="high">
+<link rel="preload" as="image" href="montage-camping-portrait-native.webp" media="(orientation: portrait)">
+<link rel="preload" as="image" href="montage-camping-landscape-native.webp" media="(orientation: landscape)">
+<link rel="preload" as="image" href="destination-river.webp">
+<script src="app.js" defer></script>
+<script src="destinations.js" defer></script>
+<script src="explore.js?v=2" defer></script>
+<script src="polish.js?v=1" defer></script>
 </head>
 <body>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
-  <div class="dest-preview" id="destPreview" aria-hidden="true"></div>
-  <!-- Intro curtain -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro__word"><span>OFF</span><span class="intro__dot"></span><span>DUTY</span></div>
-    <div class="intro__bar"><i></i></div>
+<section id="opening" class="opening" aria-labelledby="opening-title">
+  <header class="opening-bar"><img src="logo.webp" alt="OFF DUTY"><button id="skip" class="skip">Skip intro</button></header>
+  <div class="intro-copy">
+    <h1 id="opening-title">Go <em>Off Duty.</em></h1>
+    <p>Take a break. Make memories.</p>
+    <div class="opening-orbit">
+      <button class="enter" id="enter">READY TO GO OFF DUTY?</button>
+      <ul class="opening-badges" aria-label="OFF DUTY getaway experiences">
+      <li style="--badge-x:50.0000%;--badge-y:0.0000%;--badge-i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-7 10 7M5 9v12h14V9M10 21v-7h4v7"/></svg><span>Premium Stays</span></li>
+      <li style="--badge-x:89.0916%;--badge-y:18.8255%;--badge-i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M3 11h18M6 18v2m12-2v2M7 15h1m8 0h1"/></svg><span>Luxury Travel</span></li>
+      <li style="--badge-x:98.7464%;--badge-y:61.1260%;--badge-i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M3 4v7m2-7v7m-2 0h2m-1 0v9m16-16v16m0-16c-2 1-3 4-3 7h3"/></svg><span>Curated Meals</span></li>
+      <li style="--badge-x:71.6942%;--badge-y:95.0484%;--badge-i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/></svg><span>DJ Nights</span></li>
+      <li style="--badge-x:28.3058%;--badge-y:95.0484%;--badge-i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11v1a6 6 0 0 0 12 0v-1m-6 7v4m-3 0h6"/></svg><span>Live Music</span></li>
+      <li style="--badge-x:1.2536%;--badge-y:61.1260%;--badge-i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-9 10-9-10zm9 10v6m-4 0h8M7 8h10"/></svg><span>Snacks &amp; Drinks</span></li>
+      <li class="opening-games-badge" style="--badge-x:10.9084%;--badge-y:18.8255%;--badge-i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></svg><span>Games &amp;<br>Entertainment</span></li>
+      </ul>
+    </div>
   </div>
-
-  <!-- Header -->
-  <header class="nav" id="nav">
-    <a href="#top" class="brand" aria-label="OFF DUTY home">OFF<span>.</span>DUTY</a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#film">The Film</a>
-      <a href="#getaway">The Getaway</a>
-      <a href="#experiences">Experiences</a>
-      <a href="#destinations">Destinations</a>
-      <a href="#community">Community</a>
-    </nav>
-    <button class="btn btn--sm btn--line nav__cta" data-join>Join the community</button>
-    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-  </header>
-
-  <div class="menu" id="menu">
+</section>
+<section id="mountain-intro" class="mountain-intro" aria-label="Himalayan introduction" tabindex="-1" hidden>
+  <img src="himalayan-intro.webp" alt="" fetchpriority="high">
+  <picture class="intro-camp">
+    <source media="(orientation: portrait)" srcset="montage-camping-portrait-native.webp">
+    <img src="montage-camping-landscape-native.webp" alt="">
+  </picture>
+  <picture class="intro-river">
+    <img src="destination-river.webp" alt="">
+  </picture>
+  <button id="skip-film" class="skip">Skip intro</button>
+</section>
+<main id="experience" hidden>
+  <header class="top"><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><button class="skip" id="replay">Replay intro</button></header>
+  <section class="destination slide" id="film" aria-label="OFF DUTY experience film">
+    <video id="experience-film" src="experience.mp4" muted loop playsinline preload="auto" poster="film-cover.webp" aria-hidden="true"></video>
+    <div class="film-content">
+      <p class="eyebrow">THE OFF DUTY EXPERIENCE</p>
+      <h1 tabindex="-1" id="reveal">Leave the routine <em>behind.</em></h1>
+      <p class="destination-copy">Wake up in the hills, catch sunset by the sea, and stay out for the music. OFF DUTY brings the stay, the plans, and the people together.</p>
+      <div class="film-actions">
+        <a class="enter" href="#getaway">Explore the Getaway</a>
+        <button class="experience-link" data-open-join type="button">Join Our Community</button>
+      </div>
+    </div>
+  </section>
+  <nav class="slide-nav" aria-label="Explore OFF DUTY">
     <a href="#film">The Film</a>
     <a href="#getaway">The Getaway</a>
-    <a href="#experiences">Experiences</a>
+    <a href="#categories">Experiences</a>
+    <a href="#explore">Step Inside</a>
     <a href="#destinations">Destinations</a>
     <a href="#community">Community</a>
-    <button class="btn btn--solid" data-join>Join the community</button>
-  </div>
-
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero__slides" id="slides">
-        <div class="hero__slide active" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/mountain.webp')"></div>
-        <div class="hero__slide" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/destination.webp')"></div>
-        <div class="hero__slide" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/fire.webp')"></div>
+  </nav>
+  <section class="slide getaway" id="getaway" aria-labelledby="getaway-title">
+    <header class="slide-heading">
+      <p class="eyebrow">THE OFF DUTY GETAWAY</p>
+      <h2 id="getaway-title">One package.<br><em>The complete getaway.</em></h2>
+      <p>From the first pickup to the last breakfast, we bring the trip together with local hospitality partners.</p>
+    </header>
+    <div class="destination-deck package-deck" role="region" aria-label="What’s in the getaway?">
+      <div class="destination-stack package-stack" aria-live="polite" aria-atomic="true">
+        <article class="destination-card package-card" data-position="front">
+          <img src="montage-coach-portrait.webp" alt="" loading="lazy" decoding="async">
+          <div><h3>Travel &amp; Sightseeing</h3><p>Luxury coach journeys, mountain roads, and local discoveries.</p></div>
+        </article>
+        <article class="destination-card package-card" data-position="next" aria-hidden="true">
+          <img src="film-cover.webp" alt="" loading="lazy" decoding="async">
+          <div><h3>Premium Stays &amp; Meals</h3><p>Mountain-view rooms, curated meals, and shared tables.</p></div>
+        </article>
+        <article class="destination-card package-card" data-position="rear" aria-hidden="true">
+          <img src="montage-party-portrait-native.webp" alt="" loading="lazy" decoding="async">
+          <div><h3>Entertainment &amp; Activities</h3><p>DJ nights, live music, bonfires, and group games.</p></div>
+        </article>
+        <article class="destination-card package-card" data-position="previous" aria-hidden="true">
+          <img src="journey-summit.webp" alt="" loading="lazy" decoding="async">
+          <div><h3>People &amp; Memories</h3><p>Meet your travel crew and share moments worth keeping.</p></div>
+        </article>
       </div>
-      <div class="hero__shade"></div>
-      <div class="hero__grain"></div>
-      <div class="hero__inner">
-        <p class="eyebrow reveal">The Mountain Escape &nbsp;·&nbsp; Batch 001</p>
-        <h1 class="hero__title">
-          <span class="line"><span>Go</span></span>
-          <span class="line"><em>Off Duty.</em></span>
-        </h1>
-        <p class="hero__sub reveal">Take a break. Make memories.</p>
-        <div class="hero__ctas reveal">
-          <button class="btn btn--solid" data-join>Ready to go Off Duty? <span class="arrow">→</span></button>
-          <a href="#getaway" class="btn btn--ghost">Explore the getaway</a>
-        </div>
-      </div>
-      <div class="hero__meta">
-        <div><small>Origin</small><b>Delhi</b></div>
-        <div><small>Altitude</small><b>2,050 m</b></div>
-        <div><small>Duration</small><b>3N · 4D</b></div>
-      </div>
-      <div class="hero__dots" id="dots">
-        <button class="hero__dot active" aria-label="Slide 1">01<i></i></button>
-        <button class="hero__dot" aria-label="Slide 2">02<i></i></button>
-        <button class="hero__dot" aria-label="Slide 3">03<i></i></button>
-      </div>
-      <a href="#experience" class="scroll-cue" aria-label="Scroll"><span></span></a>
-    </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Manali</span><i>✦</i><span>Kasol</span><i>✦</i><span>Jibhi</span><i>✦</i><span>Tirthan Valley</span><i>✦</i><span>Sissu</span><i>✦</i><span>McLeodganj</span><i>✦</i><span>Shimla</span><i>✦</i>
-        <span>Manali</span><i>✦</i><span>Kasol</span><i>✦</i><span>Jibhi</span><i>✦</i><span>Tirthan Valley</span><i>✦</i><span>Sissu</span><i>✦</i><span>McLeodganj</span><i>✦</i><span>Shimla</span><i>✦</i>
+      <div class="destination-controls">
+        <button type="button" class="skip" data-destination-step="-1">Previous</button>
+        <span class="destination-count" aria-hidden="true">1 / 4</span>
+        <button type="button" class="skip" data-destination-step="1">Next</button>
+        <button type="button" class="skip destination-autoplay" hidden>Pause rotation</button>
       </div>
     </div>
+    <p class="package-note">Inclusions vary by destination and package.</p>
+  </section>
+  <section class="slide experiences" id="categories" aria-labelledby="categories-title">
+    <header class="slide-heading">
+      <p class="eyebrow">THE EXPERIENCES</p>
+      <h2 id="categories-title">Slow mornings.<br><em>Late nights.</em></h2>
+      <p class="section-copy">Wake up somewhere beautiful, spend the day outdoors, and end the night with music, good company, or a seat by the fire.</p>
+    </header>
 
-    <!-- EXPERIENCE / MANIFESTO -->
-    <section class="section manifesto" id="experience">
-      <div class="container">
-        <p class="label reveal"><span>01</span> The Off Duty Experience</p>
-        <h2 class="display reveal">Out of office.<br><em>Into the hills.</em></h2>
-        <div class="manifesto__grid">
-          <p class="lead reveal">Wake up to the mountains. Stay out for the music. We'll take care of the journey in between.</p>
-          <div class="manifesto__ctas reveal">
-            <button class="btn btn--solid" data-join>Join our community</button>
-            <a class="link-arrow" href="#getaway">Explore the getaway <span>→</span></a>
+    <figure class="experience-lenses">
+      <figcaption>See the weekend <em>differently.</em></figcaption>
+      <div class="experience-frames" aria-hidden="true">
+        <div class="experience-lens experience-lens-left"></div>
+        <div class="experience-lens experience-lens-right"></div>
+      </div>
+    </figure>
+    <div class="cards" id="cards"></div>
+  </section>
+  <section class="slide explore" id="explore" aria-labelledby="explore-title">
+    <header class="slide-heading">
+      <p class="eyebrow">STEP INSIDE</p>
+      <h2 id="explore-title">Look around<br><em>before you go.</em></h2>
+      <p>Pick a place, then drag to turn your head. These are real, wide photographs, so you can stand there for a minute before you book anything.</p>
+    </header>
+    <div class="xp" id="xp">
+      <div class="xp-places" role="tablist" aria-label="Choose a place"></div>
+      <div class="xp-stage" tabindex="0" aria-label="Look-around view. Drag or use the arrow keys to look around.">
+        <canvas></canvas>
+        <div class="xp-hotspots"></div>
+        <div class="xp-top">
+          <div class="xp-title"><small></small><strong>Loading…</strong></div>
+          <div class="xp-tools">
+            <button type="button" class="xp-gyro" aria-pressed="false" hidden><span>Tilt to look</span></button>
+            <button type="button" data-zoom="0.8" aria-label="Zoom out">−</button>
+            <button type="button" data-zoom="1.25" aria-label="Zoom in">+</button>
+            <button type="button" class="xp-fullbtn" aria-pressed="false"><span>Full screen</span></button>
           </div>
+        </div>
+        <div class="xp-map" aria-hidden="true"><i></i></div>
+        <p class="xp-hint" aria-hidden="true"><i></i>Drag to look around</p>
+        <aside class="xp-card" hidden><button type="button" aria-label="Close">×</button><h3></h3><p></p></aside>
+        <div class="xp-loader" hidden><i></i></div>
+        <div class="xp-bottom">
+          <button type="button" class="xp-prev" aria-label="Previous view">‹</button>
+          <div class="xp-scenes" aria-label="Views of this place"></div>
+          <button type="button" class="xp-next" aria-label="Next view">›</button>
         </div>
       </div>
-    </section>
-
-    <!-- FILM -->
-    <section class="film" id="film">
-      <div class="film__frame" id="filmFrame" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/destination.webp')">
-        <div class="film__overlay">
-          <p class="eyebrow">The Film</p>
-          <h3 class="display display--md">Slow down.<br><em>Turn up.</em></h3>
-        </div>
-        <span class="film__tag">Imagery is illustrative</span>
-      </div>
-    </section>
-
-    <!-- GETAWAY -->
-    <section class="section getaway" id="getaway">
-      <div class="container">
-        <div class="split">
-          <div>
-            <p class="label reveal"><span>02</span> The Off Duty Getaway</p>
-            <h2 class="display reveal">One package.<br><em>The complete getaway.</em></h2>
-            <p class="lead reveal">From the first pickup to the last breakfast, we bring the trip together with local hospitality partners. Here's what that could look like in Manali.</p>
+      <p class="xp-credit"></p>
+    </div>
+  </section>
+  <section class="slide destinations" id="destinations" aria-labelledby="destinations-title">
+    <header class="slide-heading">
+      <p class="eyebrow">WHERE WE’RE HEADED</p>
+      <h2 id="destinations-title">The Himalayas<br><em>come first.</em></h2>
+      <p>We’re scouting mountain towns and working with local hospitality partners on the first OFF DUTY getaways.</p>
+    </header>
+    <div class="destination-deck" role="region" aria-label="Destinations we’re exploring">
+      <div class="destination-stack" aria-live="polite" aria-atomic="true">
+        <article class="destination-card itinerary-card" data-position="front">
+          <img class="itinerary-photo" src="stay.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
+            <h3>The Manali Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>03</dd></div>
+              <div><dt>Days</dt><dd>04</dd></div>
+              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+            <button type="button" class="skip itinerary-inside" data-xp-place="manali">Step inside</button>
           </div>
-
-          <article class="ticket reveal">
-            <div class="ticket__img" data-parallax style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/stay.webp')" role="img" aria-label="Illustrative mountain lodge with panoramic windows"></div>
-            <div class="ticket__body">
-              <p class="eyebrow eyebrow--orange">Illustrative itinerary</p>
-              <h3 class="ticket__title">The Manali Escape</h3>
-              <dl class="ticket__specs">
-                <div><dt>Nights</dt><dd>03</dd></div>
-                <div><dt>Days</dt><dd>04</dd></div>
-                <div><dt>Route</dt><dd>DEL ⇄ DEL</dd></div>
-              </dl>
-              <ol class="timeline">
-                <li><b>Day 01</b> Overnight departure from Delhi. Meet the crew.</li>
-                <li><b>Day 02</b> Check in, slow lunch, bonfire &amp; live set.</li>
-                <li><b>Day 03</b> Valley day out, café hopping, DJ night.</li>
-                <li><b>Day 04</b> Last breakfast with a view. Head home.</li>
-              </ol>
-            </div>
-          </article>
-        </div>
-
-        <h3 class="subhead reveal">What's in the getaway?</h3>
-        <div class="pack reveal">
-          <div class="pack__hub">
-            <span class="brand">OFF<span>.</span>DUTY</span>
-            <h4>One package</h4>
-            <p>The complete getaway</p>
-          </div>
-          <div class="cards">
-            <span class="pack__spine" aria-hidden="true"><i>✦</i></span>
-          <article class="card reveal">
-            <span class="card__num">01</span>
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 32h36M10 32l4-12h20l4 12M14 36a3 3 0 1 0 0 .1M34 36a3 3 0 1 0 0 .1M18 20v-6h12v6"/></svg>
-            <h4>Travel &amp; sightseeing</h4>
-            <p>Travel together, get around locally and make time for the views.</p>
-          </article>
-          <article class="card reveal">
-            <span class="card__num">02</span>
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40V22L24 8l18 14v18M18 40V28h12v12M6 40h36"/></svg>
-            <h4>Premium stays &amp; meals</h4>
-            <p>Stay at a handpicked hotel, resort or camp, with meals and snacks planned around your days.</p>
-          </article>
-          <article class="card reveal">
-            <span class="card__num">03</span>
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 36V12l22-4v24M18 36a5 5 0 1 1-5-5 5 5 0 0 1 5 5ZM40 32a5 5 0 1 1-5-5 5 5 0 0 1 5 5ZM18 18l22-4"/></svg>
-            <h4>Entertainment &amp; activities</h4>
-            <p>Spend the day outside, then come back for group games, live music or a DJ set.</p>
-          </article>
-          <article class="card reveal">
-            <span class="card__num">04</span>
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h8l3-5h10l3 5h8v22H8zM24 33a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"/></svg>
-            <h4>People &amp; memories</h4>
-            <p>Meet the people you'll share the trip with. Selected getaways include photo and video coverage.</p>
-          </article>
-          </div>
-        </div>
-        <p class="footnote reveal">* Inclusions vary by destination and package.</p>
-      </div>
-    </section>
-
-    <!-- EXPERIENCES -->
-    <section class="section experiences" id="experiences">
-      <div class="pin__sticky">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="label reveal"><span>03</span> The Experiences</p>
-            <h2 class="display reveal">Slow mornings.<br><em>Late nights.</em></h2>
-          </div>
-          <p class="lead reveal">Find a corner to unwind, get a game going or follow the music after dark.</p>
-        </div>
-      </div>
-      <div class="moments" id="moments">
-        <article class="moment" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/stay.webp')">
-          <span class="moment__time">07:00</span>
-          <div><h4>Slow mornings</h4><p>Chai, mist and nowhere to be.</p></div>
+          <template>
+          <ol class="itinerary-days">
+            <li><strong>Day 01</strong><p>Overnight departure from Delhi. Meet the crew.</p></li>
+            <li><strong>Day 02</strong><p>Check in, enjoy a slow lunch, then settle in for a bonfire and live set.</p></li>
+            <li><strong>Day 03</strong><p>Valley day out, café hopping, and a DJ night.</p></li>
+            <li><strong>Day 04</strong><p>One last breakfast with a view. Head home.</p></li>
+          </ol>
+          </template>
         </article>
-        <article class="moment" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/mountain.webp')">
-          <span class="moment__time">11:00</span>
-          <div><h4>Out in the valley</h4><p>Trails, rivers and long lunches.</p></div>
-        </article>
-        <article class="moment" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/destination.webp')">
-          <span class="moment__time">17:00</span>
-          <div><h4>Game hour</h4><p>Get a game going with new friends.</p></div>
-        </article>
-        <article class="moment" style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/fire.webp')">
-          <span class="moment__time">22:00</span>
-          <div><h4>After dark</h4><p>Bonfire, live music or a DJ set.</p></div>
-        </article>
-        <article class="moment moment--cta">
-          <span class="moment__time">Next</span>
-          <div><h4>Your turn.</h4><p>Be first to hear when the getaway opens.</p><button class="btn btn--dark" data-join>Join the community <span class="arrow">→</span></button></div>
-        </article>
-      </div>
-      </div>
-    </section>
-
-    <!-- DESTINATIONS -->
-    <section class="section destinations" id="destinations">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="label reveal"><span>04</span> Where we're headed</p>
-            <h2 class="display reveal">The Himalayas<br><em>come first.</em></h2>
+        <article class="destination-card itinerary-card" data-position="next" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination-town.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
+            <h3>The Shimla Retreat</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>03</dd></div>
+              <div><dt>Days</dt><dd>04</dd></div>
+              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+            <button type="button" class="skip itinerary-inside" data-xp-place="shimla">Step inside</button>
           </div>
-          <p class="lead reveal">We're scouting mountain towns and working with local hospitality partners on the first OFF DUTY getaways.</p>
-        </div>
-
-        <ul class="dest-list">
-          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/mountain.webp"><span class="idx">01</span><span class="name">Manali</span><span class="tag">Kullu Valley</span><span class="status status--live">First up</span></li>
-          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/destination.webp"><span class="idx">02</span><span class="name">Kasol</span><span class="tag">Parvati Valley</span><span class="status">Scouting</span></li>
-          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/stay.webp"><span class="idx">03</span><span class="name">Jibhi</span><span class="tag">Banjar</span><span class="status">Scouting</span></li>
-          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/fire.webp"><span class="idx">04</span><span class="name">Tirthan Valley</span><span class="tag">Great Himalayan NP</span><span class="status">Scouting</span></li>
-          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/mountain.webp"><span class="idx">05</span><span class="name">Sissu</span><span class="tag">Lahaul</span><span class="status">Scouting</span></li>
-          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/destination.webp"><span class="idx">06</span><span class="name">McLeodganj</span><span class="tag">Dharamshala</span><span class="status">Scouting</span></li>
-          <li class="reveal" data-img="https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/stay.webp"><span class="idx">07</span><span class="name">Shimla</span><span class="tag">The Queen of Hills</span><span class="status">Scouting</span></li>
-        </ul>
-
-        <div class="build reveal">
-          <p class="eyebrow eyebrow--orange">What we'd love to build</p>
-          <p class="build__text">Open-sky domes, treehouses and nature stays where you can spend the day outdoors and come back to good food and live music.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ADVANTAGE -->
-    <section class="section advantage">
-      <div class="container">
-        <p class="label reveal"><span>05</span> The Off Duty Promise</p>
-        <div class="adv">
-          <div class="adv__item reveal"><b>01</b><h4>One booking</h4><p>Travel, stays, meals and the fun stuff, planned together so you only have to show up.</p></div>
-          <div class="adv__item reveal"><b>02</b><h4>Local partners</h4><p>Hosts who know the valley, the shortcuts and the best table for sunset.</p></div>
-          <div class="adv__item reveal"><b>03</b><h4>Good company</h4><p>Small groups of people who came for the same reason you did.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMMUNITY -->
-    <section class="section community" id="community">
-      <div class="container split split--reverse">
-        <figure class="community__img">
-          <div class="community__frame wipe"><div class="community__photo" data-parallax style="--img:url('https://off-duty-mountain-escape.delicatewhale4.chatgpt.site/fire.webp')" role="img" aria-label="Illustrative scene of friends gathered around a mountain bonfire"></div></div>
-          <figcaption>Destination and experience imagery is illustrative.</figcaption>
-        </figure>
-        <div>
-          <p class="label reveal"><span>06</span> The Off Duty Community</p>
-          <h2 class="display reveal">Good trips.<br><em>Better company.</em></h2>
-          <p class="lead reveal">Come solo, bring your favourite person or get the group chat out of town. Join for trip updates and tell us where you'd go next.</p>
-          <div class="chips reveal">
-            <span>Group Getaways</span><span>Solo Travellers</span><span>Couples Getaways</span><span>Creators &amp; Influencers</span>
+          <template>
+          <ol class="itinerary-days">
+            <li><strong>Day 01</strong><p>Leave Delhi and meet the crew.</p></li>
+            <li><strong>Day 02</strong><p>Check in, then take an evening stroll around the Ridge.</p></li>
+            <li><strong>Day 03</strong><p>Spend the day among the pines, then return for dinner and live music.</p></li>
+            <li><strong>Day 04</strong><p>Slow breakfast before heading back to Delhi.</p></li>
+          </ol>
+          </template>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" data-side="right" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination-peaks.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
+            <h3>The Sissu Valley Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>03</dd></div>
+              <div><dt>Days</dt><dd>04</dd></div>
+              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+            <button type="button" class="skip itinerary-inside" data-xp-place="lahaul">Step inside</button>
           </div>
-          <button class="btn btn--solid reveal" data-join>Join our community <span class="arrow">→</span></button>
-        </div>
+          <template>
+          <ol class="itinerary-days">
+            <li><strong>Day 01</strong><p>Depart Delhi for the mountains.</p></li>
+            <li><strong>Day 02</strong><p>Check in around Manali and spend the evening by the fire.</p></li>
+            <li><strong>Day 03</strong><p>Take a scenic drive to Sissu, with valley photo stops and a warm lunch, weather permitting.</p></li>
+            <li><strong>Day 04</strong><p>Breakfast and the drive back to Delhi.</p></li>
+          </ol>
+          </template>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" data-side="right" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="mountain.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
+            <h3>The McLeod Ganj Getaway</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>03</dd></div>
+              <div><dt>Days</dt><dd>04</dd></div>
+              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+          <template>
+          <ol class="itinerary-days">
+            <li><strong>Day 01</strong><p>Leave Delhi with the crew.</p></li>
+            <li><strong>Day 02</strong><p>Check in, then explore Tibetan cafés and the local market.</p></li>
+            <li><strong>Day 03</strong><p>Take a forest walk, catch the sunset, and end the evening with an acoustic set.</p></li>
+            <li><strong>Day 04</strong><p>Breakfast with a mountain view, then head home.</p></li>
+          </ol>
+          </template>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" data-side="left" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination-pines.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
+            <h3>The Jibhi Hideaway</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>03</dd></div>
+              <div><dt>Days</dt><dd>04</dd></div>
+              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+          <template>
+          <ol class="itinerary-days">
+            <li><strong>Day 01</strong><p>Depart Delhi for the hills.</p></li>
+            <li><strong>Day 02</strong><p>Settle into a riverside stay and gather around the bonfire.</p></li>
+            <li><strong>Day 03</strong><p>Explore forest trails and village lanes, then come back for dinner and games.</p></li>
+            <li><strong>Day 04</strong><p>Enjoy a quiet riverside breakfast before heading home.</p></li>
+          </ol>
+          </template>
+        </article>
+        <article class="destination-card itinerary-card" data-position="previous" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="journey-summit.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
+            <h3>The Bir Weekend</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>03</dd></div>
+              <div><dt>Days</dt><dd>04</dd></div>
+              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+          <template>
+          <ol class="itinerary-days">
+            <li><strong>Day 01</strong><p>Leave Delhi and meet the crew.</p></li>
+            <li><strong>Day 02</strong><p>Check in, explore local cafés, and catch sunset over the valley.</p></li>
+            <li><strong>Day 03</strong><p>Visit a monastery, take a village walk, and wind down with live music.</p></li>
+            <li><strong>Day 04</strong><p>One last coffee before the return to Delhi.</p></li>
+          </ol>
+          </template>
+        </article>
       </div>
-    </section>
-
-    <!-- CTA BAND -->
-    <section class="band">
-      <div class="container band__inner">
-        <h2 class="band__title">Ready to go <em>Off Duty?</em></h2>
-        <button class="btn btn--dark" data-join>Get on the list <span class="arrow">→</span></button>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div>
-          <a href="#top" class="brand brand--lg">OFF<span>.</span>DUTY</a>
-          <p class="footer__tag">Take a break. Make memories.</p>
-        </div>
-        <div class="footer__cols">
-          <div><h5>Explore</h5><a href="#film">The Film</a><a href="#getaway">The Getaway</a><a href="#experiences">Experiences</a></div>
-          <div><h5>Discover</h5><a href="#destinations">Destinations</a><a href="#community">Community</a><button data-join>Join</button></div>
-          <div><h5>Getaways</h5><span>Manali</span><span>Kasol</span><span>Jibhi</span></div>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <span>© <span id="year"></span> OFF DUTY. All rights reserved.</span>
-        <span>Made in the mountains · India</span>
+      <div class="destination-controls">
+        <button type="button" class="skip" data-destination-step="-1">Previous</button>
+        <span class="destination-count" aria-hidden="true">1 / 6</span>
+        <button type="button" class="skip" data-destination-step="1">Next</button>
+        <button type="button" class="skip destination-autoplay" hidden>Pause rotation</button>
       </div>
     </div>
-    <div class="footer__giant" aria-hidden="true">OFF DUTY</div>
-  </footer>
-
-  <!-- JOIN MODAL -->
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal__backdrop" data-close></div>
-    <div class="modal__panel">
-      <button class="modal__close" data-close aria-label="Close">✕</button>
-      <p class="eyebrow eyebrow--orange">OFF DUTY Community</p>
-      <h3 id="modal-title" class="modal__title">Be a part of the <em>community.</em></h3>
-      <p class="modal__sub">Choose your community and get exclusive updates on upcoming trips &amp; experiences.</p>
-
-      <div class="steps"><span class="active">1 · Your details</span><span>2 · Destination</span></div>
-
-      <form id="joinForm" novalidate>
-        <fieldset class="step" data-step="1">
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" autocomplete="name" placeholder="Your full name" required>
-            <small class="err" data-err="name"></small>
-          </div>
-          <div class="field">
-            <label for="mobile">Mobile number</label>
-            <div class="phone"><span>+91</span><input id="mobile" name="mobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98765 43210" required></div>
-            <small class="err" data-err="mobile"></small>
-          </div>
-          <p class="field__label">Choose community</p>
-          <div class="options options--2">
-            <label class="opt"><input type="radio" name="community" value="Group Getaways"><span><b>👥</b>Group Getaways</span></label>
-            <label class="opt"><input type="radio" name="community" value="Solo Travellers"><span><b>🎒</b>Solo Travellers</span></label>
-            <label class="opt"><input type="radio" name="community" value="Couples Getaways"><span><b>♡</b>Couples Getaways</span></label>
-            <label class="opt"><input type="radio" name="community" value="Creators &amp; Influencers"><span><b>◉</b>Creators &amp; Influencers</span></label>
-          </div>
-          <small class="err" data-err="community"></small>
-          <div class="modal__actions"><button type="button" class="btn btn--solid" id="next">Next <span class="arrow">→</span></button></div>
-        </fieldset>
-
-        <fieldset class="step" data-step="2" hidden>
-          <p class="field__label">Your destination preference</p>
-          <div class="options options--3">
-            <label class="opt"><input type="radio" name="destination" value="Hills"><span><b>⛰</b>Hills<small>Mountain air and valley views</small></span></label>
-            <label class="opt"><input type="radio" name="destination" value="Sea"><span><b>🌊</b>Sea<small>Beaches and coastal escapes</small></span></label>
-            <label class="opt"><input type="radio" name="destination" value="Forests &amp; Wildlife"><span><b>🌲</b>Forests &amp; Wildlife<small>Woodland stays and wildlife</small></span></label>
-            <label class="opt"><input type="radio" name="destination" value="Desert"><span><b>☀</b>Desert<small>Dunes and open skies</small></span></label>
-            <label class="opt"><input type="radio" name="destination" value="Lakes &amp; Rivers"><span><b>〰</b>Lakes &amp; Rivers<small>Lakeside and riverside stays</small></span></label>
-            <label class="opt"><input type="radio" name="destination" value="Somewhere Else"><span><b>✦</b>Somewhere Else<small>Tell us your ideal destination</small></span></label>
-          </div>
-          <small class="err" data-err="destination"></small>
-          <div class="field" id="otherWrap" hidden>
-            <label for="otherDestination">Your destination</label>
-            <input id="otherDestination" name="otherDestination" placeholder="e.g. Spiti, Meghalaya, Andamans">
-            <small class="err" data-err="otherDestination"></small>
-          </div>
-          <p class="consent">By joining, you agree that OFF DUTY can contact you about the community and upcoming getaways.</p>
-          <small class="err" data-err="form"></small>
-          <div class="modal__actions">
-            <button type="button" class="btn btn--ghost" id="back">← Back</button>
-            <button type="submit" class="btn btn--solid" id="submit">Join the community</button>
+    <dialog class="itinerary-dialog" aria-labelledby="itinerary-title">
+      <form method="dialog"><button type="submit" class="skip" autofocus>Close itinerary</button></form>
+      <div class="itinerary-detail"></div>
+    </dialog>
+  </section>
+  <section class="slide community-slide" id="community" aria-labelledby="community-title">
+    <div class="community-layout">
+      <div class="community-copy">
+        <p class="eyebrow">THE OFF DUTY COMMUNITY</p>
+        <h2 id="community-title">Good trips.<br><em>Better company.</em></h2>
+        <p>Come solo, bring your favourite person or get the group chat out of town. Join for trip updates and tell us where you’d go next.</p>
+        <button class="enter" type="button" data-open-join>Join our community</button>
+      </div>
+      <img src="fire.webp" alt="Illustrative scene of friends gathered around a mountain bonfire" loading="lazy" width="506" height="506">
+    </div>
+  </section>
+  <footer><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><small>Take a break. Make memories.</small><small>Destination and experience imagery is illustrative.</small></footer>
+</main>
+<dialog class="join-dialog" id="join" aria-labelledby="join-title">
+  <div class="join-inner">
+    <button class="close" id="close-join" type="button" aria-label="Close community signup">×</button>
+    <div class="join-progress">
+      <span id="join-count">1 / 2</span>
+      <div class="progress-bars" aria-hidden="true"><i></i><i></i></div>
+    </div>
+    <header class="join-heading">
+      <h2 id="join-title" tabindex="-1">Be a Part of the<br>OFF DUTY Community</h2>
+      <p id="join-subtitle">Choose your community and get exclusive updates on upcoming trips &amp; experiences.</p>
+    </header>
+    <form id="join-form">
+      <fieldset id="join-about">
+        <legend class="sr-only">Step 1 of 2. Your details</legend>
+        <label class="field-label" for="guest-name">Name</label>
+        <input id="guest-name" name="name" autocomplete="name" maxlength="100" placeholder="Enter your name" required>
+        <label class="field-label" for="guest-phone">Mobile number</label>
+        <input id="guest-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="Enter your number" required>
+        <fieldset class="choice-field">
+          <legend>Choose community</legend>
+          <div class="community-options">
+            <label class="option-card"><input type="radio" name="community" value="Group Getaways" required><span aria-hidden="true">♧</span>Group Getaways</label>
+            <label class="option-card"><input type="radio" name="community" value="Solo Travellers"><span aria-hidden="true">♙</span>Solo Travellers</label>
+            <label class="option-card"><input type="radio" name="community" value="Couples Getaways"><span aria-hidden="true">♡</span>Couples Getaways</label>
+            <label class="option-card"><input type="radio" name="community" value="Creators &amp; Influencers"><span aria-hidden="true">☆</span>Creators &amp; Influencers</label>
           </div>
         </fieldset>
-      </form>
-
-      <div class="success" id="success" hidden>
-        <div class="success__mark">✓</div>
-        <h3 class="modal__title" id="successTitle">You're in.</h3>
-        <p class="modal__sub">We'll text you when the first getaway opens. Until then — stay Off Duty.</p>
-        <button class="btn btn--line" data-close>Back to OFF DUTY</button>
-      </div>
-    </div>
+        <button class="enter next" type="submit">Next</button>
+      </fieldset>
+      <fieldset id="join-destination" hidden disabled>
+        <legend class="sr-only">Step 2 of 2. Your destination preference</legend>
+        <div class="destination-options">
+          <label class="option-card"><input type="radio" name="destination" value="Hills" aria-label="Hills" required><span aria-hidden="true">▲</span><strong>Hills</strong><small>Mountain air and valley views</small></label>
+          <label class="option-card"><input type="radio" name="destination" value="Sea" aria-label="Sea"><span aria-hidden="true">≋</span><strong>Sea</strong><small>Beaches and coastal escapes</small></label>
+          <label class="option-card"><input type="radio" name="destination" value="Forests &amp; Wildlife" aria-label="Forests &amp; Wildlife"><span aria-hidden="true">♧</span><strong>Forests &amp; Wildlife</strong><small>Woodland stays and wildlife</small></label>
+          <label class="option-card"><input type="radio" name="destination" value="Desert" aria-label="Desert"><span aria-hidden="true">☀</span><strong>Desert</strong><small>Dunes and open skies</small></label>
+          <label class="option-card"><input type="radio" name="destination" value="Lakes &amp; Rivers" aria-label="Lakes &amp; Rivers"><span aria-hidden="true">◒</span><strong>Lakes &amp; Rivers</strong><small>Lakeside and riverside stays</small></label>
+          <label class="option-card"><input type="radio" name="destination" value="Other" aria-label="Somewhere Else"><span aria-hidden="true">✧</span><strong>Somewhere Else</strong><small>Tell us your ideal destination</small></label>
+        </div>
+        <label class="field-label" id="other-label" hidden for="other-destination">Your destination</label>
+        <input id="other-destination" name="otherDestination" maxlength="100" placeholder="Tell us where you’d like to go" hidden disabled>
+        <p class="form-note">By joining, you agree that OFF DUTY can contact you about the community and upcoming getaways.</p>
+        <div class="form-actions">
+          <button class="skip" id="join-back" type="button">Back</button>
+          <button class="enter" id="join-submit" type="submit">Join the community</button>
+        </div>
+      </fieldset>
+      <p id="join-status" role="status" aria-live="polite"></p>
+      <button class="enter next" id="join-done" type="button" hidden>Back to OFF DUTY</button>
+    </form>
   </div>
-
-  <script src="/app.js?v=5" defer></script>
+</dialog>
+<dialog id="detail" aria-labelledby="detail-title">
+  <form method="dialog"><button class="close" aria-label="Close experience">×</button></form>
+  <img id="detail-photo" alt="">
+  <div class="detail-copy"><h2 id="detail-title"></h2><p id="detail-text"></p></div>
+</dialog>
 </body>
 </html>

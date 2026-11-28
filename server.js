@@ -10,7 +10,23 @@ const DATA_DIR = path.join(__dirname, 'data');
 const SIGNUPS = path.join(DATA_DIR, 'signups.json');
 
 const COMMUNITIES = ['Group Getaways', 'Solo Travellers', 'Couples Getaways', 'Creators & Influencers'];
-const DESTINATIONS = ['Hills', 'Sea', 'Forests & Wildlife', 'Desert', 'Lakes & Rivers', 'Somewhere Else'];
+const DESTINATIONS = ['Hills', 'Sea', 'Forests & Wildlife', 'Desert', 'Lakes & Rivers', 'Other'];
+
+// Returns { entry } when valid, or { error } with a message the form can show.
+function readSignup(body) {
+  const b = body || {};
+  const name = String(b.name || '').trim();
+  const phone = String(b.phone || b.mobile || '').trim();
+  const digits = phone.replace(/\D/g, '');
+  const other = String(b.otherDestination || '').trim().slice(0, 100);
+  if (name.length < 2 || name.length > 100) return { error: 'Please enter your name.' };
+  if (!/^\+?[\d ().-]+$/.test(phone) || digits.length < 10 || digits.length > 15) return { error: 'Enter a valid phone number, including the country code if needed.' };
+  if (!COMMUNITIES.includes(b.community)) return { error: 'Please choose a community.' };
+  if (!DESTINATIONS.includes(b.destination)) return { error: 'Please choose a destination.' };
+  if (b.destination === 'Other' && !other) return { error: 'Tell us where you would like to go.' };
+  return { entry: { name, phone, community: b.community, destination: b.destination,
+    otherDestination: b.destination === 'Other' ? other : undefined, createdAt: new Date().toISOString() } };
+}
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '10kb' }));
@@ -33,33 +49,14 @@ function saveSignup(entry) {
 }
 
 app.post('/api/community', async (req, res) => {
-  const { name, mobile, community, destination, otherDestination } = req.body || {};
-  const errors = {};
-  const cleanName = String(name || '').trim();
-  const cleanMobile = String(mobile || '').replace(/[\s-]/g, '');
-
-  if (cleanName.length < 2 || cleanName.length > 80) errors.name = 'Please enter your name.';
-  if (!/^(\+?91)?[6-9]\d{9}$/.test(cleanMobile)) errors.mobile = 'Enter a valid 10-digit mobile number.';
-  if (!COMMUNITIES.includes(community)) errors.community = 'Choose a community.';
-  if (!DESTINATIONS.includes(destination)) errors.destination = 'Choose a destination.';
-  if (destination === 'Somewhere Else' && !String(otherDestination || '').trim()) {
-    errors.otherDestination = 'Tell us where you would go.';
-  }
-  if (Object.keys(errors).length) return res.status(400).json({ ok: false, errors });
-
+  const { entry, error } = readSignup(req.body);
+  if (error) return res.status(400).json({ ok: false, error });
   try {
-    await saveSignup({
-      name: cleanName,
-      mobile: cleanMobile,
-      community,
-      destination,
-      otherDestination: destination === 'Somewhere Else' ? String(otherDestination).trim().slice(0, 80) : undefined,
-      createdAt: new Date().toISOString(),
-    });
-    res.json({ ok: true, message: `Welcome to OFF DUTY, ${cleanName.split(' ')[0]}.` });
+    await saveSignup(entry);
+    res.json({ ok: true });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ ok: false, errors: { form: 'Something went wrong. Please try again.' } });
+    res.status(500).json({ ok: false, error: 'Unable to save your signup. Please try again.' });
   }
 });
 

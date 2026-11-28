@@ -1,39 +1,37 @@
 // Cloudflare Worker: serves /public as static assets and handles the sign-up API.
 // Sign-ups are stored in the SIGNUPS KV namespace (key: signup:<time>:<id>).
 const COMMUNITIES = ['Group Getaways', 'Solo Travellers', 'Couples Getaways', 'Creators & Influencers'];
-const DESTINATIONS = ['Hills', 'Sea', 'Forests & Wildlife', 'Desert', 'Lakes & Rivers', 'Somewhere Else'];
+const DESTINATIONS = ['Hills', 'Sea', 'Forests & Wildlife', 'Desert', 'Lakes & Rivers', 'Other'];
+
+// Returns { entry } when valid, or { error } with a message the form can show.
+function readSignup(body) {
+  const b = body || {};
+  const name = String(b.name || '').trim();
+  const phone = String(b.phone || b.mobile || '').trim();
+  const digits = phone.replace(/\D/g, '');
+  const other = String(b.otherDestination || '').trim().slice(0, 100);
+  if (name.length < 2 || name.length > 100) return { error: 'Please enter your name.' };
+  if (!/^\+?[\d ().-]+$/.test(phone) || digits.length < 10 || digits.length > 15) return { error: 'Enter a valid phone number, including the country code if needed.' };
+  if (!COMMUNITIES.includes(b.community)) return { error: 'Please choose a community.' };
+  if (!DESTINATIONS.includes(b.destination)) return { error: 'Please choose a destination.' };
+  if (b.destination === 'Other' && !other) return { error: 'Tell us where you would like to go.' };
+  return { entry: { name, phone, community: b.community, destination: b.destination,
+    otherDestination: b.destination === 'Other' ? other : undefined, createdAt: new Date().toISOString() } };
+}
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 async function community(request, env) {
   let body;
   try { body = await request.json(); } catch { body = {}; }
-  const { name, mobile, community, destination, otherDestination } = body || {};
-  const errors = {};
-  const cleanName = String(name || '').trim();
-  const cleanMobile = String(mobile || '').replace(/[\s-]/g, '');
-
-  if (cleanName.length < 2 || cleanName.length > 80) errors.name = 'Please enter your name.';
-  if (!/^(\+?91)?[6-9]\d{9}$/.test(cleanMobile)) errors.mobile = 'Enter a valid 10-digit mobile number.';
-  if (!COMMUNITIES.includes(community)) errors.community = 'Choose a community.';
-  if (!DESTINATIONS.includes(destination)) errors.destination = 'Choose a destination.';
-  if (destination === 'Somewhere Else' && !String(otherDestination || '').trim()) {
-    errors.otherDestination = 'Tell us where you would go.';
-  }
-  if (Object.keys(errors).length) return json({ ok: false, errors }, 400);
-
-  const createdAt = new Date().toISOString();
-  const entry = {
-    name: cleanName, mobile: cleanMobile, community, destination,
-    otherDestination: destination === 'Somewhere Else' ? String(otherDestination).trim().slice(0, 80) : undefined,
-    createdAt,
-  };
+  const { entry, error } = readSignup(body);
+  if (error) return json({ ok: false, error }, 400);
   try {
-    await env.SIGNUPS.put(`signup:${createdAt}:${crypto.randomUUID()}`, JSON.stringify(entry));
+    await env.SIGNUPS.put(`signup:${entry.createdAt}:${crypto.randomUUID()}`, JSON.stringify(entry));
   } catch (err) {
     console.error(err);
-    return json({ ok: false, errors: { form: 'Something went wrong. Please try again.' } }, 500);
+    return json({ ok: false, error: 'Unable to save your signup. Please try again.' }, 500);
   }
-  return json({ ok: true, message: `Welcome to OFF DUTY, ${cleanName.split(' ')[0]}.` });
+  return json({ ok: true });
 }
 
 export default {

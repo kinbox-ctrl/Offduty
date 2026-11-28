@@ -1,313 +1,300 @@
-(() => {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const opening = document.querySelector('#opening');
+const enter = document.querySelector('#enter');
+const mountainIntro = document.querySelector('#mountain-intro');
+const main = document.querySelector('#experience');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const introDuration = 4000;
+const fadeDuration = 500;
+let fadeTimer;
+let finishTimer;
 
-  $('#year').textContent = new Date().getFullYear();
+function reveal() {
+  clearTimeout(fadeTimer);
+  clearTimeout(finishTimer);
+  opening.hidden = mountainIntro.hidden = true;
+  main.hidden = false;
+  main.inert = false;
+  startFilm();
+  window.scrollTo(0, 0);
+  document.querySelector('#reveal').focus({ preventScroll: true });
+}
 
-  // ---- Intro curtain (once per session) ----
-  const intro = $('#intro');
-  let seen = false;
-  try { seen = sessionStorage.getItem('od-intro') === '1'; } catch {}
-  const finishIntro = () => {
-    intro.classList.add('done');
-    document.body.classList.add('loaded');
-    setTimeout(() => intro.remove(), 1300);
-    try { sessionStorage.setItem('od-intro', '1'); } catch {}
-  };
-  if (seen) { intro.style.transition = 'none'; finishIntro(); }
-  else window.addEventListener('load', () => setTimeout(finishIntro, 1500));
-  setTimeout(() => { if (document.body.contains(intro)) finishIntro(); }, 4000);
-
-  // ---- Nav: scrolled state, hide on scroll down, active link ----
-  const nav = $('#nav');
-  let lastY = 0;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    nav.classList.toggle('scrolled', y > 40);
-    nav.classList.toggle('hide', y > lastY && y > 400 && !menu.classList.contains('open'));
-    lastY = y;
-  }, { passive: true });
-
-  const links = $$('.nav__links a');
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  $$('main section[id]').forEach((s) => spy.observe(s));
-
-  // ---- Mobile menu ----
-  const burger = $('#burger');
-  const menu = $('#menu');
-  const setMenu = (open) => {
-    menu.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('locked', open);
-  };
-  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-  $$('a, button', menu).forEach((el) => el.addEventListener('click', () => setMenu(false)));
-
-  // ---- Reveal on scroll (staggered per parent) ----
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const siblings = $$('.reveal', e.target.parentElement);
-      e.target.style.transitionDelay = Math.max(0, Math.min(siblings.indexOf(e.target), 5)) * 80 + 'ms';
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  $$('.reveal').forEach((el) => io.observe(el));
-
-  // =====================================================
-  // MOTION LAYER
-  // =====================================================
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-
-  // ---- Split headings into masked lines ----
-  const splitIO = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); splitIO.unobserve(e.target); } });
-  }, { threshold: 0.25 });
-  $$('.display').forEach((h) => {
-    io.unobserve(h);
-    h.classList.remove('reveal');
-    h.classList.add('lines');
-    h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i)
-      .map((l, i) => `<span class="ln"><span class="ln__in" style="transition-delay:${i * 110}ms">${l}</span></span>`).join('');
-    splitIO.observe(h);
-  });
-  $$('.wipe').forEach((el) => splitIO.observe(el));
-
-  // ---- Hero slideshow ----
-  const slides = $$('.hero__slide');
-  const dots = $$('.hero__dot');
-  let cur = 0, slideTimer;
-  const goSlide = (n) => {
-    cur = (n + slides.length) % slides.length;
-    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
-    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
-    clearInterval(slideTimer);
-    if (!reduced) slideTimer = setInterval(() => goSlide(cur + 1), 6000);
-  };
-  dots.forEach((d, i) => d.addEventListener('click', () => goSlide(i)));
-  goSlide(0);
-
-  // ---- Pinned horizontal experiences (desktop) ----
-  const moments = $('#moments');
-  const exp = $('#experiences');
-  let pinDist = 0;
-  const setupPin = () => {
-    const can = !reduced && innerWidth > 860 && innerHeight > 620;
-    exp.classList.toggle('pinned', can);
-    moments.style.transform = '';
-    if (!can) { exp.style.height = ''; pinDist = 0; return; }
-    const pad = parseFloat(getComputedStyle(moments).paddingLeft);
-    pinDist = Math.max(0, moments.scrollWidth - innerWidth + pad);
-    exp.style.height = `${innerHeight + pinDist}px`;
-  };
-  setupPin();
-  window.addEventListener('resize', setupPin);
-  window.addEventListener('load', setupPin);
-
-  // drag-to-scroll fallback when not pinned
-  let down = false, startX = 0, startLeft = 0;
-  moments.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || pinDist) return;
-    down = true; startX = e.clientX; startLeft = moments.scrollLeft;
-    moments.classList.add('drag');
-  });
-  window.addEventListener('pointermove', (e) => { if (down) moments.scrollLeft = startLeft - (e.clientX - startX); });
-  window.addEventListener('pointerup', () => { down = false; moments.classList.remove('drag'); });
-
-  // ---- Cursor, destination preview, magnetic buttons, tilt ----
-  const cursor = $('#cursor');
-  const preview = $('#destPreview');
-  const mouse = { x: innerWidth / 2, y: innerHeight / 2, cx: innerWidth / 2, cy: innerHeight / 2, px: 0, py: 0 };
-  if (fine && !reduced) {
-    window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; cursor.classList.add('on'); });
-    document.addEventListener('pointerleave', () => cursor.classList.remove('on'));
-    window.addEventListener('pointerdown', () => cursor.classList.add('down'));
-    window.addEventListener('pointerup', () => cursor.classList.remove('down'));
-    document.addEventListener('pointerover', (e) => {
-      cursor.classList.toggle('hover', !!e.target.closest('a, button, .opt, .moment, .chips span'));
-    });
-
-    $$('.dest-list li').forEach((li) => {
-      li.addEventListener('pointerenter', () => { preview.style.backgroundImage = `url('${li.dataset.img}')`; preview.classList.add('on'); });
-      li.addEventListener('pointerleave', () => preview.classList.remove('on'));
-    });
-
-    $$('.btn--solid, .btn--dark').forEach((b) => {
-      b.addEventListener('pointermove', (e) => {
-        const r = b.getBoundingClientRect();
-        b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.22}px ${(e.clientY - r.top - r.height / 2) * 0.35}px`;
-      });
-      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
-    });
-
-    $$('.card, .adv__item').forEach((c) => {
-      c.addEventListener('pointerenter', () => { c.style.transition = 'transform .25s ease-out, background .5s, border-color .5s'; });
-      c.addEventListener('pointermove', (e) => {
-        const r = c.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        c.style.transform = `rotateX(${-y * 7}deg) rotateY(${x * 7}deg) translateY(-4px)`;
-      });
-      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-    });
+enter.addEventListener('click', () => {
+  enter.disabled = true;
+  if (reducedMotion.matches) {
+    reveal();
+    return;
   }
 
-  // ---- One rAF loop for everything scroll-linked ----
-  if (!reduced) {
-    const progress = $('#progress');
-    const heroSlides = $('#slides');
-    const heroInner = $('.hero__inner');
-    const film = $('#filmFrame');
-    const filmText = $('.film__overlay');
-    const marquee = $('.marquee');
-    const track = $('.marquee__track');
-    const giant = $('.footer__giant');
-    const parallax = $$('[data-parallax]');
-    marquee.classList.add('js');
-    let sy = scrollY, lastSy = scrollY, vel = 0, mx = 0, pinX = 0, dir = 1;
+  opening.hidden = true;
+  mountainIntro.classList.remove('fading');
+  mountainIntro.hidden = false;
+  mountainIntro.focus({ preventScroll: true });
+  fadeTimer = setTimeout(() => {
+    main.inert = true;
+    main.hidden = false;
+    mountainIntro.classList.add('fading');
+  }, introDuration - fadeDuration);
+  finishTimer = setTimeout(reveal, introDuration);
+});
+document.querySelector('#skip').addEventListener('click', reveal);
+document.querySelector('#skip-film').addEventListener('click', reveal);
+reducedMotion.addEventListener('change', () => {
+  if (!reducedMotion.matches || !enter.disabled) return;
+  if (!mountainIntro.hidden) reveal();
+});
+document.querySelector('#replay').addEventListener('click', () => {
+  main.hidden = true;
+  opening.hidden = false;
+  enter.disabled = false;
+  window.scrollTo(0, 0);
+  enter.focus({ preventScroll: true });
+});
 
-    const tick = () => {
-      const y = scrollY, vh = innerHeight;
-      sy = lerp(sy, y, 0.12);
-      vel = lerp(vel, sy - lastSy, 0.2);
-      lastSy = sy;
-      if (Math.abs(vel) > 0.2) dir = vel > 0 ? 1 : -1;
-
-      progress.style.transform = `scaleX(${clamp(y / (document.documentElement.scrollHeight - vh))})`;
-
-      if (sy < vh * 1.2) {
-        heroSlides.style.translate = `0 ${sy * 0.28}px`;
-        heroInner.style.translate = `0 ${sy * -0.12}px`;
-        heroInner.style.opacity = clamp(1 - sy / (vh * 0.75));
-      }
-
-      // marquee: speeds up and leans with scroll
-      const half = (track.scrollWidth + 48) / 2;
-      mx = (mx + (0.7 + Math.abs(vel) * 0.35) * dir + half) % half;
-      track.style.transform = `translate3d(${-mx}px,0,0) skewX(${clamp(vel * -0.35, -10, 10)}deg)`;
-
-      // film grows into view
-      const fr = film.getBoundingClientRect();
-      if (fr.top < vh && fr.bottom > 0) {
-        const p = clamp((vh - fr.top) / (vh * 0.85));
-        film.style.transform = `scale(${lerp(0.78, 1, p)})`;
-        film.style.borderRadius = `${lerp(48, 28, p)}px`;
-        filmText.style.transform = `translateY(${(1 - p) * 70}px)`;
-        filmText.style.opacity = clamp(p * 1.6 - 0.5);
-      }
-
-      // image parallax
-      parallax.forEach((el) => {
-        const r = el.parentElement.getBoundingClientRect();
-        if (r.top > vh || r.bottom < 0) return;
-        const p = (r.top + r.height / 2 - vh / 2) / vh;
-        el.style.translate = `0 ${p * -7}%`;
-      });
-
-      // pinned horizontal scroll
-      if (pinDist) {
-        const top = exp.getBoundingClientRect().top;
-        pinX = lerp(pinX, clamp(-top / pinDist) * pinDist, 0.14);
-        moments.style.transform = `translate3d(${-pinX}px,0,0)`;
-      }
-
-      // footer wordmark drifts
-      const gr = giant.getBoundingClientRect();
-      if (gr.top < vh) giant.style.transform = `translateX(${(gr.top / vh) * 8}%)`;
-
-      // cursor + preview follow
-      mouse.cx = lerp(mouse.cx, mouse.x, 0.22); mouse.cy = lerp(mouse.cy, mouse.y, 0.22);
-      mouse.px = lerp(mouse.px, mouse.x, 0.1); mouse.py = lerp(mouse.py, mouse.y, 0.1);
-      cursor.style.transform = `translate3d(${mouse.cx}px,${mouse.cy}px,0)`;
-      preview.style.transform = `translate3d(${mouse.px}px,${mouse.py}px,0)`;
-
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  // ---- Join modal ----
-  const modal = $('#modal');
-  const form = $('#joinForm');
-  const steps = $$('.step', form);
-  const stepTabs = $$('.steps span');
-  const success = $('#success');
-  let lastFocus = null;
-
-  const showStep = (n) => {
-    steps.forEach((s) => (s.hidden = s.dataset.step !== String(n)));
-    stepTabs.forEach((t, i) => t.classList.toggle('active', i < n));
-  };
-  const clearErrors = () => $$('.err', modal).forEach((e) => (e.textContent = ''));
-  const showErrors = (errs) => Object.entries(errs).forEach(([k, v]) => {
-    const el = $(`[data-err="${k}"]`, modal); if (el) el.textContent = v;
-  });
-
-  const openModal = () => {
-    lastFocus = document.activeElement;
-    modal.hidden = false;
-    document.body.classList.add('locked');
-    setTimeout(() => $('#name').focus(), 50);
-  };
-  const closeModal = () => {
-    modal.hidden = true;
-    document.body.classList.remove('locked');
-    if (!success.hidden) { form.reset(); form.hidden = false; success.hidden = true; $('.steps').hidden = false; $('#otherWrap').hidden = true; showStep(1); }
-    lastFocus?.focus?.();
-  };
-  $$('[data-join]').forEach((b) => b.addEventListener('click', openModal));
-  $$('[data-close]', modal).forEach((b) => b.addEventListener('click', closeModal));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
-
-  $('#mobile').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); });
-
-  form.addEventListener('change', (e) => {
-    if (e.target.name === 'destination') $('#otherWrap').hidden = e.target.value !== 'Somewhere Else';
-  });
-
-  $('#next').addEventListener('click', () => {
-    clearErrors();
-    const d = Object.fromEntries(new FormData(form));
-    const errs = {};
-    if ((d.name || '').trim().length < 2) errs.name = 'Please enter your name.';
-    if (!/^[6-9]\d{9}$/.test(d.mobile || '')) errs.mobile = 'Enter a valid 10-digit mobile number.';
-    if (!d.community) errs.community = 'Choose a community.';
-    if (Object.keys(errs).length) return showErrors(errs);
-    showStep(2);
-  });
-  $('#back').addEventListener('click', () => { clearErrors(); showStep(1); });
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearErrors();
-    const data = Object.fromEntries(new FormData(form));
-    if (!data.destination) return showErrors({ destination: 'Choose a destination.' });
-    const btn = $('#submit');
-    btn.disabled = true; btn.textContent = 'Joining…';
-    try {
-      const res = await fetch('/api/community', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
-      });
-      const json = await res.json();
-      if (!json.ok) {
-        showErrors(json.errors || {});
-        if (json.errors?.name || json.errors?.mobile || json.errors?.community) showStep(1);
-        return;
-      }
-      $('#successTitle').textContent = json.message || "You're in.";
-      form.hidden = true; $('.steps').hidden = true; success.hidden = false;
-    } catch {
-      showErrors({ form: 'Network error. Please try again.' });
-    } finally {
-      btn.disabled = false; btn.textContent = 'Join the community';
+const experiences = [
+  ['Luxury Stays', 'stay.webp', 'stays', 'Slow mornings, warm interiors and mountain views. Settle in after a day outdoors and wake up with the hills outside your window.'],
+  ['DJ Nights & Live Music', 'music.webp', 'music', 'Take the evening from live sets to the dance floor. When the sun drops behind the hills, the music takes over.'],
+  ['Games & Activities', 'games.webp', 'games', 'Get outside, get a game going and meet the people you came to the mountains with. Leave some time to explore the hills at your own pace.'],
+  ['Bonfires & Parties', 'fire.webp', 'fire', 'Pull up a seat by the fire, trade stories and spend the rest of the night under the mountain sky.'],
+];
+const cards = document.querySelector('#cards');
+const detail = document.querySelector('#detail');
+const detailPhoto = document.querySelector('#detail-photo');
+let selectedCard;
+const experienceReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const experienceObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('experience-revealed');
+    if (!experienceReducedMotion.matches) {
+      const card = entry.target;
+      const delay = Number(card.dataset.revealDelay) + 260;
+      setTimeout(() => {
+        card.classList.add('experience-preview-motion');
+        setTimeout(() => card.classList.remove('experience-preview-motion'), 2350);
+      }, delay);
     }
+    experienceObserver.unobserve(entry.target);
+  }
+}, { threshold: .15 });
+
+const experienceHeading = document.querySelector('.experiences .slide-heading');
+const experienceHeadingObserver = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  experienceHeading.classList.add('experience-heading-revealed');
+  experienceHeadingObserver.disconnect();
+}, { threshold: .25 });
+experienceHeadingObserver.observe(experienceHeading);
+
+const experienceGraphics = {
+  stays: '',
+  music: '<i></i><i></i><i></i><i></i><i></i><i></i><i></i>',
+  games: '<svg viewBox="0 0 128 68"><path d="M5 61 C25 22 46 59 65 31 S104 33 123 7"/></svg>',
+  fire: '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>',
+};
+
+for (const [index, [name, photo, effect, description]] of experiences.entries()) {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'card';
+  card.dataset.revealDelay = index * 125;
+  card.style.setProperty('--experience-delay', card.dataset.revealDelay + 'ms');
+  card.setAttribute('aria-haspopup', 'dialog');
+  const image = new Image();
+  image.src = photo;
+  image.alt = '';
+  image.loading = 'lazy';
+  const title = document.createElement('span');
+  title.className = 'card-title';
+  title.textContent = name;
+  const label = document.createElement('span');
+  label.className = 'card-link';
+  label.textContent = 'Explore';
+  label.setAttribute('aria-hidden', 'true');
+  const graphic = document.createElement('span');
+  graphic.className = 'experience-motion motion-' + effect;
+  graphic.setAttribute('aria-hidden', 'true');
+  graphic.innerHTML = experienceGraphics[effect];
+  card.append(image, graphic, title, label);
+  card.addEventListener('click', () => {
+    selectedCard = card;
+    detailPhoto.src = photo;
+    document.querySelector('#detail-title').textContent = name;
+    document.querySelector('#detail-text').textContent = description;
+    detail.showModal();
   });
-})();
+  cards.append(card);
+  experienceObserver.observe(card);
+}
+detail.addEventListener('close', () => selectedCard?.focus());
+
+const film = document.querySelector('#experience-film');
+const filmSlide = document.querySelector('#film');
+let filmInView = false;
+
+function startFilm() {
+  if (reducedMotion.matches || !filmInView || main.hidden || joinDialog.open) return;
+  film.muted = true;
+  film.play().catch(() => {
+    filmSlide.classList.remove('film-playing');
+  });
+}
+
+film.addEventListener('playing', () => filmSlide.classList.add('film-playing'));
+film.addEventListener('error', () => filmSlide.classList.remove('film-playing'));
+document.querySelector('#replay').addEventListener('click', () => film.pause());
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) film.pause();
+  else startFilm();
+});
+new IntersectionObserver(([entry]) => {
+  filmInView = entry.isIntersecting;
+  if (filmInView) startFilm();
+  else film.pause();
+}).observe(filmSlide);
+
+const joinDialog = document.querySelector('#join');
+const joinTriggers = document.querySelectorAll('[data-open-join]');
+let joinTrigger;
+const joinForm = document.querySelector('#join-form');
+const aboutStep = document.querySelector('#join-about');
+const destinationStep = document.querySelector('#join-destination');
+const phone = document.querySelector('#guest-phone');
+const otherDestination = document.querySelector('#other-destination');
+const otherLabel = document.querySelector('#other-label');
+const joinSubmit = document.querySelector('#join-submit');
+const joinStatus = document.querySelector('#join-status');
+const joinTitle = document.querySelector('#join-title');
+const joinSubtitle = document.querySelector('#join-subtitle');
+const joinCount = document.querySelector('#join-count');
+const done = document.querySelector('#join-done');
+let resumeFilm = false;
+
+function showJoinStep(destination) {
+  aboutStep.hidden = aboutStep.disabled = destination;
+  destinationStep.hidden = destinationStep.disabled = !destination;
+  joinDialog.dataset.step = destination ? '2' : '1';
+  joinCount.textContent = destination ? '2 / 2' : '1 / 2';
+  joinTitle.textContent = destination ? 'Choose your favourite destination' : 'Be a Part of the OFF DUTY Community';
+  joinSubtitle.textContent = destination
+    ? 'Where would you most like to go on your next getaway?'
+    : 'Choose your community and get exclusive updates on upcoming trips & experiences.';
+  joinStatus.textContent = '';
+  joinDialog.scrollTop = 0;
+  joinTitle.focus({ preventScroll: true });
+}
+
+function openJoin(event) {
+  joinTrigger = event.currentTarget;
+  resumeFilm = !film.paused;
+  film.pause();
+  joinDialog.showModal();
+  joinDialog.scrollTop = 0;
+  joinTitle.focus({ preventScroll: true });
+}
+for (const trigger of joinTriggers) trigger.addEventListener('click', openJoin);
+document.querySelector('#close-join').addEventListener('click', () => joinDialog.close());
+done.addEventListener('click', () => joinDialog.close());
+joinDialog.addEventListener('close', () => {
+  joinTrigger.focus({ preventScroll: true });
+  if (resumeFilm) startFilm();
+});
+
+phone.addEventListener('input', () => phone.setCustomValidity(''));
+document.querySelector('#join-back').addEventListener('click', () => showJoinStep(false));
+destinationStep.addEventListener('change', () => {
+  const selected = joinForm.querySelector('[name="destination"]:checked')?.value === 'Other';
+  otherLabel.hidden = otherDestination.hidden = otherDestination.disabled = !selected;
+  otherDestination.required = selected;
+});
+
+joinForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (destinationStep.hidden) {
+    const digits = phone.value.replace(/\D/g, '');
+    if (!/^\+?[\d ().-]+$/.test(phone.value.trim()) || digits.length < 10 || digits.length > 15) {
+      phone.setCustomValidity('Enter a valid phone number, including the country code if needed.');
+      phone.reportValidity();
+      return;
+    }
+    showJoinStep(true);
+    return;
+  }
+
+  const fields = new FormData(joinForm);
+  fields.set('name', document.querySelector('#guest-name').value);
+  fields.set('phone', phone.value);
+  fields.set('community', aboutStep.querySelector('[name="community"]:checked').value);
+  joinSubmit.disabled = true;
+  document.querySelector('#join-back').disabled = true;
+  joinStatus.textContent = 'Submitting…';
+  try {
+    const response = await fetch('/api/community', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(fields)),
+    });
+    if (!response.ok) {
+      const result = await response.json();
+      joinStatus.textContent = result.error || 'Unable to save your signup. Please try again.';
+      return;
+    }
+    destinationStep.hidden = destinationStep.disabled = true;
+    joinForm.reset();
+    joinCount.parentElement.hidden = true;
+    joinTitle.textContent = 'You’re on the list';
+    joinSubtitle.textContent = 'Thanks for joining the OFF DUTY community.';
+    joinStatus.textContent = '';
+    done.hidden = false;
+    joinDialog.scrollTop = 0;
+    if (joinDialog.open) joinTitle.focus({ preventScroll: true });
+  } catch {
+    joinStatus.textContent = 'Unable to save your signup. Please try again.';
+  } finally {
+    joinSubmit.disabled = false;
+    document.querySelector('#join-back').disabled = false;
+  }
+});
+
+const lensFeature = document.querySelector('.experience-lenses');
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const lensObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    lensObserver.disconnect();
+    const looks = ['stays', 'games', 'music', 'fire'];
+    const photos = ['stay.webp', 'games.webp', 'montage-party-landscape-native.webp', 'montage-camping-landscape-native.webp'];
+
+    Promise.all(photos.map(src => {
+      const photo = new Image();
+      photo.src = src;
+      return photo.decode();
+    })).then(() => {
+      if (reducedMotion.matches) return;
+      const frames = lensFeature.querySelector('.experience-frames');
+      const lenses = lensFeature.querySelectorAll('.experience-lens');
+      const showLook = (look, index) => {
+        if (reducedMotion.matches) return;
+        lensFeature.dataset.look = look;
+        lensFeature.dataset.playing = '';
+        const turn = index % 2 ? -1 : 1;
+        frames.animate([
+          { transform: 'perspective(900px) rotateY(0deg) rotateX(0deg)' },
+          { transform: `perspective(900px) rotateY(${turn * 12}deg) rotateX(5deg)`, offset: .34 },
+          { transform: 'perspective(900px) rotateY(0deg) rotateX(0deg)' },
+        ], { duration: 620, easing: 'cubic-bezier(.22,.65,.32,1)' });
+        for (const lens of lenses) {
+          for (const animation of lens.getAnimations({ subtree: true })) {
+            if (animation.animationName === 'lens-push-in') animation.currentTime = 0;
+          }
+        }
+      };
+      looks.forEach((look, index) => {
+        if (index === 0) showLook(look, index);
+        else setTimeout(() => showLook(look, index), index * 1500);
+      });
+    }).catch(() => {
+      // The initial still remains available if a later scene fails to load.
+    });
+  }, { threshold: .4 });
+  lensObserver.observe(lensFeature);
+}
