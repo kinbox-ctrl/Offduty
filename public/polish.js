@@ -21,12 +21,24 @@
   // nav shows which section you are in, and keeps that link in view on phones
   const nav = document.querySelector('.slide-nav');
   const links = [...nav.querySelectorAll('a')];
+  const glider = document.createElement('span');
+  glider.className = 'nav-glider'; glider.setAttribute('aria-hidden', 'true');
+  nav.prepend(glider);
+  const moveGlider = (link) => {
+    if (!link) return;
+    glider.style.width = link.offsetWidth + 'px';
+    glider.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+    glider.classList.add('is-on');
+  };
+  addEventListener('resize', () => moveGlider(nav.querySelector('a.is-current')));
+  document.fonts?.ready.then(() => moveGlider(nav.querySelector('a.is-current')));
   const spy = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       for (const a of links) {
         const on = a.getAttribute('href') === '#' + e.target.id;
         a.classList.toggle('is-current', on);
+        if (on) moveGlider(a);
         if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
       }
     }
@@ -54,4 +66,21 @@
     document.addEventListener('visibilitychange', sync);
     new MutationObserver(sync).observe(main, { attributes: true, attributeFilter: ['hidden'] });
   }
+
+  // intro: flipping the switch plays a short "going off duty" moment, then enters the site
+  const opening = document.querySelector('#opening');
+  const enterBtn = document.querySelector('#enter');
+  const swLabel = enterBtn?.querySelector('.sw-label');
+  let passing = false;
+  const resetSwitch = () => { opening.classList.remove('switched'); enterBtn.classList.remove('is-on'); if (swLabel) swLabel.textContent = 'Flip the switch'; };
+  document.addEventListener('click', (e) => {
+    if (!enterBtn || !e.target.closest?.('#enter') || passing || reduced) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    if (opening.classList.contains('switched')) return;
+    opening.classList.add('switched'); enterBtn.classList.add('is-on');
+    if (swLabel) swLabel.textContent = 'You’re off duty';
+    setTimeout(() => { passing = true; enterBtn.click(); passing = false; }, 900);
+  }, true);
+  document.querySelector('#replay')?.addEventListener('click', resetSwitch);
+  document.querySelector('#skip')?.addEventListener('click', resetSwitch);
 })();

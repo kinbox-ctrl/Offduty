@@ -1,7 +1,7 @@
 /* OFF DUTY — guest reels. Clicking an experience card opens a film strip of
    short testimonial "reels" that play one after another, story-style.
-   NOTE: the testimonials below are DEMO content (and are labelled as such on
-   screen). Replace REELS with real guest reviews before launch and set
+   NOTE: the testimonials below are DEMO content. While DEMO is true a single
+   small line under the strip says they are sample stories. Replace REELS with real guest reviews before launch and set
    DEMO = false to remove the label. */
 (() => {
   const DEMO = true;
@@ -65,6 +65,7 @@
       <button type="button" class="skip reels-pause" aria-pressed="false">Pause</button>
       <span class="reels-count" aria-live="polite"></span>
       <button type="button" class="enter reels-join" data-reels-join>Join our community</button>
+      ${DEMO ? '<small class="reels-note">Sample stories shown while our first getaways are being planned.</small>' : ''}
     </footer>`;
   document.body.append(dlg);
   const strip = dlg.querySelector('.reels-strip');
@@ -82,7 +83,7 @@
       el.innerHTML = `
         <img alt="" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
         <div class="reel-bars" aria-hidden="true">${set.items.map(() => '<i><b></b></i>').join('')}</div>
-        <div class="reel-top"><span class="reel-avatar"></span><span class="reel-who"><strong></strong><small></small></span>${DEMO ? '<em class="reel-demo">Demo review</em>' : ''}</div>
+        <div class="reel-top"><span class="reel-avatar"></span><span class="reel-who"><strong></strong><small></small></span></div>
         <div class="reel-body"><span class="reel-tag"></span><blockquote></blockquote><span class="reel-stars" role="img"></span></div>`;
       el.querySelector('img').src = photo;
       el.querySelector('.reel-avatar').textContent = who.split(/\s|&/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('');
