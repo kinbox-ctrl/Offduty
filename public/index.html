@@ -11,13 +11,15 @@
 <link rel="icon" href="logo.webp">
 <link rel="stylesheet" href="style.css?v=4">
 <link rel="stylesheet" href="escapes.css?v=2">
-<link rel="stylesheet" href="polish.css?v=42">
+<link rel="stylesheet" href="polish.css?v=45">
+<link rel="stylesheet" href="classic.css?v=2">
 <script src="community.js?v=1" defer></script>
-<script src="app.js?v=4" defer></script>
-<script src="destinations.js?v=2" defer></script>
+<script src="app.js?v=5" defer></script>
+<script src="destinations.js?v=3" defer></script>
+<script src="classic-deck.js?v=1" defer></script>
 <script src="explore.js?v=2" defer></script>
-<script src="polish.js?v=7" defer></script>
-<script src="decor.js?v=5" defer></script>
+<script src="polish.js?v=8" defer></script>
+<script src="decor.js?v=6" defer></script>
 </head>
 <body>
 <section id="opening" class="opening" aria-labelledby="opening-title">
@@ -53,14 +55,7 @@
   <button id="skip-film" class="skip">Skip intro</button>
 </section>
 <main id="experience" hidden>
-  <header class="top main-header">
-    <span class="wordmark">OFF<span>DUTY</span><i>.</i></span>
-    <nav class="main-header-links" aria-label="Main navigation">
-      <a href="#about-us">About Us</a>
-      <a href="#contact">Contact</a>
-      <a href="#getaway">Our Packages</a>
-    </nav>
-  </header>
+  <header class="top"><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><button class="skip" id="replay">Replay intro</button></header>
   <section class="destination slide" id="film" aria-label="OFF DUTY experience film">
     <div class="film-slides" aria-hidden="true">
       <picture class="film-slide is-on"><source media="(max-width:760px)" srcset="hero-1-m.webp"><img src="hero-1.webp" alt="" fetchpriority="high" decoding="async"></picture>
@@ -71,23 +66,14 @@
     </div>
     <div class="film-content">
       <p class="eyebrow">THE OFF DUTY EXPERIENCE</p>
-      <h1 tabindex="-1" id="reveal" class="hero-headlines" aria-label="Your Quick Reset Starts Here.">
-        <span class="hero-headline-current" aria-hidden="true">Your Quick Reset Starts Here.</span>
-        <span class="hero-headline-reserve" aria-hidden="true">Your Quick Reset Starts Here.</span>
-        <span class="hero-headline-reserve" aria-hidden="true">Leave the Routine. Find Your People.</span>
-        <span class="hero-headline-reserve" aria-hidden="true">Strangers Today. Memories Forever.</span>
-        <span class="hero-headline-reserve" aria-hidden="true">Escape the Ordinary.</span>
-        <span class="hero-headline-reserve" aria-hidden="true">Less Planning. More Experiencing.</span>
-        <span class="hero-headline-reserve" aria-hidden="true">Good People. Great Stories.</span>
-        <span class="hero-headline-reserve" aria-hidden="true">Make Your Weekends Unforgettable.</span>
-        <span class="hero-headline-reserve" aria-hidden="true">Take A Break. Make Memories.</span>
-      </h1>
+      <h1 tabindex="-1" id="reveal">Leave the routine <em>behind.</em></h1>
+      <p class="destination-copy">Wake up in the hills, catch sunset by the sea, and stay out for the music. OFF DUTY brings the stay, the plans, and the people together.</p>
       <div class="film-actions">
         <a class="enter" href="#getaway">Explore the Getaway</a>
         <button class="experience-link" data-open-join type="button">Join Our Community</button>
       </div>
     </div>
-</section>
+  </section>
   <nav class="slide-nav" aria-label="Explore OFF DUTY">
     <a href="#film">The Film</a>
     <a href="#getaway">The Getaway</a>
@@ -100,156 +86,36 @@
   <section class="slide getaway" id="getaway" aria-labelledby="getaway-title">
     <header class="slide-heading">
       <p class="eyebrow">THE OFF DUTY GETAWAY</p>
-      <h2 id="getaway-title">One Package. <em>Four Experiences. Endless Memories.</em></h2>
-      <p>Everything comes together in one package, so you can focus on enjoying the experience.</p>
+      <h2 id="getaway-title">One package.<br><em>The complete getaway.</em></h2>
+      <p>From the first pickup to the last breakfast, we bring the trip together with local hospitality partners.</p>
     </header>
-    <div class="destination-deck package-deck" role="region" aria-label="What’s in the getaway?">
-      <div class="destination-stack package-stack" aria-live="off">
-        <article class="destination-card package-card" style="--package-slot:0" data-slot="0">
-          <div class="package-card-photos">
-            <div class="package-scene"><img src="montage-coach-landscape.webp" alt="" loading="lazy" decoding="async"></div>
-            <div class="package-scene"><img src="montage-hills-landscape-native.webp" alt="" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="package-card-caption">
-            <h3><span>01.</span> Travel &amp; Sightseeing</h3>
-            <button type="button" class="skip package-open" aria-haspopup="dialog" aria-label="Explore more about Travel &amp; Sightseeing">Explore More →</button>
-          </div>
-          <template>
-            <p class="eyebrow">01. TRAVEL &amp; SIGHTSEEING</p>
-            <h2 id="package-detail-title">The Journey Is Part of the Experience.</h2>
-            <p>Travel should be more than getting from one destination to another. It&#x27;s about the scenic routes, unexpected discoveries and places you explore along the way.</p>
-            <h3>What You Can Experience</h3>
-            <ul>
-              <li>Comfortable group transportation.</li>
-              <li>Scenic mountain and countryside drives.</li>
-              <li>Curated sightseeing and local exploration.</li>
-              <li>Hidden spots and beautiful viewpoints.</li>
-              <li>Local experiences and destination discoveries.</li>
-              <li>Planned stops for photography and memorable moments.</li>
-            </ul>
-            <h3>The OFF DUTY Touch</h3>
-            <p>From the first pickup to the final destination, we bring the journey together so you can sit back, explore and enjoy every moment.</p>
-            <p class="package-closing">Don&#x27;t Just Reach the Destination. Experience the Journey.</p>
-          </template>
+    <div class="destination-deck classic-deck" role="region" aria-label="What’s in the getaway?">
+      <div class="destination-stack classic-stack" aria-live="polite" aria-atomic="true">
+        <article class="destination-card classic-card" data-position="front">
+          <img src="montage-coach-portrait.webp" alt="" loading="lazy" decoding="async">
+          <div><h3>Travel &amp; Sightseeing</h3><p>Luxury coach journeys, mountain roads, and local discoveries.</p></div>
         </article>
-        <article class="destination-card package-card" style="--package-slot:1" data-slot="1">
-          <div class="package-card-photos">
-            <div class="package-scene"><img src="card-stays.webp" alt="" loading="lazy" decoding="async"></div>
-            <div class="package-scene"><img src="montage-food-landscape-native.webp" alt="" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="package-card-caption">
-            <h3><span>02.</span> Premium Stays &amp; Meals</h3>
-            <button type="button" class="skip package-open" aria-haspopup="dialog" aria-label="Explore more about Premium Stays &amp; Meals">Explore More →</button>
-          </div>
-          <template>
-            <p class="eyebrow">02. PREMIUM STAYS &amp; MEALS</p>
-            <h2 id="package-detail-title">Stay Somewhere Worth Escaping To.</h2>
-            <p>Where you stay is an important part of your getaway. We bring together handpicked hospitality partners and distinctive stays that make every escape more special.</p>
-            <h3>What You Can Experience</h3>
-            <ul>
-              <li>Handpicked premium hotels and resorts.</li>
-              <li>Scenic rooms and beautiful surroundings.</li>
-              <li>Comfortable and thoughtfully selected accommodation.</li>
-              <li>Curated breakfast, lunch and dinner experiences.</li>
-              <li>Group dining and shared meals.</li>
-              <li>Snacks and refreshments during the getaway.</li>
-            </ul>
-            <h3>The OFF DUTY Touch</h3>
-            <p>We bring hospitality, comfort and food together so you can enjoy your getaway without worrying about the little details.</p>
-            <p class="package-closing">Beautiful Places. Great Food. Better Memories.</p>
-          </template>
+        <article class="destination-card classic-card" data-position="next" aria-hidden="true">
+          <img src="film-cover.webp" alt="" loading="lazy" decoding="async">
+          <div><h3>Premium Stays &amp; Meals</h3><p>Mountain-view rooms, curated meals, and shared tables.</p></div>
         </article>
-        <article class="destination-card package-card" style="--package-slot:2" data-slot="2">
-          <div class="package-card-photos">
-            <div class="package-scene"><img src="montage-party-landscape-native.webp" alt="" loading="lazy" decoding="async"></div>
-            <div class="package-scene"><img src="card-games.webp" alt="" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="package-card-caption">
-            <h3><span>03.</span> Party, Entertainment &amp; Activities</h3>
-            <button type="button" class="skip package-open" aria-haspopup="dialog" aria-label="Explore more about Party, Entertainment &amp; Activities">Explore More →</button>
-          </div>
-          <template>
-            <p class="eyebrow">03. PARTY, ENTERTAINMENT &amp; ACTIVITIES</p>
-            <h2 id="package-detail-title">Great Music. Great Vibes. Unforgettable Nights.</h2>
-            <p>When the sun goes down, the OFF DUTY experience comes alive.</p>
-            <p>From high-energy DJ nights and live music to bonfire sessions, refreshing drinks, snacks and interactive games, we bring people together for evenings worth remembering.</p>
-            <h3>What You Can Experience</h3>
-            <h4>Party &amp; DJ Nights</h4>
-            <ul>
-              <li>Curated DJ nights and themed parties.</li>
-              <li>Dance floors, great music and lively atmospheres.</li>
-              <li>Group celebrations and special party experiences.</li>
-            </ul>
-            <h4>Drinks &amp; Snacks</h4>
-            <ul>
-              <li>Unlimited selected drinks and snacks during the designated party session.</li>
-              <li>Party refreshments served for a limited duration of approximately 2–3 hours.</li>
-              <li>A curated selection of drinks and snacks, as specified in the getaway package.</li>
-            </ul>
-            <h4>Live Music &amp; Bonfire</h4>
-            <ul>
-              <li>Live singers and acoustic music sessions.</li>
-              <li>Bonfire evenings and outdoor gatherings.</li>
-              <li>Relaxed music sessions under the stars.</li>
-            </ul>
-            <h4>Games &amp; Activities</h4>
-            <ul>
-              <li>Interactive games like Mafia, Traitors and group challenges.</li>
-              <li>Outdoor adventures and recreational activities.</li>
-              <li>Team games, social activities and group entertainment.</li>
-            </ul>
-            <h3>The OFF DUTY Touch</h3>
-            <p>We don't just plan a party. We create an atmosphere where people connect, celebrate, dance, laugh and make memories together.</p>
-            <p class="package-closing">Good Music. Unlimited Vibes. Memories Without Limits.</p>
-            <p class="package-clarification"><strong>Package clarification:</strong> Unlimited selected drinks and snacks are available only during the specified 2–3-hour party session, not throughout the entire getaway. Exact selections, duration and applicable terms will be mentioned in each package.</p>
-          </template>
+        <article class="destination-card classic-card" data-position="rear" aria-hidden="true">
+          <img src="montage-party-portrait-native.webp" alt="" loading="lazy" decoding="async">
+          <div><h3>Entertainment &amp; Activities</h3><p>DJ nights, live music, bonfires, and group games.</p></div>
         </article>
-        <article class="destination-card package-card" style="--package-slot:-1" data-slot="-1" inert>
-          <div class="package-card-photos">
-            <div class="package-scene"><img src="montage-camping-landscape-native.webp" alt="" loading="lazy" decoding="async"></div>
-            <div class="package-scene"><img src="journey-summit.webp" alt="" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="package-card-caption">
-            <h3><span>04.</span> People &amp; Memories</h3>
-            <button type="button" class="skip package-open" aria-haspopup="dialog" aria-label="Explore more about People &amp; Memories">Explore More →</button>
-          </div>
-          <template>
-            <p class="eyebrow">04. PEOPLE &amp; MEMORIES</p>
-            <h2 id="package-detail-title">Come as Strangers. Leave With Stories.</h2>
-            <p>Sometimes, the best part of travelling is the people you meet along the way.</p>
-            <p>OFF DUTY brings together solo travellers, professionals, creators, entrepreneurs and people from different walks of life to share experiences, build connections and create friendships.</p>
-            <h3>What You Can Experience</h3>
-            <ul>
-              <li>Meet like-minded travellers.</li>
-              <li>Social meetups and icebreaker activities.</li>
-              <li>Group games and interactive experiences.</li>
-              <li>Networking with founders and professionals.</li>
-              <li>Community-led getaways and special gatherings.</li>
-              <li>Professional photography and travel videos.</li>
-            </ul>
-            <h3>The OFF DUTY Touch</h3>
-            <p>Whether you arrive solo or with friends, every getaway gives you an opportunity to connect, share stories and become part of something bigger.</p>
-            <p class="package-closing">New Places. New People. Stories That Stay.</p>
-          </template>
+        <article class="destination-card classic-card" data-position="previous" aria-hidden="true">
+          <img src="journey-summit.webp" alt="" loading="lazy" decoding="async">
+          <div><h3>People &amp; Memories</h3><p>Meet your travel crew and share moments worth keeping.</p></div>
         </article>
       </div>
       <div class="destination-controls">
-        <button type="button" class="skip package-arrow" data-destination-step="-1" aria-label="Previous inclusions">‹</button>
+        <button type="button" class="skip" data-destination-step="-1">Previous</button>
         <span class="destination-count" aria-hidden="true">1 / 4</span>
-        <button type="button" class="skip package-arrow" data-destination-step="1" aria-label="Next inclusions">›</button>
+        <button type="button" class="skip" data-destination-step="1">Next</button>
         <button type="button" class="skip destination-autoplay" hidden>Pause rotation</button>
       </div>
     </div>
-    <p class="package-note">Inclusions vary by destination and package.</p>
-    <div class="package-final">
-      <h3>Four Experiences. One Complete Getaway.</h3>
-      <p>Travel, stay, food, entertainment and people — brought together in one experience.</p>
-      <a class="enter" href="#destinations">Explore Upcoming Getaways</a>
-    </div>
-    <dialog class="package-detail" aria-labelledby="package-detail-title">
-      <form method="dialog"><button type="submit" class="skip" autofocus>Close details</button></form>
-      <div class="package-detail-copy"></div>
-    </dialog>
+    <p class="classic-note">Inclusions vary by destination and package.</p>
   </section>
   <section class="slide experiences experience-showcase" id="categories" aria-labelledby="categories-title">
     <div class="experience-stage">

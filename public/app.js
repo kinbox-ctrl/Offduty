@@ -310,10 +310,10 @@ joinDialog.addEventListener('focusin', stopFilm);
 joinDialog.addEventListener('close', startFilm);
 
 const heroHeadlines = document.querySelector('.hero-headlines');
-const headlineText = heroHeadlines.querySelector('.hero-headline-current');
-const headlineLines = [...heroHeadlines.querySelectorAll('.hero-headline-reserve')].map(line => line.textContent);
+const headlineText = heroHeadlines?.querySelector('.hero-headline-current');
+const headlineLines = heroHeadlines ? [...heroHeadlines.querySelectorAll('.hero-headline-reserve')].map(line => line.textContent) : [];
 
-if ('IntersectionObserver' in window) {
+if (heroHeadlines && 'IntersectionObserver' in window) {
   let visible = false;
   let index = 0;
   let length = headlineLines[0].length;

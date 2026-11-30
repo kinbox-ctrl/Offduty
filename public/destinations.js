@@ -1,7 +1,7 @@
 const carouselReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const carouselReadingTime = 6000;
 
-document.querySelectorAll('.destination-deck').forEach(deck => {
+document.querySelectorAll('.destination-deck:not(.classic-deck)').forEach(deck => {
   const isPackage = deck.classList.contains('package-deck');
   const carouselInterval = isPackage ? 2000 : 1500;
   const stack = deck.querySelector('.destination-stack');

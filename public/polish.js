@@ -120,6 +120,11 @@
     void el.offsetWidth;                               // commit the hidden state so the fade-in runs
     el.classList.add('is-in'); show(0);
   }
-  document.querySelector('#replay')?.addEventListener('click', resetSwitch);
+  // Replay intro: back to the opening screen with the switch reset
+  document.querySelector('#replay')?.addEventListener('click', () => {
+    resetSwitch();
+    main.hidden = true; opening.hidden = false; enterBtn.disabled = false;
+    window.scrollTo(0, 0); enterBtn.focus({ preventScroll: true });
+  });
   document.querySelector('#skip')?.addEventListener('click', resetSwitch);
 })();
