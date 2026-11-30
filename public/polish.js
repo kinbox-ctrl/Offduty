@@ -153,7 +153,7 @@
 
   const HOLD = 800;
 
-  function playShow() {
+  function playWall() {
     const perks = [...opening.querySelectorAll('.opening-badges li')].slice(0, SHOW.length);
     const n = perks.length;
     const el = document.createElement('div');
@@ -203,6 +203,66 @@
     void el.offsetWidth;                               // commit the hidden state so the fade-in runs
     el.classList.add('is-in'); show(0);
   }
+  // Where each snapshot lands on the table: [x %, y %, tilt] — wide screens, then phones.
+  const SPOTS = small
+    ? [[29, 24, -7], [71, 27, 5], [28, 50, 6], [72, 53, -5], [29, 76, -4], [71, 79, 7], [50, 51, -2]]
+    : [[15, 33, -7], [38, 30, 4], [62, 33, -3], [85, 30, 6], [27, 71, 5], [50, 69, -4], [73, 71, 3]];
+  const PILE_HOLD = 900, PILE_STEP = 620, PILE_WELCOME = 2300;
+
+  function playPile() {
+    const perks = [...opening.querySelectorAll('.opening-badges li')].slice(0, SHOW.length);
+    const n = perks.length;
+    const el = document.createElement('div');
+    el.className = 'od-show od-pile';
+    el.innerHTML = `
+      <div class="od-bg" aria-hidden="true"><img class="is-on" src="${WELCOME_BG}" alt=""></div>
+      <button type="button" class="skip od-skip">Skip</button>
+      <p class="od-head"><span>Out of office</span><b>Your weekend, in ${n} snapshots.</b></p>
+      <div class="od-table" aria-live="polite">
+        ${perks.map((li, i) => `<figure class="od-snap" aria-hidden="true" style="--x:${SPOTS[i][0]}%;--y:${SPOTS[i][1]}%;--r:${SPOTS[i][2]}deg;--fx:${(SPOTS[i][0] - 50) * 2.4}vw;--fy:${(SPOTS[i][1] - 50) * 2.4}vh;z-index:${i + 1}"><span class="od-pin">${li.querySelector('svg').outerHTML}</span><img src="${SHOW[i][0]}" alt=""><figcaption><strong></strong><small></small></figcaption></figure>`).join('')}
+      </div>
+      <p class="od-count" aria-hidden="true"><i></i> / ${String(n).padStart(2, '0')}</p>
+      <div class="od-step od-welcome" aria-hidden="true"><img src="logo.webp" alt="OFF DUTY"><strong>Welcome to <em>Off Duty.</em></strong><p>Take a break. Make memories.</p></div>`;
+    const snaps = [...el.querySelectorAll('.od-snap')];
+    const count = el.querySelector('.od-count i');
+    const welcome = el.querySelector('.od-welcome');
+    perks.forEach((li, i) => {
+      snaps[i].querySelector('strong').textContent = li.textContent.trim();
+      snaps[i].querySelector('small').textContent = SHOW[i][1];
+    });
+    document.body.append(el);
+    let timer, ended = false;
+    const show = (i) => {
+      if (i < n) {                                     // drop the next snapshot onto the table
+        snaps.forEach((s, k) => { s.classList.toggle('is-on', k <= i); s.classList.toggle('is-new', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
+        count.textContent = String(i + 1).padStart(2, '0');
+        timer = setTimeout(() => show(i + 1), i === n - 1 ? PILE_STEP + PILE_HOLD : PILE_STEP);
+        return;
+      }
+      el.classList.add('is-welcome');                  // the pile scatters and the welcome steps forward
+      snaps.forEach((s) => s.setAttribute('aria-hidden', 'true'));
+      welcome.classList.add('is-on'); welcome.setAttribute('aria-hidden', 'false');
+      timer = setTimeout(finish, PILE_WELCOME);
+    };
+    const finish = () => {
+      if (ended) return;
+      ended = true; clearTimeout(timer);
+      document.querySelector('#skip').click();        // the site appears underneath…
+      el.classList.add('is-leaving');                  // …and the showcase fades away over it
+      setTimeout(() => el.remove(), 1100);
+    };
+    el.querySelector('.od-skip').addEventListener('click', finish);
+    void el.offsetWidth;                               // commit the hidden state so the fade-in runs
+    el.classList.add('is-in'); show(0);
+  }
+  // Which showcase plays after the switch: 'pile' (polaroid snapshots, current) or 'wall' (photo panels, kept as a backup).
+  // Add ?intro=wall or ?intro=pile to the address to preview the other one.
+  const INTRO_STYLE = 'pile';
+  function playShow() {
+    const pick = new URLSearchParams(location.search).get('intro') || INTRO_STYLE;
+    (pick === 'wall' ? playWall : playPile)();
+  }
+
   // Replay intro: back to the opening screen with the switch reset
   document.querySelector('#replay')?.addEventListener('click', () => {
     resetSwitch();
