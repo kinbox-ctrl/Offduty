@@ -794,3 +794,34 @@ main footer{border-top-color:transparent}
   main#experience .brand-info{max-width:none;padding-inline:var(--edge)}
   main#experience .escape-banner{padding-inline:var(--edge)}
 }
+
+/* the wordmark and About / Contact / Our Packages always sit on their own row under the pill nav, so the pill never covers them */
+main#experience>.top{padding-top:4.6rem}
+@media(min-width:1181px){main#experience>.top{padding-top:6.8rem}}
+
+/* ============ Alignment clean-up after the merge ============ */
+/* package cards: photos run edge to edge so they line up with the torn divider and the card border */
+.package-card>.package-card-photos{padding:0;margin:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.package-card>.package-card-caption{margin:0;border:0;border-top:1px solid #ffffff14;border-radius:0;padding:.9rem 1.1rem 1rem}
+/* round arrow buttons: the arrow sits dead centre */
+.destination-controls .skip,.community-arrows .skip,.experience-picker-controls .skip{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.destination-controls .skip[data-destination-step],.community-arrows .skip[data-community-step],.experience-picker-arrow{width:2.75rem;height:2.75rem;min-height:0;padding:0 0 .12em;flex:none}
+/* the getaway cards now fill the row, so the side decorations there would only peek out from behind them */
+.getaway .decor-side{display:none}
+.community-slide .n5{top:6.5rem}
+
+/* ============ Type: our own fonts (Georgia display, Arial text), not the reference's Caveat / Cormorant ============ */
+#getaway-title{font:400 clamp(2.4rem,5vw,4.6rem)/1 Georgia,serif;letter-spacing:-.045em}
+#getaway-title em{font-style:italic;font-weight:400;color:var(--accent)}
+.closing-invitation h2{font:400 clamp(3rem,8vw,6.6rem)/.95 Georgia,serif;letter-spacing:-.05em}
+.closing-invitation h2 em{font-weight:400;font-style:italic;color:var(--accent)}
+.scenic-caption h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1}
+.experience-showcase .experience-stage-caption h3{font-family:Georgia,serif;font-weight:400;text-transform:none;letter-spacing:-.04em;line-height:1}
+@media(min-width:900px) and (min-height:560px){
+  main#experience #getaway-title{font-size:3.3rem;line-height:1.05}
+  /* every section shares the same left and right edge */
+  main#experience .getaway,main#experience .explore{max-width:none}
+  main#experience .experience-stage-inner{padding-inline:var(--edge)}
+  main#experience .destinations{padding-inline:var(--edge)}
+  main#experience .destinations>*{max-width:none}
+}
