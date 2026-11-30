@@ -32,4 +32,26 @@
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+
+  // hero slideshow: sharp stills, slow GPU-driven drift (replaces the old baked video)
+  const slides = [...document.querySelectorAll('.film-slide')];
+  const filmEl = document.querySelector('#film');
+  if (slides.length > 1 && !reduced) {
+    let i = 0, timer, onScreen = false;
+    const next = () => {
+      slides[i].classList.remove('is-on');
+      i = (i + 1) % slides.length;
+      const img = slides[i].querySelector('img'); img.loading = 'eager';
+      slides[i].classList.add('is-on');
+      const after = slides[(i + 1) % slides.length].querySelector('img'); after.loading = 'eager';
+    };
+    const sync = () => {
+      clearInterval(timer);
+      filmEl.classList.toggle('film-paused', !onScreen);
+      if (onScreen && !main.hidden && !document.hidden) timer = setInterval(next, 5200);
+    };
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(filmEl);
+    document.addEventListener('visibilitychange', sync);
+    new MutationObserver(sync).observe(main, { attributes: true, attributeFilter: ['hidden'] });
+  }
 })();

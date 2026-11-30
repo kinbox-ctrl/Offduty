@@ -52,10 +52,10 @@ document.querySelector('#replay').addEventListener('click', () => {
 });
 
 const experiences = [
-  ['Luxury Stays', 'stay.webp', 'stays', 'Slow mornings, warm interiors and mountain views. Settle in after a day outdoors and wake up with the hills outside your window.'],
-  ['DJ Nights & Live Music', 'music.webp', 'music', 'Take the evening from live sets to the dance floor. When the sun drops behind the hills, the music takes over.'],
-  ['Games & Activities', 'games.webp', 'games', 'Get outside, get a game going and meet the people you came to the mountains with. Leave some time to explore the hills at your own pace.'],
-  ['Bonfires & Parties', 'fire.webp', 'fire', 'Pull up a seat by the fire, trade stories and spend the rest of the night under the mountain sky.'],
+  ['Luxury Stays', 'card-stays.webp', 'stays', 'Slow mornings, warm interiors and mountain views. Settle in after a day outdoors and wake up with the hills outside your window.'],
+  ['DJ Nights & Live Music', 'card-music.webp', 'music', 'Take the evening from live sets to the dance floor. When the sun drops behind the hills, the music takes over.'],
+  ['Games & Activities', 'card-games.webp', 'games', 'Get outside, get a game going and meet the people you came to the mountains with. Leave some time to explore the hills at your own pace.'],
+  ['Bonfires & Parties', 'card-fire.webp', 'fire', 'Pull up a seat by the fire, trade stories and spend the rest of the night under the mountain sky.'],
 ];
 const cards = document.querySelector('#cards');
 const detail = document.querySelector('#detail');
@@ -262,7 +262,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     if (!entry.isIntersecting) return;
     lensObserver.disconnect();
     const looks = ['stays', 'games', 'music', 'fire'];
-    const photos = ['stay.webp', 'games.webp', 'montage-party-landscape-native.webp', 'montage-camping-landscape-native.webp'];
+    const photos = ['card-stays.webp', 'card-games.webp', 'montage-party-landscape-native.webp', 'montage-camping-landscape-native.webp'];
 
     Promise.all(photos.map(src => {
       const photo = new Image();

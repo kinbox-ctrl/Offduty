@@ -6,15 +6,16 @@
 <meta name="description" content="Curated escapes by OFF DUTY. Mountain stays, good food, live music and the people you’ll remember the trip with.">
 <title>OFF DUTY | The Mountain Escape</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="polish.css?v=3">
+<link rel="stylesheet" href="polish.css?v=9">
 <link rel="preload" as="image" href="himalayan-intro.webp" fetchpriority="high">
 <link rel="preload" as="image" href="montage-camping-portrait-native.webp" media="(orientation: portrait)">
 <link rel="preload" as="image" href="montage-camping-landscape-native.webp" media="(orientation: landscape)">
-<link rel="preload" as="image" href="destination-river.webp">
-<script src="app.js" defer></script>
+<link rel="preload" as="image" href="montage-party-landscape-native.webp">
+<script src="app.js?v=3" defer></script>
 <script src="destinations.js" defer></script>
 <script src="explore.js?v=2" defer></script>
-<script src="polish.js?v=1" defer></script>
+<script src="polish.js?v=2" defer></script>
+<script src="reels.js?v=2" defer></script>
 </head>
 <body>
 <section id="opening" class="opening" aria-labelledby="opening-title">
@@ -43,14 +44,21 @@
     <img src="montage-camping-landscape-native.webp" alt="">
   </picture>
   <picture class="intro-river">
-    <img src="destination-river.webp" alt="">
+    <img src="montage-party-landscape-native.webp" alt="">
   </picture>
   <button id="skip-film" class="skip">Skip intro</button>
 </section>
 <main id="experience" hidden>
   <header class="top"><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><button class="skip" id="replay">Replay intro</button></header>
   <section class="destination slide" id="film" aria-label="OFF DUTY experience film">
-    <video id="experience-film" src="experience.mp4" muted loop playsinline preload="auto" poster="film-cover.webp" aria-hidden="true"></video>
+    <div class="film-slides" aria-hidden="true">
+      <picture class="film-slide is-on"><source media="(max-width:760px)" srcset="hero-1-m.webp"><img src="hero-1.webp" alt="" fetchpriority="high" decoding="async"></picture>
+      <picture class="film-slide"><source media="(max-width:760px)" srcset="hero-2-m.webp"><img src="hero-2.webp" alt="" loading="lazy" decoding="async"></picture>
+      <picture class="film-slide"><source media="(max-width:760px)" srcset="hero-3-m.webp"><img src="hero-3.webp" alt="" loading="lazy" decoding="async"></picture>
+      <picture class="film-slide"><source media="(max-width:760px)" srcset="hero-4-m.webp"><img src="hero-4.webp" alt="" loading="lazy" decoding="async"></picture>
+      <picture class="film-slide"><source media="(max-width:760px)" srcset="hero-5-m.webp"><img src="hero-5.webp" alt="" loading="lazy" decoding="async"></picture>
+    </div>
+    <video id="experience-film" muted playsinline preload="none" hidden aria-hidden="true"></video>
     <div class="film-content">
       <p class="eyebrow">THE OFF DUTY EXPERIENCE</p>
       <h1 tabindex="-1" id="reveal">Leave the routine <em>behind.</em></h1>
@@ -161,7 +169,7 @@
     <div class="destination-deck" role="region" aria-label="Destinations we’re exploring">
       <div class="destination-stack" aria-live="polite" aria-atomic="true">
         <article class="destination-card itinerary-card" data-position="front">
-          <img class="itinerary-photo" src="stay.webp" alt="" loading="lazy" decoding="async">
+          <img class="itinerary-photo" src="card-stays.webp" alt="" loading="lazy" decoding="async">
           <div class="itinerary-body">
             <p class="eyebrow itinerary-label">Illustrative itinerary</p>
             <h3>The Manali Escape</h3>
@@ -183,7 +191,7 @@
           </template>
         </article>
         <article class="destination-card itinerary-card" data-position="next" aria-hidden="true" inert>
-          <img class="itinerary-photo" src="destination-town.webp" alt="" loading="lazy" decoding="async">
+          <img class="itinerary-photo" src="destination-town-2x.webp" alt="" loading="lazy" decoding="async">
           <div class="itinerary-body">
             <p class="eyebrow itinerary-label">Illustrative itinerary</p>
             <h3>The Shimla Retreat</h3>
@@ -205,7 +213,7 @@
           </template>
         </article>
         <article class="destination-card itinerary-card" data-position="rear" data-side="right" aria-hidden="true" inert>
-          <img class="itinerary-photo" src="destination-peaks.webp" alt="" loading="lazy" decoding="async">
+          <img class="itinerary-photo" src="destination-peaks-2x.webp" alt="" loading="lazy" decoding="async">
           <div class="itinerary-body">
             <p class="eyebrow itinerary-label">Illustrative itinerary</p>
             <h3>The Sissu Valley Escape</h3>
@@ -227,7 +235,7 @@
           </template>
         </article>
         <article class="destination-card itinerary-card" data-position="rear" data-side="right" aria-hidden="true" inert>
-          <img class="itinerary-photo" src="mountain.webp" alt="" loading="lazy" decoding="async">
+          <img class="itinerary-photo" src="hero-5-m.webp" alt="" loading="lazy" decoding="async">
           <div class="itinerary-body">
             <p class="eyebrow itinerary-label">Illustrative itinerary</p>
             <h3>The McLeod Ganj Getaway</h3>
@@ -248,7 +256,7 @@
           </template>
         </article>
         <article class="destination-card itinerary-card" data-position="rear" data-side="left" aria-hidden="true" inert>
-          <img class="itinerary-photo" src="destination-pines.webp" alt="" loading="lazy" decoding="async">
+          <img class="itinerary-photo" src="destination-pines-2x.webp" alt="" loading="lazy" decoding="async">
           <div class="itinerary-body">
             <p class="eyebrow itinerary-label">Illustrative itinerary</p>
             <h3>The Jibhi Hideaway</h3>
@@ -310,7 +318,7 @@
         <p>Come solo, bring your favourite person or get the group chat out of town. Join for trip updates and tell us where you’d go next.</p>
         <button class="enter" type="button" data-open-join>Join our community</button>
       </div>
-      <img src="fire.webp" alt="Illustrative scene of friends gathered around a mountain bonfire" loading="lazy" width="506" height="506">
+      <img src="hero-2-m.webp" alt="Illustrative scene of friends watching the sunrise from a mountain ridge" loading="lazy" width="1280" height="640">
     </div>
   </section>
   <footer><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><small>Take a break. Make memories.</small><small>Destination and experience imagery is illustrative.</small></footer>
