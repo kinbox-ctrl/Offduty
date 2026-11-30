@@ -885,3 +885,32 @@ main footer{border-top-color:transparent}
   main#experience .closing-invitation h2{font-size:5rem}
   main#experience .closing-invitation-copy>p:not(.eyebrow):not(.closing-invitation-note){margin-block:1.1rem}
 }
+
+/* ============ Intro showcase v2: the weekend lands on the table as a pile of snapshots ============ */
+.od-pile{display:block}
+.od-pile .od-bg img{filter:blur(14px) saturate(.9);scale:1.12}
+.od-pile .od-bg::after{background:radial-gradient(80% 70% at 50% 50%,#080808b8,#080808f2)}
+.od-head{position:absolute;left:50%;top:clamp(1rem,3.4vh,2rem);translate:-50% 0;z-index:20;margin:0;display:grid;justify-items:center;gap:.35rem;width:max-content;max-width:calc(100% - 9rem);text-align:center;transition:opacity .5s ease,translate .6s ease}
+.od-head span{padding:.32rem .7rem;border-radius:999px;border:1px solid #ff8a3d80;background:#ff8a3d1f;color:var(--accent);font:700 .62rem/1 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.od-head b{font:italic 400 clamp(1rem,2.1vw,1.5rem)/1.15 Georgia,serif;color:#fff8ea}
+.od-table{position:absolute;inset:0}
+.od-snap{--w:min(21vw,35vh);position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0;padding:calc(var(--w) * .045) calc(var(--w) * .045) calc(var(--w) * .03);box-sizing:border-box;background:linear-gradient(175deg,#fffdf7,#efe8da);box-shadow:0 1.6rem 3rem #000000c7,0 .2rem .5rem #00000080;translate:-50% -50%;rotate:calc(var(--r) * 4);scale:1.75;opacity:0;transition:opacity .22s ease,scale .55s cubic-bezier(.2,1.25,.3,1),rotate .55s cubic-bezier(.2,1.25,.3,1),translate .95s cubic-bezier(.5,0,.2,1),filter .5s ease}
+.od-snap.is-on{opacity:1;scale:1;rotate:var(--r);filter:brightness(.72)}
+.od-snap.is-new{filter:none;box-shadow:0 1.6rem 3rem #000000c7,0 0 0 2px #ff8a3d,0 0 2.6rem #ff8a3d66}
+.od-snap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#222}
+.od-snap figcaption{display:grid;gap:.05em;padding:calc(var(--w) * .035) .1em 0;text-align:center;color:#2a1c0f}
+.od-snap strong{font:700 calc(var(--w) * .105)/1 "Caveat","Segoe Print","Bradley Hand",cursive}
+.od-snap small{font:400 calc(var(--w) * .052)/1.2 Arial,sans-serif;color:#5b4a3a;text-wrap:balance}
+.od-pin{position:absolute;left:calc(var(--w) * -.06);top:calc(var(--w) * -.06);display:grid;place-items:center;width:calc(var(--w) * .2);height:calc(var(--w) * .2);border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffc79a,#ff7a1f 70%);box-shadow:inset 0 1px 0 #ffffff8c,0 .4rem 1rem #00000099;scale:0;transition:scale .45s cubic-bezier(.2,1.5,.3,1) .18s}
+.od-snap.is-on .od-pin{scale:1}
+.od-pin svg{width:52%;height:52%;fill:none;stroke:#1b0e04;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.od-count{position:absolute;left:50%;bottom:clamp(.8rem,2.6vh,1.6rem);translate:-50% 0;z-index:20;margin:0;font:700 .7rem/1 Arial,sans-serif;letter-spacing:.28em;color:#ffffffb3;transition:opacity .4s ease}
+.od-count i{font-style:normal;color:var(--accent)}
+.od-pile .od-welcome{position:absolute;left:50%;top:50%;z-index:30;width:min(100% - 2rem,46rem);translate:-50% calc(-50% + 1.4rem);text-align:center}
+.od-pile .od-welcome.is-on{translate:-50% -50%;transition-delay:.35s}
+/* the pile scatters off the table as the welcome arrives */
+.od-pile.is-welcome .od-snap{translate:calc(-50% + var(--fx)) calc(-50% + var(--fy));rotate:calc(var(--r) * 5);opacity:0;transition:translate .95s cubic-bezier(.5,0,.2,1),rotate .95s ease,opacity .7s ease .2s}
+.od-pile.is-welcome .od-head,.od-pile.is-welcome .od-count{opacity:0}
+.od-pile.is-welcome .od-bg img{filter:blur(0) saturate(1);scale:1;transition:filter 1.4s ease,scale 2.4s ease-out}
+.od-pile.is-welcome .od-bg::after{background:radial-gradient(75% 65% at 50% 48%,#08080885,#080808eb)}
+@media(max-width:760px){.od-snap{--w:min(41vw,25vh)}.od-head{max-width:calc(100% - 7rem)}.od-head b{font-size:.95rem}}

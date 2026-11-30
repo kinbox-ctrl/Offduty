@@ -73,41 +73,52 @@
     ['card-games.webp', 'Where strangers become a crew.'],
   ];
   const WELCOME_BG = small ? 'hero-1-m.webp' : 'hero-1.webp';
-  const STEP = 800, WELCOME = 2000;
+  const STEP = 620, WELCOME = 2300;
   // warm the photos up while the visitor is still reading the intro
   if (!reduced) addEventListener('load', () => setTimeout(() => {
     for (const src of [...SHOW.map((s) => s[0]), WELCOME_BG]) new Image().src = src;
   }, 600));
 
+  // Where each snapshot lands on the table: [x %, y %, tilt] — wide screens, then phones.
+  const SPOTS = small
+    ? [[29, 24, -7], [71, 27, 5], [28, 50, 6], [72, 53, -5], [29, 76, -4], [71, 79, 7], [50, 51, -2]]
+    : [[15, 33, -7], [38, 30, 4], [62, 33, -3], [85, 30, 6], [27, 71, 5], [50, 69, -4], [73, 71, 3]];
+  const HOLD = 900;
+
   function playShow() {
     const perks = [...opening.querySelectorAll('.opening-badges li')].slice(0, SHOW.length);
     const n = perks.length;
     const el = document.createElement('div');
-    el.className = 'od-show';
-    el.style.setProperty('--od-step', STEP + 'ms');
+    el.className = 'od-show od-pile';
     el.innerHTML = `
-      <div class="od-bg" aria-hidden="true">${SHOW.slice(0, n).map((s) => `<img src="${s[0]}" alt="">`).join('')}<img src="${WELCOME_BG}" alt=""></div>
+      <div class="od-bg" aria-hidden="true"><img class="is-on" src="${WELCOME_BG}" alt=""></div>
       <button type="button" class="skip od-skip">Skip</button>
-      <div class="od-stage" aria-live="polite">
-        ${perks.map((li, i) => `<div class="od-step" aria-hidden="true"><span class="od-num">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span><span class="od-icon">${li.querySelector('svg').outerHTML}</span><strong></strong><p></p></div>`).join('')}
-        <div class="od-step od-welcome" aria-hidden="true"><img src="logo.webp" alt="OFF DUTY"><strong>Welcome to <em>Off Duty.</em></strong><p>Take a break. Make memories.</p></div>
+      <p class="od-head"><span>Out of office</span><b>Your weekend, in ${n} snapshots.</b></p>
+      <div class="od-table" aria-live="polite">
+        ${perks.map((li, i) => `<figure class="od-snap" aria-hidden="true" style="--x:${SPOTS[i][0]}%;--y:${SPOTS[i][1]}%;--r:${SPOTS[i][2]}deg;--fx:${(SPOTS[i][0] - 50) * 2.4}vw;--fy:${(SPOTS[i][1] - 50) * 2.4}vh;z-index:${i + 1}"><span class="od-pin">${li.querySelector('svg').outerHTML}</span><img src="${SHOW[i][0]}" alt=""><figcaption><strong></strong><small></small></figcaption></figure>`).join('')}
       </div>
-      <ol class="od-track" aria-hidden="true">${perks.map(() => '<li></li>').join('')}</ol>`;
-    const steps = [...el.querySelectorAll('.od-step')];
-    const bgs = [...el.querySelectorAll('.od-bg img')];
-    const dots = [...el.querySelectorAll('.od-track li')];
+      <p class="od-count" aria-hidden="true"><i></i> / ${String(n).padStart(2, '0')}</p>
+      <div class="od-step od-welcome" aria-hidden="true"><img src="logo.webp" alt="OFF DUTY"><strong>Welcome to <em>Off Duty.</em></strong><p>Take a break. Make memories.</p></div>`;
+    const snaps = [...el.querySelectorAll('.od-snap')];
+    const count = el.querySelector('.od-count i');
+    const welcome = el.querySelector('.od-welcome');
     perks.forEach((li, i) => {
-      steps[i].querySelector('strong').textContent = li.textContent.trim();
-      steps[i].querySelector('p').textContent = SHOW[i][1];
+      snaps[i].querySelector('strong').textContent = li.textContent.trim();
+      snaps[i].querySelector('small').textContent = SHOW[i][1];
     });
     document.body.append(el);
     let timer, ended = false;
     const show = (i) => {
-      steps.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.classList.toggle('is-past', k < i); s.setAttribute('aria-hidden', String(k !== i)); });
-      bgs.forEach((b, k) => b.classList.toggle('is-on', k === i));
-      dots.forEach((d, k) => { d.classList.toggle('is-done', k < i); d.classList.toggle('is-on', k === i); });
-      el.classList.toggle('is-welcome', i === n);
-      timer = setTimeout(i < n ? () => show(i + 1) : finish, i < n ? STEP : WELCOME);
+      if (i < n) {                                     // drop the next snapshot onto the table
+        snaps.forEach((s, k) => { s.classList.toggle('is-on', k <= i); s.classList.toggle('is-new', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
+        count.textContent = String(i + 1).padStart(2, '0');
+        timer = setTimeout(() => show(i + 1), i === n - 1 ? STEP + HOLD : STEP);
+        return;
+      }
+      el.classList.add('is-welcome');                  // the pile scatters and the welcome steps forward
+      snaps.forEach((s) => s.setAttribute('aria-hidden', 'true'));
+      welcome.classList.add('is-on'); welcome.setAttribute('aria-hidden', 'false');
+      timer = setTimeout(finish, WELCOME);
     };
     const finish = () => {
       if (ended) return;
