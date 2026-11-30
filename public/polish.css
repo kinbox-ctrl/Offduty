@@ -844,3 +844,22 @@ main footer{border-top-color:transparent}
 .explore{padding-block:clamp(3.75rem,8vw,7rem);max-width:none;margin:0}
 .explore .slide-heading{margin-bottom:0}
 .explore .xp{margin-top:clamp(1.75rem,4vw,3rem)}
+
+/* Step Inside fits one screen on desktop: compact heading, viewer takes the rest of the height */
+@media(min-width:900px) and (min-height:560px){
+  main#experience .explore{box-sizing:border-box;height:100svh;min-height:0;padding-block:5.2rem 1rem;display:flex;flex-direction:column;overflow:hidden}
+  main#experience .explore .slide-heading{flex:none;row-gap:.2rem}
+  main#experience .explore .slide-heading>.eyebrow{margin-bottom:.5rem}
+  main#experience .explore #explore-title{font-size:3.4rem;line-height:1;margin:0;white-space:nowrap}
+  main#experience .explore #explore-title br{display:none}
+  main#experience .explore .slide-heading p:last-child{margin:0 0 .35rem}
+  main#experience .explore .xp{flex:1;min-height:0;margin-top:1.1rem;display:flex;flex-direction:column}
+  main#experience .explore .xp-places{flex:none;padding:.2rem 0 .7rem}
+  main#experience .explore .xp:not(.xp-full) .xp-stage{flex:1;min-height:0;aspect-ratio:auto;max-height:none;height:auto}
+  main#experience .explore .xp-credit{flex:none;margin-top:.45rem}
+}
+@media(min-width:900px) and (min-height:560px){main#experience .explore #explore-title em{margin-left:.22em}}
+
+/* destinations carousel: cards fade out softly at both ends of the row instead of being cut off */
+.scenic-track{--scenic-fade:3.5rem;margin-left:calc(var(--scenic-fade) * -1);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--scenic-fade),#000 calc(100% - 5rem),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--scenic-fade),#000 calc(100% - 5rem),transparent 100%)}
+.scenic-card{left:var(--scenic-fade)}

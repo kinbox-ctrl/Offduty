@@ -204,3 +204,7 @@ a.wordmark{color:inherit;text-decoration:none}
 .escapes-toolbar input:hover,.escapes-toolbar select:hover{border-color:#ffffff59}
 .escapes-toolbar input[type=search]::-webkit-search-cancel-button{filter:invert(1) opacity(.6);cursor:pointer}
 #escape-count{margin:1.6rem 0 1.1rem;padding-left:.2rem}
+
+/* a shorter search bar: it no longer stretches across the whole page */
+.escapes-toolbar{max-width:46rem;box-sizing:border-box}
+.escapes-toolbar label.desktop-month{flex-basis:14rem}
