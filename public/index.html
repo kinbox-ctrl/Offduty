@@ -8,18 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="polish.css?v=28">
-<link rel="preload" as="image" href="himalayan-intro.webp" fetchpriority="high">
-<link rel="preload" as="image" href="montage-camping-portrait-native.webp" media="(orientation: portrait)">
-<link rel="preload" as="image" href="montage-camping-landscape-native.webp" media="(orientation: landscape)">
-<link rel="preload" as="image" href="montage-party-landscape-native.webp">
-<script src="app.js?v=3" defer></script>
-<script src="destinations.js" defer></script>
+<link rel="icon" href="logo.webp">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="escapes.css?v=2">
+<link rel="stylesheet" href="polish.css?v=37">
+<script src="community.js?v=1" defer></script>
+<script src="app.js?v=4" defer></script>
+<script src="destinations.js?v=2" defer></script>
 <script src="explore.js?v=2" defer></script>
-<script src="polish.js?v=5" defer></script>
-<script src="reels.js?v=3" defer></script>
-<script src="decor.js?v=4" defer></script>
+<script src="polish.js?v=7" defer></script>
+<script src="decor.js?v=5" defer></script>
 </head>
 <body>
 <section id="opening" class="opening" aria-labelledby="opening-title">
@@ -47,19 +45,22 @@
     </div>
   </div>
 </section>
-<section id="mountain-intro" class="mountain-intro" aria-label="Himalayan introduction" tabindex="-1" hidden>
-  <img src="himalayan-intro.webp" alt="" fetchpriority="high">
-  <picture class="intro-camp">
-    <source media="(orientation: portrait)" srcset="montage-camping-portrait-native.webp">
-    <img src="montage-camping-landscape-native.webp" alt="">
-  </picture>
-  <picture class="intro-river">
-    <img src="montage-party-landscape-native.webp" alt="">
-  </picture>
+<section id="mountain-intro" class="mountain-intro" aria-label="OFF DUTY introduction" tabindex="-1" hidden>
+  <video poster="off-duty-intro.webp" preload="metadata" muted playsinline aria-hidden="true">
+    <source src="off-duty-intro-wide.mp4" type="video/mp4" media="(orientation: landscape)">
+    <source src="off-duty-intro.mp4" type="video/mp4">
+  </video>
   <button id="skip-film" class="skip">Skip intro</button>
 </section>
 <main id="experience" hidden>
-  <header class="top"><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><button class="skip" id="replay">Replay intro</button></header>
+  <header class="top main-header">
+    <span class="wordmark">OFF<span>DUTY</span><i>.</i></span>
+    <nav class="main-header-links" aria-label="Main navigation">
+      <a href="#about-us">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#getaway">Our Packages</a>
+    </nav>
+  </header>
   <section class="destination slide" id="film" aria-label="OFF DUTY experience film">
     <div class="film-slides" aria-hidden="true">
       <picture class="film-slide is-on"><source media="(max-width:760px)" srcset="hero-1-m.webp"><img src="hero-1.webp" alt="" fetchpriority="high" decoding="async"></picture>
@@ -68,80 +69,218 @@
       <picture class="film-slide"><source media="(max-width:760px)" srcset="hero-4-m.webp"><img src="hero-4.webp" alt="" loading="lazy" decoding="async"></picture>
       <picture class="film-slide"><source media="(max-width:760px)" srcset="hero-5-m.webp"><img src="hero-5.webp" alt="" loading="lazy" decoding="async"></picture>
     </div>
-    <video id="experience-film" muted playsinline preload="none" hidden aria-hidden="true"></video>
     <div class="film-content">
       <p class="eyebrow">THE OFF DUTY EXPERIENCE</p>
-      <h1 tabindex="-1" id="reveal">Leave the routine <em>behind.</em></h1>
-      <p class="destination-copy">Wake up in the hills, catch sunset by the sea, and stay out for the music. OFF DUTY brings the stay, the plans, and the people together.</p>
+      <h1 tabindex="-1" id="reveal" class="hero-headlines" aria-label="Your Quick Reset Starts Here.">
+        <span class="hero-headline-current" aria-hidden="true">Your Quick Reset Starts Here.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Your Quick Reset Starts Here.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Leave the Routine. Find Your People.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Strangers Today. Memories Forever.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Escape the Ordinary.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Less Planning. More Experiencing.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Good People. Great Stories.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Make Your Weekends Unforgettable.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Take A Break. Make Memories.</span>
+      </h1>
       <div class="film-actions">
         <a class="enter" href="#getaway">Explore the Getaway</a>
         <button class="experience-link" data-open-join type="button">Join Our Community</button>
       </div>
     </div>
-  </section>
+</section>
   <nav class="slide-nav" aria-label="Explore OFF DUTY">
     <a href="#film">The Film</a>
     <a href="#getaway">The Getaway</a>
     <a href="#categories">Experiences</a>
     <a href="#explore">Step Inside</a>
     <a href="#destinations">Destinations</a>
+    <a href="#who-we-serve">Who We Serve</a>
     <a href="#community">Community</a>
   </nav>
   <section class="slide getaway" id="getaway" aria-labelledby="getaway-title">
     <header class="slide-heading">
       <p class="eyebrow">THE OFF DUTY GETAWAY</p>
-      <h2 id="getaway-title">One package.<br><em>The complete getaway.</em></h2>
-      <p>From the first pickup to the last breakfast, we bring the trip together with local hospitality partners.</p>
+      <h2 id="getaway-title">One Package. <em>Four Experiences. Endless Memories.</em></h2>
+      <p>Everything comes together in one package, so you can focus on enjoying the experience.</p>
     </header>
     <div class="destination-deck package-deck" role="region" aria-label="What’s in the getaway?">
-      <div class="destination-stack package-stack" aria-live="polite" aria-atomic="true">
-        <article class="destination-card package-card" data-position="front">
-          <img src="montage-coach-portrait.webp" alt="" loading="lazy" decoding="async">
-          <div><h3>Travel &amp; Sightseeing</h3><p>Luxury coach journeys, mountain roads, and local discoveries.</p></div>
+      <div class="destination-stack package-stack" aria-live="off">
+        <article class="destination-card package-card" style="--package-slot:0" data-slot="0">
+          <div class="package-card-photos">
+            <div class="package-scene"><img src="montage-coach-landscape.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="package-scene"><img src="montage-hills-landscape-native.webp" alt="" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="package-card-caption">
+            <h3><span>01.</span> Travel &amp; Sightseeing</h3>
+            <button type="button" class="skip package-open" aria-haspopup="dialog" aria-label="Explore more about Travel &amp; Sightseeing">Explore More →</button>
+          </div>
+          <template>
+            <p class="eyebrow">01. TRAVEL &amp; SIGHTSEEING</p>
+            <h2 id="package-detail-title">The Journey Is Part of the Experience.</h2>
+            <p>Travel should be more than getting from one destination to another. It&#x27;s about the scenic routes, unexpected discoveries and places you explore along the way.</p>
+            <h3>What You Can Experience</h3>
+            <ul>
+              <li>Comfortable group transportation.</li>
+              <li>Scenic mountain and countryside drives.</li>
+              <li>Curated sightseeing and local exploration.</li>
+              <li>Hidden spots and beautiful viewpoints.</li>
+              <li>Local experiences and destination discoveries.</li>
+              <li>Planned stops for photography and memorable moments.</li>
+            </ul>
+            <h3>The OFF DUTY Touch</h3>
+            <p>From the first pickup to the final destination, we bring the journey together so you can sit back, explore and enjoy every moment.</p>
+            <p class="package-closing">Don&#x27;t Just Reach the Destination. Experience the Journey.</p>
+          </template>
         </article>
-        <article class="destination-card package-card" data-position="next" aria-hidden="true">
-          <img src="film-cover.webp" alt="" loading="lazy" decoding="async">
-          <div><h3>Premium Stays &amp; Meals</h3><p>Mountain-view rooms, curated meals, and shared tables.</p></div>
+        <article class="destination-card package-card" style="--package-slot:1" data-slot="1">
+          <div class="package-card-photos">
+            <div class="package-scene"><img src="card-stays.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="package-scene"><img src="montage-food-landscape-native.webp" alt="" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="package-card-caption">
+            <h3><span>02.</span> Premium Stays &amp; Meals</h3>
+            <button type="button" class="skip package-open" aria-haspopup="dialog" aria-label="Explore more about Premium Stays &amp; Meals">Explore More →</button>
+          </div>
+          <template>
+            <p class="eyebrow">02. PREMIUM STAYS &amp; MEALS</p>
+            <h2 id="package-detail-title">Stay Somewhere Worth Escaping To.</h2>
+            <p>Where you stay is an important part of your getaway. We bring together handpicked hospitality partners and distinctive stays that make every escape more special.</p>
+            <h3>What You Can Experience</h3>
+            <ul>
+              <li>Handpicked premium hotels and resorts.</li>
+              <li>Scenic rooms and beautiful surroundings.</li>
+              <li>Comfortable and thoughtfully selected accommodation.</li>
+              <li>Curated breakfast, lunch and dinner experiences.</li>
+              <li>Group dining and shared meals.</li>
+              <li>Snacks and refreshments during the getaway.</li>
+            </ul>
+            <h3>The OFF DUTY Touch</h3>
+            <p>We bring hospitality, comfort and food together so you can enjoy your getaway without worrying about the little details.</p>
+            <p class="package-closing">Beautiful Places. Great Food. Better Memories.</p>
+          </template>
         </article>
-        <article class="destination-card package-card" data-position="rear" aria-hidden="true">
-          <img src="montage-party-portrait-native.webp" alt="" loading="lazy" decoding="async">
-          <div><h3>Entertainment &amp; Activities</h3><p>DJ nights, live music, bonfires, and group games.</p></div>
+        <article class="destination-card package-card" style="--package-slot:2" data-slot="2">
+          <div class="package-card-photos">
+            <div class="package-scene"><img src="montage-party-landscape-native.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="package-scene"><img src="card-games.webp" alt="" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="package-card-caption">
+            <h3><span>03.</span> Party, Entertainment &amp; Activities</h3>
+            <button type="button" class="skip package-open" aria-haspopup="dialog" aria-label="Explore more about Party, Entertainment &amp; Activities">Explore More →</button>
+          </div>
+          <template>
+            <p class="eyebrow">03. PARTY, ENTERTAINMENT &amp; ACTIVITIES</p>
+            <h2 id="package-detail-title">Great Music. Great Vibes. Unforgettable Nights.</h2>
+            <p>When the sun goes down, the OFF DUTY experience comes alive.</p>
+            <p>From high-energy DJ nights and live music to bonfire sessions, refreshing drinks, snacks and interactive games, we bring people together for evenings worth remembering.</p>
+            <h3>What You Can Experience</h3>
+            <h4>Party &amp; DJ Nights</h4>
+            <ul>
+              <li>Curated DJ nights and themed parties.</li>
+              <li>Dance floors, great music and lively atmospheres.</li>
+              <li>Group celebrations and special party experiences.</li>
+            </ul>
+            <h4>Drinks &amp; Snacks</h4>
+            <ul>
+              <li>Unlimited selected drinks and snacks during the designated party session.</li>
+              <li>Party refreshments served for a limited duration of approximately 2–3 hours.</li>
+              <li>A curated selection of drinks and snacks, as specified in the getaway package.</li>
+            </ul>
+            <h4>Live Music &amp; Bonfire</h4>
+            <ul>
+              <li>Live singers and acoustic music sessions.</li>
+              <li>Bonfire evenings and outdoor gatherings.</li>
+              <li>Relaxed music sessions under the stars.</li>
+            </ul>
+            <h4>Games &amp; Activities</h4>
+            <ul>
+              <li>Interactive games like Mafia, Traitors and group challenges.</li>
+              <li>Outdoor adventures and recreational activities.</li>
+              <li>Team games, social activities and group entertainment.</li>
+            </ul>
+            <h3>The OFF DUTY Touch</h3>
+            <p>We don't just plan a party. We create an atmosphere where people connect, celebrate, dance, laugh and make memories together.</p>
+            <p class="package-closing">Good Music. Unlimited Vibes. Memories Without Limits.</p>
+            <p class="package-clarification"><strong>Package clarification:</strong> Unlimited selected drinks and snacks are available only during the specified 2–3-hour party session, not throughout the entire getaway. Exact selections, duration and applicable terms will be mentioned in each package.</p>
+          </template>
         </article>
-        <article class="destination-card package-card" data-position="previous" aria-hidden="true">
-          <img src="journey-summit.webp" alt="" loading="lazy" decoding="async">
-          <div><h3>People &amp; Memories</h3><p>Meet your travel crew and share moments worth keeping.</p></div>
+        <article class="destination-card package-card" style="--package-slot:-1" data-slot="-1" inert>
+          <div class="package-card-photos">
+            <div class="package-scene"><img src="montage-camping-landscape-native.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="package-scene"><img src="journey-summit.webp" alt="" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="package-card-caption">
+            <h3><span>04.</span> People &amp; Memories</h3>
+            <button type="button" class="skip package-open" aria-haspopup="dialog" aria-label="Explore more about People &amp; Memories">Explore More →</button>
+          </div>
+          <template>
+            <p class="eyebrow">04. PEOPLE &amp; MEMORIES</p>
+            <h2 id="package-detail-title">Come as Strangers. Leave With Stories.</h2>
+            <p>Sometimes, the best part of travelling is the people you meet along the way.</p>
+            <p>OFF DUTY brings together solo travellers, professionals, creators, entrepreneurs and people from different walks of life to share experiences, build connections and create friendships.</p>
+            <h3>What You Can Experience</h3>
+            <ul>
+              <li>Meet like-minded travellers.</li>
+              <li>Social meetups and icebreaker activities.</li>
+              <li>Group games and interactive experiences.</li>
+              <li>Networking with founders and professionals.</li>
+              <li>Community-led getaways and special gatherings.</li>
+              <li>Professional photography and travel videos.</li>
+            </ul>
+            <h3>The OFF DUTY Touch</h3>
+            <p>Whether you arrive solo or with friends, every getaway gives you an opportunity to connect, share stories and become part of something bigger.</p>
+            <p class="package-closing">New Places. New People. Stories That Stay.</p>
+          </template>
         </article>
       </div>
       <div class="destination-controls">
-        <button type="button" class="skip" data-destination-step="-1">Previous</button>
+        <button type="button" class="skip package-arrow" data-destination-step="-1" aria-label="Previous inclusions">‹</button>
         <span class="destination-count" aria-hidden="true">1 / 4</span>
-        <button type="button" class="skip" data-destination-step="1">Next</button>
+        <button type="button" class="skip package-arrow" data-destination-step="1" aria-label="Next inclusions">›</button>
         <button type="button" class="skip destination-autoplay" hidden>Pause rotation</button>
       </div>
     </div>
     <p class="package-note">Inclusions vary by destination and package.</p>
+    <div class="package-final">
+      <h3>Four Experiences. One Complete Getaway.</h3>
+      <p>Travel, stay, food, entertainment and people — brought together in one experience.</p>
+      <a class="enter" href="#destinations">Explore Upcoming Getaways</a>
+    </div>
+    <dialog class="package-detail" aria-labelledby="package-detail-title">
+      <form method="dialog"><button type="submit" class="skip" autofocus>Close details</button></form>
+      <div class="package-detail-copy"></div>
+    </dialog>
   </section>
-  <section class="slide experiences" id="categories" aria-labelledby="categories-title">
-    <header class="slide-heading">
-      <p class="eyebrow">THE EXPERIENCES</p>
-      <h2 id="categories-title">Slow mornings.<br><em>Late nights.</em></h2>
-      <p class="section-copy">Wake up somewhere beautiful, spend the day outdoors, and end the night with music, good company, or a seat by the fire.</p>
-    </header>
-
-    <figure class="experience-lenses">
-      <figcaption>See the weekend <em>differently.</em></figcaption>
-      <div class="experience-frames" aria-hidden="true">
-        <div class="experience-lens experience-lens-left"></div>
-        <div class="experience-lens experience-lens-right"></div>
+  <section class="slide experiences experience-showcase" id="categories" aria-labelledby="categories-title">
+    <div class="experience-stage">
+      <img class="experience-backdrop" src="card-stays.webp" alt="" loading="lazy" decoding="async">
+      <div class="experience-stage-inner">
+        <div class="experience-stage-copy">
+          <p class="eyebrow">THE OFF DUTY EXPERIENCE</p>
+          <h2 id="categories-title">Slow Mornings. <em>Unforgettable Nights.</em></h2>
+          <div class="experience-stage-caption" aria-live="polite">
+            <h3>Stay Experiences</h3>
+            <p>Stay Somewhere Extraordinary.</p>
+          </div>
+          <button type="button" class="skip experience-showcase-open" aria-haspopup="dialog">Explore experience</button>
+        </div>
+        <div class="experience-picker">
+          <div class="experience-picker-rail" id="cards" role="group" aria-label="Choose an experience"></div>
+          <div class="experience-picker-controls">
+            <button type="button" class="skip experience-picker-arrow" data-experience-step="-1" aria-label="Previous experience">‹</button>
+            <button type="button" class="skip experience-picker-arrow" data-experience-step="1" aria-label="Next experience">›</button>
+            <span class="experience-picker-progress" aria-hidden="true"></span>
+            <span class="experience-picker-count" aria-hidden="true">01 / 06</span>
+          </div>
+        </div>
       </div>
-    </figure>
-    <div class="cards" id="cards"></div>
+    </div>
   </section>
   <section class="slide explore" id="explore" aria-labelledby="explore-title">
     <header class="slide-heading">
       <p class="eyebrow">STEP INSIDE</p>
       <h2 id="explore-title">Look around<br><em>before you go.</em></h2>
-      <p>Pick a place, then drag to turn your head. These are real, wide photographs, so you can stand there for a minute before you book anything.</p>
+      <p>Pick a place, then drag to turn your head. Browse credited panoramas for a closer look at each place.</p>
     </header>
     <div class="xp" id="xp">
       <div class="xp-places" role="tablist" aria-label="Choose a place"></div>
@@ -171,164 +310,473 @@
     </div>
   </section>
   <section class="slide destinations" id="destinations" aria-labelledby="destinations-title">
-    <header class="slide-heading">
-      <p class="eyebrow">WHERE WE’RE HEADED</p>
-      <h2 id="destinations-title">The Himalayas<br><em>come first.</em></h2>
-      <p>We’re scouting mountain towns and working with local hospitality partners on the first OFF DUTY getaways.</p>
-    </header>
-    <div class="destination-deck" role="region" aria-label="Destinations we’re exploring">
-      <div class="destination-stack" aria-live="polite" aria-atomic="true">
+    <div class="scenic-backdrops" aria-hidden="true">
+      <img class="scenic-previous" alt="">
+      <img class="scenic-background" src="pano-manali-valley.webp" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="destination-deck scenic-deck" role="region" aria-labelledby="destinations-title">
+      <header class="scenic-copy">
+        <h2 class="eyebrow" id="destinations-title">Where we’re headed</h2>
+        <div class="scenic-caption" aria-live="off" aria-atomic="true">
+          <h3>Manali Escape</h3>
+          <p>Himachal Pradesh</p>
+        </div>
+        <button type="button" class="skip scenic-itinerary" aria-haspopup="dialog">View Itinerary</button>
+      </header>
+      <div class="scenic-browser">
+        <div class="scenic-track" aria-label="Choose a destination">
+          <button type="button" class="scenic-card" data-headline="Himachal Pradesh" aria-pressed="true" style="--scenic-slot:0;--scenic-crop:50% 50%">
+            <img src="pano-manali-valley.webp" alt="" loading="lazy" decoding="async"><span>Manali Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Himachal Pradesh" aria-pressed="false" style="--scenic-slot:1;--scenic-crop:50% 50%">
+            <img src="pano-shimla-ridge.webp" alt="" loading="lazy" decoding="async"><span>Shimla Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Himachal Pradesh" aria-pressed="false" style="--scenic-slot:2;--scenic-crop:50% 50%">
+            <img src="destination-river-2x.webp" alt="" loading="lazy" decoding="async"><span>Kasol Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Himachal Pradesh" aria-pressed="false" style="--scenic-slot:3;--scenic-crop:50% 50%">
+            <img src="destination-pines-2x.webp" alt="" loading="lazy" decoding="async"><span>Jibhi &amp; Tirthan Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Himachal Pradesh" aria-pressed="false" style="--scenic-slot:4;--scenic-crop:50% 50%">
+            <img src="journey-summit.webp" alt="" loading="lazy" decoding="async"><span>Bir Billing Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Himachal Pradesh" aria-pressed="false" style="--scenic-slot:5;--scenic-crop:50% 50%">
+            <img src="mountain.webp" alt="" loading="lazy" decoding="async"><span>McLeod Ganj Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Himachal Pradesh" aria-pressed="false" style="--scenic-slot:6;--scenic-crop:50% 50%">
+            <img src="pano-lahaul-valley.webp" alt="" loading="lazy" decoding="async"><span>Sissu Valley Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Himachal Pradesh" aria-pressed="false" style="--scenic-slot:7;--scenic-crop:50% 50%">
+            <img src="destination-pines-2x.webp" alt="" loading="lazy" decoding="async"><span>Kasauli Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Uttarakhand" aria-pressed="false" style="--scenic-slot:8;--scenic-crop:50% 50%">
+            <img src="destination-town-2x.webp" alt="" loading="lazy" decoding="async"><span>Mussoorie Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Uttarakhand" aria-pressed="false" style="--scenic-slot:9;--scenic-crop:50% 50%">
+            <img src="destination.webp" alt="" loading="lazy" decoding="async"><span>Nainital Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Uttarakhand" aria-pressed="false" style="--scenic-slot:10;--scenic-crop:50% 50%">
+            <img src="destination-river-2x.webp" alt="" loading="lazy" decoding="async"><span>Rishikesh Riverside Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Uttarakhand" aria-pressed="false" style="--scenic-slot:11;--scenic-crop:50% 50%">
+            <img src="destination-pines-2x.webp" alt="" loading="lazy" decoding="async"><span>Jim Corbett Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Uttarakhand" aria-pressed="false" style="--scenic-slot:12;--scenic-crop:50% 50%">
+            <img src="destination-pines-2x.webp" alt="" loading="lazy" decoding="async"><span>Lansdowne Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Uttarakhand" aria-pressed="false" style="--scenic-slot:13;--scenic-crop:50% 50%">
+            <img src="destination-peaks-2x.webp" alt="" loading="lazy" decoding="async"><span>Mukteshwar Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Uttarakhand" aria-pressed="false" style="--scenic-slot:14;--scenic-crop:50% 50%">
+            <img src="journey-summit.webp" alt="" loading="lazy" decoding="async"><span>Kanatal Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Uttarakhand" aria-pressed="false" style="--scenic-slot:15;--scenic-crop:50% 50%">
+            <img src="destination.webp" alt="" loading="lazy" decoding="async"><span>Bhimtal Escape</span>
+          </button>
+          <button type="button" class="scenic-card" data-headline="Uttarakhand" aria-pressed="false" style="--scenic-slot:16;--scenic-crop:50% 50%">
+            <img src="mountain.webp" alt="" loading="lazy" decoding="async"><span>Chakrata Escape</span>
+          </button>
+        </div>
+        <div class="destination-controls">
+          <button type="button" class="skip" data-destination-step="-1" aria-label="Previous destination">‹</button>
+          <span class="destination-count" aria-hidden="true">1 / 17</span>
+          <button type="button" class="skip" data-destination-step="1" aria-label="Next destination">›</button>
+          <button type="button" class="skip destination-autoplay" hidden>Pause rotation</button>
+        </div>
+        <div class="scenic-progress" aria-hidden="true"></div>
+      </div>
+      <div class="destination-stack scenic-itineraries" hidden>
         <article class="destination-card itinerary-card" data-position="front">
-          <img class="itinerary-photo" src="card-stays.webp" alt="" loading="lazy" decoding="async">
+          <img class="itinerary-photo" src="pano-manali-valley.webp" alt="" loading="lazy" decoding="async">
           <div class="itinerary-body">
-            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
-            <h3>The Manali Escape</h3>
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Himachal Pradesh</p>
+            <h3>Manali Escape</h3>
             <dl class="itinerary-stats">
-              <div><dt>Nights</dt><dd>03</dd></div>
-              <div><dt>Days</dt><dd>04</dd></div>
-              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
-            </dl>
-            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
-            <button type="button" class="skip itinerary-inside" data-xp-place="manali">Step inside</button>
-          </div>
-          <template>
-          <ol class="itinerary-days">
-            <li><strong>Day 01</strong><p>Overnight departure from Delhi. Meet the crew.</p></li>
-            <li><strong>Day 02</strong><p>Check in, enjoy a slow lunch, then settle in for a bonfire and live set.</p></li>
-            <li><strong>Day 03</strong><p>Valley day out, café hopping, and a DJ night.</p></li>
-            <li><strong>Day 04</strong><p>One last breakfast with a view. Head home.</p></li>
-          </ol>
-          </template>
-        </article>
-        <article class="destination-card itinerary-card" data-position="next" aria-hidden="true" inert>
-          <img class="itinerary-photo" src="destination-town-2x.webp" alt="" loading="lazy" decoding="async">
-          <div class="itinerary-body">
-            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
-            <h3>The Shimla Retreat</h3>
-            <dl class="itinerary-stats">
-              <div><dt>Nights</dt><dd>03</dd></div>
-              <div><dt>Days</dt><dd>04</dd></div>
-              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
-            </dl>
-            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
-            <button type="button" class="skip itinerary-inside" data-xp-place="shimla">Step inside</button>
-          </div>
-          <template>
-          <ol class="itinerary-days">
-            <li><strong>Day 01</strong><p>Leave Delhi and meet the crew.</p></li>
-            <li><strong>Day 02</strong><p>Check in, then take an evening stroll around the Ridge.</p></li>
-            <li><strong>Day 03</strong><p>Spend the day among the pines, then return for dinner and live music.</p></li>
-            <li><strong>Day 04</strong><p>Slow breakfast before heading back to Delhi.</p></li>
-          </ol>
-          </template>
-        </article>
-        <article class="destination-card itinerary-card" data-position="rear" data-side="right" aria-hidden="true" inert>
-          <img class="itinerary-photo" src="destination-peaks-2x.webp" alt="" loading="lazy" decoding="async">
-          <div class="itinerary-body">
-            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
-            <h3>The Sissu Valley Escape</h3>
-            <dl class="itinerary-stats">
-              <div><dt>Nights</dt><dd>03</dd></div>
-              <div><dt>Days</dt><dd>04</dd></div>
-              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
-            </dl>
-            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
-            <button type="button" class="skip itinerary-inside" data-xp-place="lahaul">Step inside</button>
-          </div>
-          <template>
-          <ol class="itinerary-days">
-            <li><strong>Day 01</strong><p>Depart Delhi for the mountains.</p></li>
-            <li><strong>Day 02</strong><p>Check in around Manali and spend the evening by the fire.</p></li>
-            <li><strong>Day 03</strong><p>Take a scenic drive to Sissu, with valley photo stops and a warm lunch, weather permitting.</p></li>
-            <li><strong>Day 04</strong><p>Breakfast and the drive back to Delhi.</p></li>
-          </ol>
-          </template>
-        </article>
-        <article class="destination-card itinerary-card" data-position="rear" data-side="right" aria-hidden="true" inert>
-          <img class="itinerary-photo" src="hero-5-m.webp" alt="" loading="lazy" decoding="async">
-          <div class="itinerary-body">
-            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
-            <h3>The McLeod Ganj Getaway</h3>
-            <dl class="itinerary-stats">
-              <div><dt>Nights</dt><dd>03</dd></div>
-              <div><dt>Days</dt><dd>04</dd></div>
-              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
             </dl>
             <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
           </div>
-          <template>
-          <ol class="itinerary-days">
-            <li><strong>Day 01</strong><p>Leave Delhi with the crew.</p></li>
-            <li><strong>Day 02</strong><p>Check in, then explore Tibetan cafés and the local market.</p></li>
-            <li><strong>Day 03</strong><p>Take a forest walk, catch the sunset, and end the evening with an acoustic set.</p></li>
-            <li><strong>Day 04</strong><p>Breakfast with a mountain view, then head home.</p></li>
-          </ol>
-          </template>
         </article>
-        <article class="destination-card itinerary-card" data-position="rear" data-side="left" aria-hidden="true" inert>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="pano-shimla-ridge.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Himachal Pradesh</p>
+            <h3>Shimla Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination-river-2x.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Himachal Pradesh</p>
+            <h3>Kasol Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
           <img class="itinerary-photo" src="destination-pines-2x.webp" alt="" loading="lazy" decoding="async">
           <div class="itinerary-body">
-            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
-            <h3>The Jibhi Hideaway</h3>
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Himachal Pradesh</p>
+            <h3>Jibhi &amp; Tirthan Escape</h3>
             <dl class="itinerary-stats">
-              <div><dt>Nights</dt><dd>03</dd></div>
-              <div><dt>Days</dt><dd>04</dd></div>
-              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
             </dl>
             <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
           </div>
-          <template>
-          <ol class="itinerary-days">
-            <li><strong>Day 01</strong><p>Depart Delhi for the hills.</p></li>
-            <li><strong>Day 02</strong><p>Settle into a riverside stay and gather around the bonfire.</p></li>
-            <li><strong>Day 03</strong><p>Explore forest trails and village lanes, then come back for dinner and games.</p></li>
-            <li><strong>Day 04</strong><p>Enjoy a quiet riverside breakfast before heading home.</p></li>
-          </ol>
-          </template>
         </article>
-        <article class="destination-card itinerary-card" data-position="previous" aria-hidden="true" inert>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
           <img class="itinerary-photo" src="journey-summit.webp" alt="" loading="lazy" decoding="async">
           <div class="itinerary-body">
-            <p class="eyebrow itinerary-label">Illustrative itinerary</p>
-            <h3>The Bir Weekend</h3>
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Himachal Pradesh</p>
+            <h3>Bir Billing Escape</h3>
             <dl class="itinerary-stats">
-              <div><dt>Nights</dt><dd>03</dd></div>
-              <div><dt>Days</dt><dd>04</dd></div>
-              <div><dt>Route</dt><dd>Delhi round trip</dd></div>
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
             </dl>
             <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
           </div>
-          <template>
-          <ol class="itinerary-days">
-            <li><strong>Day 01</strong><p>Leave Delhi and meet the crew.</p></li>
-            <li><strong>Day 02</strong><p>Check in, explore local cafés, and catch sunset over the valley.</p></li>
-            <li><strong>Day 03</strong><p>Visit a monastery, take a village walk, and wind down with live music.</p></li>
-            <li><strong>Day 04</strong><p>One last coffee before the return to Delhi.</p></li>
-          </ol>
-          </template>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="mountain.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Himachal Pradesh</p>
+            <h3>McLeod Ganj Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="pano-lahaul-valley.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Himachal Pradesh</p>
+            <h3>Sissu Valley Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination-pines-2x.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Himachal Pradesh</p>
+            <h3>Kasauli Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination-town-2x.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Uttarakhand</p>
+            <h3>Mussoorie Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Uttarakhand</p>
+            <h3>Nainital Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination-river-2x.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Uttarakhand</p>
+            <h3>Rishikesh Riverside Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination-pines-2x.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Uttarakhand</p>
+            <h3>Jim Corbett Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination-pines-2x.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Uttarakhand</p>
+            <h3>Lansdowne Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination-peaks-2x.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Uttarakhand</p>
+            <h3>Mukteshwar Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="journey-summit.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Uttarakhand</p>
+            <h3>Kanatal Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="destination.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Uttarakhand</p>
+            <h3>Bhimtal Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
+        </article>
+        <article class="destination-card itinerary-card" data-position="rear" aria-hidden="true" inert>
+          <img class="itinerary-photo" src="mountain.webp" alt="" loading="lazy" decoding="async">
+          <div class="itinerary-body">
+            <p class="eyebrow itinerary-label">The Signature Weekend Experience · Uttarakhand</p>
+            <h3>Chakrata Escape</h3>
+            <dl class="itinerary-stats">
+              <div><dt>Nights</dt><dd>2</dd></div>
+              <div><dt>Days</dt><dd>3</dd></div>
+              <div><dt>Round trip</dt><dd>Delhi &amp; Gurgaon</dd></div>
+            </dl>
+            <button type="button" class="skip itinerary-open" aria-haspopup="dialog">View Itinerary</button>
+          </div>
         </article>
       </div>
-      <div class="destination-controls">
-        <button type="button" class="skip" data-destination-step="-1">Previous</button>
-        <span class="destination-count" aria-hidden="true">1 / 6</span>
-        <button type="button" class="skip" data-destination-step="1">Next</button>
-        <button type="button" class="skip destination-autoplay" hidden>Pause rotation</button>
-      </div>
     </div>
+    <template class="signature-itinerary">
+      <div class="weekend-plan">
+        <p class="weekend-intro">Friday night departure. Three days of unforgettable experiences.</p>
+        <p>Every Friday night from Delhi and Gurgaon. Saturday morning check-in, two nights at a premium 4–5 star hotel or resort, and Monday morning checkout.</p>
+        <h4>Your weekend, day by day</h4>
+      <details class="weekend-day">
+        <summary><span>Day 0 · Friday night</span>The journey starts before the destination</summary>
+        <ol class="itinerary-days">
+          <li><strong>8:00–10:00 PM · Luxury coach pickup</strong><p>Board at a designated Delhi or Gurgaon pickup point. Meet your OFF DUTY Trip Captain and enjoy welcome snacks and non-alcoholic refreshments.</p></li>
+          <li><strong>10:00 PM–midnight · Meet your OFF DUTY crew</strong><p>Break the ice with games, challenges and music. A comedian or host, singer and onboard DJ may join on selected departures, depending on the coach and operating arrangements.</p></li>
+          <li><strong>From midnight · Highway dinner on us</strong><p>Stop at a handpicked restaurant or dhaba for an included dinner and a comfort break before continuing overnight.</p></li>
+        </ol>
+      </details>
+      <details class="weekend-day">
+        <summary><span>Day 1 · Saturday</span>Arrive. Explore. Party.</summary>
+        <ol class="itinerary-days">
+          <li><strong>6:00–8:00 AM · Arrival and early check-in</strong><p>Arrive at a selected 4–5 star hotel or resort for welcome refreshments. Early room access is arranged for the confirmed package.</p></li>
+          <li><strong>8:00–10:00 AM · Buffet breakfast</strong><p>Ease into the morning with Indian and continental options, juice, tea and coffee.</p></li>
+          <li><strong>10:00 AM–1:30 PM · Local exploration</strong><p>Head out with your Trip Captain for curated sightseeing, offbeat viewpoints, photo stops and group activities.</p></li>
+          <li><strong>1:30–2:30 PM · Lunch on us</strong><p>Try regional favourites at a handpicked restaurant or partner hotel.</p></li>
+          <li><strong>2:30–5:30 PM · Leisure at the hotel</strong><p>Take some time for yourself and enjoy available property amenities, such as the pool or spa.</p></li>
+          <li><strong>7:30–8:30 PM · Dinner</strong><p>Enjoy a curated dinner at the hotel or a partner restaurant.</p></li>
+          <li><strong>8:30–11:30 PM · OFF DUTY DJ Party</strong><p>Meet your crew and own the night with a professional DJ, a dance floor, themed games and three hours of selected drinks and party snacks as included in your package.</p></li>
+        </ol>
+      </details>
+      <details class="weekend-day">
+        <summary><span>Day 2 · Sunday</span>Discover more. Feel more. Live more.</summary>
+        <ol class="itinerary-days">
+          <li><strong>8:30–10:00 AM · Buffet breakfast</strong><p>Start the day with Indian and continental selections, tea, coffee and juice.</p></li>
+          <li><strong>10:00 AM–1:30 PM · A different side of the destination</strong><p>Explore new viewpoints, local attractions and nature spots. Optional adventure activities may be available through authorised operators.</p></li>
+          <li><strong>1:30–2:30 PM · Lunch on us</strong><p>Sit down for a curated local meal at a restaurant or partner property.</p></li>
+          <li><strong>2:30–5:30 PM · Relax and reconnect</strong><p>Spend the afternoon by the pool where available, take group photos or enjoy some free time.</p></li>
+          <li><strong>7:30–8:30 PM · Dinner</strong><p>Have dinner at the hotel or selected venue before the second signature evening.</p></li>
+          <li><strong>8:30–11:30 PM · OFF DUTY Live Music Night</strong><p>Sing along to a live or acoustic set and gather around a bonfire where permitted. The package includes three hours of selected drinks and snacks.</p></li>
+        </ol>
+      </details>
+      <details class="weekend-day">
+        <summary><span>Day 3 · Monday</span>One last morning together</summary>
+        <ol class="itinerary-days">
+          <li><strong>8:00–10:00 AM · Breakfast on us</strong><p>Share a final buffet breakfast with the crew.</p></li>
+          <li><strong>10:00–11:00 AM · Final OFF DUTY moments</strong><p>Take a group photo, exchange contacts and wrap up with a final activity. Professional photos and videos are available where included.</p></li>
+          <li><strong>11:00 AM · Checkout and return</strong><p>Load your luggage and board the coach. Rest stops are planned along the route. Delhi and Gurgaon drop-off times depend on the route and traffic.</p></li>
+        </ol>
+      </details>
+        <details class="weekend-day">
+          <summary>What’s included</summary>
+          <ul class="weekend-inclusions">
+            <li><strong>Luxury travel.</strong> Round-trip coach, a dedicated Trip Captain, onboard games and entertainment as scheduled, plus complimentary non-alcoholic drinks and snacks on the outbound journey.</li>
+            <li><strong>Premium hospitality.</strong> Two hotel or resort nights, pre-arranged Saturday early check-in and access to amenities included by the property.</li>
+            <li><strong>Curated meals.</strong> Friday highway dinner, Saturday and Sunday buffet breakfasts, lunches and dinners, and Monday breakfast.</li>
+            <li><strong>Two signature nights.</strong> Saturday DJ Party and Sunday Live Music Night, each with three hours of selected alcoholic or non-alcoholic beverages and curated snacks according to the confirmed package. Additional orders are chargeable. Events may continue if the venue permits.</li>
+            <li><strong>Destination experiences.</strong> Two days of curated sightseeing, offbeat stops, group games and activities. Optional adventures depend on the destination.</li>
+            <li><strong>People and memories.</strong> Icebreakers, group photos and professional trip photography or video where included.</li>
+          </ul>
+        </details>
+        <p class="weekend-note">Timing, early check-in, entertainment, transport, beverages and activities depend on the confirmed package, venue arrangements and applicable permissions. The onboard refreshments are non-alcoholic.</p>
+        <p class="weekend-signoff">Take a break. Make memories.</p>
+      </div>
+    </template>
     <dialog class="itinerary-dialog" aria-labelledby="itinerary-title">
       <form method="dialog"><button type="submit" class="skip" autofocus>Close itinerary</button></form>
       <div class="itinerary-detail"></div>
     </dialog>
   </section>
+  <section class="escape-banner" id="escapes-preview" aria-labelledby="escapes-preview-title">
+    <div>
+      <h2 id="escapes-preview-title">Find Your Next Escape</h2>
+      <p>Browse upcoming OFF DUTY getaways and find a weekend that works for you.</p>
+    </div>
+    <a class="enter escape-link" href="/escapes">View All Escapes</a>
+  </section>
+  <section class="slide audience" id="who-we-serve" aria-labelledby="audience-title">
+    <header class="audience-heading">
+      <p class="eyebrow">WHO WE SERVE</p>
+      <h2 id="audience-title">A getaway for <em>your kind of crew.</em></h2>
+    </header>
+    <div class="audience-grid" role="region" aria-label="Traveller categories" tabindex="0">
+      <article class="audience-card">
+        <img src="montage-hills-landscape-native.webp" alt="" loading="lazy" decoding="async" width="1672" height="941">
+        <div class="audience-card-copy">
+          <h3>Solo Travellers</h3>
+          <p>Come on your own. Meet new people along the way.</p>
+        </div>
+      </article>
+      <article class="audience-card">
+        <img src="montage-camping-landscape-native.webp" alt="" loading="lazy" decoding="async" width="1672" height="941">
+        <div class="audience-card-copy">
+          <h3>Group Travellers</h3>
+          <p>Bring your crew. We’ll handle the plans.</p>
+        </div>
+      </article>
+      <article class="audience-card">
+        <img src="montage-food-landscape-native.webp" alt="" loading="lazy" decoding="async" width="1672" height="941">
+        <div class="audience-card-copy">
+          <h3>Corporate Trips</h3>
+          <p>Take your team out of town for a curated offsite.</p>
+        </div>
+      </article>
+    </div>
+  </section>
   <section class="slide community-slide" id="community" aria-labelledby="community-title">
-    <div class="community-layout">
-      <div class="community-copy">
-        <p class="eyebrow">THE OFF DUTY COMMUNITY</p>
-        <h2 id="community-title">Good trips.<br><em>Better company.</em></h2>
-        <p>Come solo, bring your favourite person or get the group chat out of town. Join for trip updates and tell us where you’d go next.</p>
-        <button class="enter" type="button" data-open-join>Join our community</button>
+    <header class="community-intro">
+      <p class="eyebrow">THE OFF DUTY COMMUNITY</p>
+      <h2 id="community-title">Strangers Today. <em>Connections Forever.</em></h2>
+      <p>Shared interests. Meaningful connections.</p>
+    </header>
+    <div class="community-arc" role="region" aria-label="OFF DUTY communities" tabindex="0">
+      <div class="community-track" aria-live="polite">
+        <figure class="community-card" data-offset="0">
+          <img src="journey-summit.webp" alt="" loading="lazy" decoding="async">
+          <figcaption>Founders &amp; Entrepreneurs</figcaption>
+        </figure>
+        <figure class="community-card" data-offset="1" aria-hidden="true">
+          <img src="destination-river-2x.webp" alt="" loading="lazy" decoding="async">
+          <figcaption>Doctors</figcaption>
+        </figure>
+        <figure class="community-card" data-offset="2" aria-hidden="true">
+          <img src="montage-food-landscape-native.webp" alt="" loading="lazy" decoding="async">
+          <figcaption>Corporate Professionals</figcaption>
+        </figure>
+        <figure class="community-card" data-offset="3" aria-hidden="true">
+          <img src="card-music.webp" alt="" loading="lazy" decoding="async">
+          <figcaption>Creators &amp; Artists</figcaption>
+        </figure>
+        <figure class="community-card" data-offset="3" aria-hidden="true">
+          <img src="montage-coach-landscape.webp" alt="" loading="lazy" decoding="async">
+          <figcaption>Startup Community</figcaption>
+        </figure>
+        <figure class="community-card" data-offset="-3" aria-hidden="true">
+          <img src="montage-camping-portrait-native.webp" alt="" loading="lazy" decoding="async">
+          <figcaption>Women Travellers</figcaption>
+        </figure>
+        <figure class="community-card" data-offset="-2" aria-hidden="true">
+          <img src="montage-hills-portrait-native.webp" alt="" loading="lazy" decoding="async">
+          <figcaption>Fitness &amp; Wellness</figcaption>
+        </figure>
+        <figure class="community-card" data-offset="-1" aria-hidden="true">
+          <img src="card-fire.webp" alt="" loading="lazy" decoding="async">
+          <figcaption>Dating &amp; Singles</figcaption>
+        </figure>
       </div>
-      <img src="hero-2-m.webp" alt="Illustrative scene of friends watching the sunrise from a mountain ridge" loading="lazy" width="1280" height="640">
+      <div class="community-arrows">
+        <button type="button" class="skip" data-community-step="-1" aria-label="Previous community">‹</button>
+        <button type="button" class="skip" data-community-step="1" aria-label="Next community">›</button>
+        <button type="button" class="skip community-autoplay" hidden>Pause rotation</button>
+      </div>
+    </div>
+    <button class="enter" type="button" data-open-join>Join Our Community</button>
+  </section>
+  <div class="brand-info">
+    <section class="slide brand-info-panel" id="about-us" aria-labelledby="about-title">
+      <p class="eyebrow">ABOUT US</p>
+      <h2 id="about-title">Go away. <em>Come back with stories.</em></h2>
+      <p>OFF DUTY creates group getaways built around good company. We bring together premium stays, comfortable travel, shared meals, live music, and time outdoors. Come solo, bring friends, or get your team out of town.</p>
+    </section>
+    <section class="slide brand-info-panel" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow">CONTACT</p>
+      <h2 id="contact-title">Stay <em>in touch.</em></h2>
+      <p>Join the OFF DUTY community for trip announcements and tell us where you’d like to go next.</p>
+      <button class="enter" type="button" data-open-join>Join Our Community</button>
+    </section>
+  </div>
+  <section class="slide closing-invitation" aria-labelledby="closing-invitation-title">
+    <div class="closing-invitation-copy">
+      <h2 id="closing-invitation-title">Your next getaway<br><em>starts here.</em></h2>
+      <p>Fresh air, good company, and a weekend worth getting away for. Come see where OFF DUTY takes you.</p>
+      <button class="enter" type="button" data-open-join>Join Our Community <span aria-hidden="true">→</span></button>
+      <p class="closing-invitation-note">Get updates on upcoming getaways.</p>
     </div>
   </section>
   <footer><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><small>Take a break. Make memories.</small><small>Destination and experience imagery is illustrative.</small></footer>
@@ -388,7 +836,8 @@
 <dialog id="detail" aria-labelledby="detail-title">
   <form method="dialog"><button class="close" aria-label="Close experience">×</button></form>
   <img id="detail-photo" alt="">
-  <div class="detail-copy"><h2 id="detail-title"></h2><p id="detail-text"></p></div>
+  <div class="detail-copy"><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2><p id="detail-text"></p></div>
+  <div class="experience-filmstrip" aria-label="Experience photo gallery"></div>
 </dialog>
 </body>
 </html>

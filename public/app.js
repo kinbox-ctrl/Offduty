@@ -1,16 +1,17 @@
 const opening = document.querySelector('#opening');
 const enter = document.querySelector('#enter');
 const mountainIntro = document.querySelector('#mountain-intro');
+const introVideo = mountainIntro.querySelector('video');
 const main = document.querySelector('#experience');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const introDuration = 4000;
 const fadeDuration = 500;
-let fadeTimer;
+let introTimeout;
 let finishTimer;
 
 function reveal() {
-  clearTimeout(fadeTimer);
+  clearTimeout(introTimeout);
   clearTimeout(finishTimer);
+  introVideo.pause();
   opening.hidden = mountainIntro.hidden = true;
   main.hidden = false;
   main.inert = false;
@@ -26,275 +27,435 @@ enter.addEventListener('click', () => {
     return;
   }
 
-  opening.hidden = true;
-  mountainIntro.classList.remove('fading');
-  mountainIntro.hidden = false;
-  mountainIntro.focus({ preventScroll: true });
-  fadeTimer = setTimeout(() => {
-    main.inert = true;
-    main.hidden = false;
-    mountainIntro.classList.add('fading');
-  }, introDuration - fadeDuration);
-  finishTimer = setTimeout(reveal, introDuration);
+  enter.classList.add('is-off-duty');
+  finishTimer = setTimeout(() => {
+    if (!main.hidden) return;
+    opening.hidden = true;
+    mountainIntro.classList.remove('fading');
+    mountainIntro.hidden = false;
+    mountainIntro.focus({ preventScroll: true });
+    introTimeout = setTimeout(reveal, 7500);
+    introVideo.play().catch(reveal);
+  }, 240);
+});
+introVideo.addEventListener('ended', () => {
+  if (mountainIntro.hidden) return;
+  clearTimeout(introTimeout);
+  main.inert = true;
+  main.hidden = false;
+  mountainIntro.classList.add('fading');
+  finishTimer = setTimeout(reveal, fadeDuration);
+});
+introVideo.addEventListener('error', () => {
+  if (!mountainIntro.hidden) reveal();
 });
 document.querySelector('#skip').addEventListener('click', reveal);
 document.querySelector('#skip-film').addEventListener('click', reveal);
 reducedMotion.addEventListener('change', () => {
-  if (!reducedMotion.matches || !enter.disabled) return;
-  if (!mountainIntro.hidden) reveal();
-});
-document.querySelector('#replay').addEventListener('click', () => {
-  main.hidden = true;
-  opening.hidden = false;
-  enter.disabled = false;
-  window.scrollTo(0, 0);
-  enter.focus({ preventScroll: true });
+  if (reducedMotion.matches && enter.disabled && main.hidden) reveal();
 });
 
+if (['#escapes-preview', '#about-us', '#contact', '#getaway'].includes(location.hash)) {
+  // Allow catalog links to return visitors directly to the relevant homepage section.
+  opening.hidden = true;
+  main.hidden = false;
+  addEventListener('load', () => document.getElementById(location.hash.slice(1))?.scrollIntoView(), { once: true });
+}
+
 const experiences = [
-  ['Luxury Stays', 'card-stays.webp', 'stays', 'Slow mornings, warm interiors and mountain views. Settle in after a day outdoors and wake up with the hills outside your window.'],
-  ['DJ Nights & Live Music', 'card-music.webp', 'music', 'Take the evening from live sets to the dance floor. When the sun drops behind the hills, the music takes over.'],
-  ['Games & Activities', 'card-games.webp', 'games', 'Get outside, get a game going and meet the people you came to the mountains with. Leave some time to explore the hills at your own pace.'],
-  ['Bonfires & Parties', 'card-fire.webp', 'fire', 'Pull up a seat by the fire, trade stories and spend the rest of the night under the mountain sky.'],
+  {
+    name: "Stay Experiences",
+    headline: "Stay Somewhere Extraordinary.",
+    effect: "stays",
+    description: "From handpicked premium hotels and resorts to luxury domes, glamping and distinctive stays, discover places that make you want to stay a little longer.",
+    photos: ["card-stays.webp", "hero-5.webp", "montage-camping-landscape-native.webp"],
+  },
+  {
+    name: "Food Experiences",
+    headline: "Good Food. Better Company.",
+    effect: "stays",
+    description: "Enjoy thoughtfully curated meals, delicious breakfast spreads, group dining, evening snacks and refreshing refreshments. Because great conversations always happen around good food.",
+    photos: ["montage-food-landscape-native.webp", "montage-food-portrait-native.webp", "film-cover.webp"],
+  },
+  {
+    name: "Music & Party Experiences",
+    headline: "Turn Ordinary Nights Into Extraordinary Memories.",
+    effect: "music",
+    description: "Experience electrifying DJ nights, live singers, acoustic music, bonfire evenings and themed parties. Enjoy unlimited selected drinks and snacks during designated 2–3-hour party sessions, as included in your getaway package.",
+    photos: ["montage-party-landscape-native.webp", "card-music.webp", "card-fire.webp"],
+  },
+  {
+    name: "Adventure & Activity Experiences",
+    headline: "Explore More. Try Something Different.",
+    effect: "games",
+    description: "Discover scenic trails, local sightseeing, outdoor adventures, recreational games and exciting group challenges. Every destination brings a new opportunity to step outside your routine.",
+    photos: ["card-games.webp", "montage-hills-landscape-native.webp", "destination-pines-2x.webp"],
+  },
+  {
+    name: "Social & Community Experiences",
+    headline: "Meet People. Find Your Tribe.",
+    effect: "fire",
+    description: "Come solo or with friends. Break the ice through interactive games, social meetups, networking sessions and shared experiences. Connect with founders, professionals, creators and travellers who love experiencing more.",
+    photos: ["montage-camping-landscape-native.webp", "montage-coach-landscape.webp", "journey-summit.webp"],
+  },
+  {
+    name: "Memory Experiences",
+    headline: "Make Moments Worth Remembering.",
+    effect: "stays",
+    description: "Capture the laughter, landscapes, celebrations and little moments that make every getaway special through professional photography, travel videos and shared memories.",
+    photos: ["journey-summit.webp", "destination-peaks-2x.webp", "montage-camping-portrait-native.webp"],
+  },
 ];
 const cards = document.querySelector('#cards');
 const detail = document.querySelector('#detail');
-const detailPhoto = document.querySelector('#detail-photo');
-let selectedCard;
-const experienceReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const experienceObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    entry.target.classList.add('experience-revealed');
-    if (!experienceReducedMotion.matches) {
-      const card = entry.target;
-      const delay = Number(card.dataset.revealDelay) + 260;
-      setTimeout(() => {
-        card.classList.add('experience-preview-motion');
-        setTimeout(() => card.classList.remove('experience-preview-motion'), 2350);
-      }, delay);
-    }
-    experienceObserver.unobserve(entry.target);
-  }
-}, { threshold: .15 });
+const stage = document.querySelector('.experience-stage');
+let experienceBackdrop = stage.querySelector('.experience-backdrop');
+const experienceCaption = stage.querySelector('.experience-stage-caption');
+const experienceCount = stage.querySelector('.experience-picker-count');
+const experienceOpen = stage.querySelector('.experience-showcase-open');
+let activeExperience = 0;
+let experienceSelection = 0;
 
-const experienceHeading = document.querySelector('.experiences .slide-heading');
-const experienceHeadingObserver = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) return;
-  experienceHeading.classList.add('experience-heading-revealed');
-  experienceHeadingObserver.disconnect();
-}, { threshold: .25 });
-experienceHeadingObserver.observe(experienceHeading);
-
-const experienceGraphics = {
-  stays: '',
-  music: '<i></i><i></i><i></i><i></i><i></i><i></i><i></i>',
-  games: '<svg viewBox="0 0 128 68"><path d="M5 61 C25 22 46 59 65 31 S104 33 123 7"/></svg>',
-  fire: '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>',
-};
-
-for (const [index, [name, photo, effect, description]] of experiences.entries()) {
-  const card = document.createElement('button');
-  card.type = 'button';
-  card.className = 'card';
-  card.dataset.revealDelay = index * 125;
-  card.style.setProperty('--experience-delay', card.dataset.revealDelay + 'ms');
-  card.setAttribute('aria-haspopup', 'dialog');
+const experienceButtons = experiences.map(({name, photos}, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'experience-picker-tile';
+  button.setAttribute('aria-pressed', String(index === 0));
   const image = new Image();
-  image.src = photo;
+  image.src = photos[0];
   image.alt = '';
   image.loading = 'lazy';
-  const title = document.createElement('span');
-  title.className = 'card-title';
-  title.textContent = name;
   const label = document.createElement('span');
-  label.className = 'card-link';
-  label.textContent = 'Explore';
-  label.setAttribute('aria-hidden', 'true');
-  const graphic = document.createElement('span');
-  graphic.className = 'experience-motion motion-' + effect;
-  graphic.setAttribute('aria-hidden', 'true');
-  graphic.innerHTML = experienceGraphics[effect];
-  card.append(image, graphic, title, label);
-  card.addEventListener('click', () => {
-    selectedCard = card;
-    detailPhoto.src = photo;
-    document.querySelector('#detail-title').textContent = name;
-    document.querySelector('#detail-text').textContent = description;
-    detail.showModal();
-  });
-  cards.append(card);
-  experienceObserver.observe(card);
-}
-detail.addEventListener('close', () => selectedCard?.focus());
+  label.textContent = name;
+  button.append(image, label);
+  button.addEventListener('click', () => selectExperience(index));
+  cards.append(button);
+  return button;
+});
 
-const film = document.querySelector('#experience-film');
-const filmSlide = document.querySelector('#film');
+async function selectExperience(index) {
+  if (index === activeExperience) return;
+  const selection = ++experienceSelection;
+  activeExperience = index;
+  const {name, headline, photos} = experiences[index];
+  const button = experienceButtons[index];
+  const image = new Image();
+  image.className = 'experience-backdrop';
+  image.alt = '';
+  image.src = photos[0];
+
+  for (const [position, tile] of experienceButtons.entries()) {
+    tile.setAttribute('aria-pressed', String(position === index));
+  }
+  experienceCaption.querySelector('h3').textContent = name;
+  experienceCaption.querySelector('p').textContent = headline;
+  experienceCount.textContent = String(index + 1).padStart(2, '0') + ' / ' +
+    String(experienceButtons.length).padStart(2, '0');
+  const tileBounds = button.getBoundingClientRect();
+  stage.style.setProperty('--experience-progress', ((index + 1) / experiences.length * 100) + '%');
+  const railBounds = cards.getBoundingClientRect();
+  const positions = experienceButtons.map(tile => tile.getBoundingClientRect());
+  for (let offset = 0; offset < experienceButtons.length; offset++) {
+    const tile = experienceButtons[(index + offset) % experienceButtons.length];
+    tile.style.order = offset;
+  }
+  if (!reducedMotion.matches) {
+    for (const [position, tile] of experienceButtons.entries()) {
+      const before = positions[position];
+      const after = tile.getBoundingClientRect();
+      const delta = before.left - after.left;
+      for (const animation of tile.getAnimations()) animation.cancel();
+      if (before.right >= railBounds.left && before.left < railBounds.right &&
+          after.right >= railBounds.left && after.left < railBounds.right) {
+        tile.animate([{transform: 'translateX(' + delta + 'px)'}, {transform: 'translateX(0)'}],
+          {duration: 510, easing: 'cubic-bezier(.22,.75,.27,1)'});
+      } else if (after.left < railBounds.right) {
+        tile.animate([{transform: 'translateX(70%)', opacity: 0}, {transform: 'translateX(0)', opacity: 1}],
+          {duration: 510, easing: 'cubic-bezier(.22,.75,.27,1)'});
+      }
+    }
+  }
+
+  try {
+    await image.decode();
+  } catch {
+    return;
+  }
+  if (selection !== experienceSelection) return;
+  for (const old of stage.querySelectorAll('.experience-backdrop.previous')) old.remove();
+  const previous = experienceBackdrop;
+  previous.classList.add('previous');
+  stage.insertBefore(image, stage.querySelector('.experience-stage-inner'));
+  experienceBackdrop = image;
+  if (reducedMotion.matches || !image.animate) {
+    previous.remove();
+    return;
+  }
+  const scene = stage.getBoundingClientRect();
+  const tile = tileBounds.left >= railBounds.left && tileBounds.right <= railBounds.right
+    ? tileBounds : button.getBoundingClientRect();
+  const reveal = [
+    tile.top - scene.top, scene.right - tile.right,
+    scene.bottom - tile.bottom, tile.left - scene.left,
+  ].map(value => Math.max(0, value) + 'px').join(' ');
+  experienceCaption.animate([
+    {opacity: 0, transform: 'translateY(18px)'},
+    {opacity: 1, transform: 'translateY(0)'},
+  ], {duration: 380, delay: 130, fill: 'backwards', easing: 'ease-out'});
+  const motion = image.animate([
+    {clipPath: 'inset(' + reveal + ' round 12px)', opacity: .75},
+    {clipPath: 'inset(0)', opacity: 1},
+  ], {duration: 570, easing: 'cubic-bezier(.22,.75,.27,1)'});
+  motion.finished.then(() => previous.remove(), () => previous.remove());
+}
+
+function stepExperience(direction) {
+  selectExperience((activeExperience + direction + experiences.length) % experiences.length);
+}
+
+for (const button of stage.querySelectorAll('[data-experience-step]')) {
+  button.addEventListener('click', () => stepExperience(Number(button.dataset.experienceStep)));
+}
+cards.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  stepExperience(event.key === 'ArrowRight' ? 1 : -1);
+  experienceButtons[activeExperience].focus({preventScroll: true});
+});
+let experienceSwipe;
+cards.addEventListener('touchstart', event => {
+  experienceSwipe = event.touches.length === 1 ? event.touches[0] : undefined;
+}, {passive: true});
+cards.addEventListener('touchcancel', () => { experienceSwipe = undefined; });
+cards.addEventListener('touchend', event => {
+  if (!experienceSwipe) return;
+  const {clientX, clientY} = event.changedTouches[0];
+  const dx = clientX - experienceSwipe.clientX;
+  const dy = clientY - experienceSwipe.clientY;
+  experienceSwipe = undefined;
+  if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.3) stepExperience(dx < 0 ? 1 : -1);
+}, {passive: true});
+experienceOpen.addEventListener('click', () => {
+  const {name, headline, description, photos} = experiences[activeExperience];
+  detail.querySelector('#detail-photo').src = photos[0];
+  detail.querySelector('#detail-category').textContent = name;
+  detail.querySelector('#detail-title').textContent = headline;
+  detail.querySelector('#detail-text').textContent = description;
+  detail.querySelector('.experience-filmstrip').replaceChildren(...photos.map(source => {
+    const frame = new Image();
+    frame.src = source;
+    frame.alt = '';
+    return frame;
+  }));
+  detail.showModal();
+});
+detail.addEventListener('close', () => experienceOpen.focus());
+
+let experienceVisible = false;
+let experienceRotation;
+function syncExperienceRotation() {
+  clearInterval(experienceRotation);
+  if (!experienceVisible || document.hidden || reducedMotion.matches || detail.open ||
+      stage.querySelector(':focus-visible') || experienceSwipe) return;
+  experienceRotation = setInterval(() => stepExperience(1), 2000);
+}
+
+new IntersectionObserver(([entry]) => {
+  experienceVisible = entry.isIntersecting;
+  syncExperienceRotation();
+}).observe(stage);
+stage.addEventListener('focusin', syncExperienceRotation);
+stage.addEventListener('click', syncExperienceRotation);
+stage.addEventListener('focusout', () => requestAnimationFrame(syncExperienceRotation));
+cards.addEventListener('touchstart', syncExperienceRotation, {passive: true});
+cards.addEventListener('touchend', syncExperienceRotation, {passive: true});
+cards.addEventListener('touchcancel', syncExperienceRotation);
+experienceOpen.addEventListener('click', syncExperienceRotation);
+detail.addEventListener('close', syncExperienceRotation);
+document.addEventListener('visibilitychange', syncExperienceRotation);
+reducedMotion.addEventListener('change', syncExperienceRotation);
+
+
+const heroSlides = [...document.querySelectorAll('.film-slide')];
+let heroIndex = 0;
+let heroTimer;
 let filmInView = false;
 
 function startFilm() {
-  if (reducedMotion.matches || !filmInView || main.hidden || joinDialog.open) return;
-  film.muted = true;
-  film.play().catch(() => {
-    filmSlide.classList.remove('film-playing');
+  stopFilm();
+  if (reducedMotion.matches || !filmInView || main.hidden || joinDialog.open || document.hidden) return;
+  for (const slide of heroSlides) slide.querySelector("img").loading = "eager";
+  heroTimer = setInterval(() => {
+    const next = (heroIndex + 1) % heroSlides.length;
+    const image = heroSlides[next].querySelector('img');
+    if (!image.complete || !image.naturalWidth) return;
+    heroSlides[heroIndex].classList.remove('is-on');
+    heroIndex = next;
+    heroSlides[heroIndex].classList.add('is-on');
+  }, 4400);
+}
+
+function stopFilm() {
+  clearInterval(heroTimer);
+}
+
+reducedMotion.addEventListener('change', startFilm);
+document.addEventListener('visibilitychange', startFilm);
+new IntersectionObserver(([entry]) => {
+  filmInView = entry.isIntersecting;
+  startFilm();
+}).observe(document.querySelector('#film'));
+
+joinDialog.addEventListener('focusin', stopFilm);
+joinDialog.addEventListener('close', startFilm);
+
+const heroHeadlines = document.querySelector('.hero-headlines');
+const headlineText = heroHeadlines.querySelector('.hero-headline-current');
+const headlineLines = [...heroHeadlines.querySelectorAll('.hero-headline-reserve')].map(line => line.textContent);
+
+if ('IntersectionObserver' in window) {
+  let visible = false;
+  let index = 0;
+  let length = headlineLines[0].length;
+  let phase = 'hold';
+  let headlineTimer;
+
+  function updateHeadline() {
+    const line = headlineLines[index];
+    headlineText.textContent = line.slice(0, length);
+    heroHeadlines.classList.toggle('is-rotating', phase !== 'hold');
+  }
+
+  function advanceHeadline() {
+    if (phase === 'hold') phase = 'clear';
+    if (phase === 'clear') {
+      length = Math.max(0, length - 3);
+      if (!length) {
+        index = (index + 1) % headlineLines.length;
+        phase = 'type';
+      }
+    } else {
+      length++;
+      if (length === headlineLines[index].length) phase = 'hold';
+    }
+    updateHeadline();
+    scheduleHeadline();
+  }
+
+  function scheduleHeadline() {
+    clearTimeout(headlineTimer);
+    if (!visible || main.hidden || document.hidden || reducedMotion.matches) return;
+    const delay = phase === 'hold' ? Math.max(3000, headlineLines[index].length * 95) : phase === 'clear' ? 23 : 24;
+    headlineTimer = setTimeout(advanceHeadline, delay);
+  }
+
+  function syncHeadlineMotion() {
+    if (reducedMotion.matches) {
+      index = 0;
+      length = headlineLines[0].length;
+      phase = 'hold';
+      updateHeadline();
+    }
+    scheduleHeadline();
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    scheduleHeadline();
+  }, { threshold: .15 }).observe(document.querySelector('#film'));
+  document.addEventListener('visibilitychange', scheduleHeadline);
+  reducedMotion.addEventListener('change', syncHeadlineMotion);
+  syncHeadlineMotion();
+}
+
+const communityArc = document.querySelector('.community-arc');
+const communityTrack = communityArc.querySelector('.community-track');
+const communityCards = [...communityTrack.querySelectorAll('.community-card')];
+let activeCommunity = 0;
+let communityTouch;
+let communityVisible = false;
+let communityPaused = false;
+let communityTimer;
+const communityAutoplay = communityArc.querySelector('.community-autoplay');
+
+function scheduleCommunity() {
+  clearTimeout(communityTimer);
+  communityAutoplay.hidden = reducedMotion.matches;
+  const paused = !communityVisible || document.hidden || reducedMotion.matches ||
+    communityPaused || communityTouch || communityArc.querySelector(':focus-visible');
+  communityTrack.setAttribute('aria-live', paused ? 'polite' : 'off');
+  if (!paused) communityTimer = setTimeout(() => {
+    moveCommunity(1);
+    scheduleCommunity();
+  }, 3000);
+}
+
+function moveCommunity(direction) {
+  const count = communityCards.length;
+  activeCommunity = (activeCommunity + direction + count) % count;
+  communityCards.forEach((card, index) => {
+    let offset = (index - activeCommunity + count) % count;
+    if (offset > count / 2) offset -= count;
+    card.dataset.offset = Math.max(-3, Math.min(3, offset));
+    card.setAttribute('aria-hidden', String(offset !== 0));
   });
 }
 
-film.addEventListener('playing', () => filmSlide.classList.add('film-playing'));
-film.addEventListener('error', () => filmSlide.classList.remove('film-playing'));
-document.querySelector('#replay').addEventListener('click', () => film.pause());
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) film.pause();
-  else startFilm();
-});
-new IntersectionObserver(([entry]) => {
-  filmInView = entry.isIntersecting;
-  if (filmInView) startFilm();
-  else film.pause();
-}).observe(filmSlide);
-
-const joinDialog = document.querySelector('#join');
-const joinTriggers = document.querySelectorAll('[data-open-join]');
-let joinTrigger;
-const joinForm = document.querySelector('#join-form');
-const aboutStep = document.querySelector('#join-about');
-const destinationStep = document.querySelector('#join-destination');
-const phone = document.querySelector('#guest-phone');
-const otherDestination = document.querySelector('#other-destination');
-const otherLabel = document.querySelector('#other-label');
-const joinSubmit = document.querySelector('#join-submit');
-const joinStatus = document.querySelector('#join-status');
-const joinTitle = document.querySelector('#join-title');
-const joinSubtitle = document.querySelector('#join-subtitle');
-const joinCount = document.querySelector('#join-count');
-const done = document.querySelector('#join-done');
-let resumeFilm = false;
-
-function showJoinStep(destination) {
-  aboutStep.hidden = aboutStep.disabled = destination;
-  destinationStep.hidden = destinationStep.disabled = !destination;
-  joinDialog.dataset.step = destination ? '2' : '1';
-  joinCount.textContent = destination ? '2 / 2' : '1 / 2';
-  joinTitle.textContent = destination ? 'Choose your favourite destination' : 'Be a Part of the OFF DUTY Community';
-  joinSubtitle.textContent = destination
-    ? 'Where would you most like to go on your next getaway?'
-    : 'Choose your community and get exclusive updates on upcoming trips & experiences.';
-  joinStatus.textContent = '';
-  joinDialog.scrollTop = 0;
-  joinTitle.focus({ preventScroll: true });
+for (const control of communityArc.querySelectorAll('[data-community-step]')) {
+  control.addEventListener('click', () => {
+    moveCommunity(Number(control.dataset.communityStep));
+    scheduleCommunity();
+  });
 }
-
-function openJoin(event) {
-  joinTrigger = event.currentTarget;
-  resumeFilm = !film.paused;
-  film.pause();
-  joinDialog.showModal();
-  joinDialog.scrollTop = 0;
-  joinTitle.focus({ preventScroll: true });
-}
-for (const trigger of joinTriggers) trigger.addEventListener('click', openJoin);
-document.querySelector('#close-join').addEventListener('click', () => joinDialog.close());
-done.addEventListener('click', () => joinDialog.close());
-joinDialog.addEventListener('close', () => {
-  joinTrigger.focus({ preventScroll: true });
-  if (resumeFilm) startFilm();
-});
-
-phone.addEventListener('input', () => phone.setCustomValidity(''));
-document.querySelector('#join-back').addEventListener('click', () => showJoinStep(false));
-destinationStep.addEventListener('change', () => {
-  const selected = joinForm.querySelector('[name="destination"]:checked')?.value === 'Other';
-  otherLabel.hidden = otherDestination.hidden = otherDestination.disabled = !selected;
-  otherDestination.required = selected;
-});
-
-joinForm.addEventListener('submit', async (event) => {
+communityArc.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
-  if (destinationStep.hidden) {
-    const digits = phone.value.replace(/\D/g, '');
-    if (!/^\+?[\d ().-]+$/.test(phone.value.trim()) || digits.length < 10 || digits.length > 15) {
-      phone.setCustomValidity('Enter a valid phone number, including the country code if needed.');
-      phone.reportValidity();
-      return;
-    }
-    showJoinStep(true);
-    return;
-  }
-
-  const fields = new FormData(joinForm);
-  fields.set('name', document.querySelector('#guest-name').value);
-  fields.set('phone', phone.value);
-  fields.set('community', aboutStep.querySelector('[name="community"]:checked').value);
-  joinSubmit.disabled = true;
-  document.querySelector('#join-back').disabled = true;
-  joinStatus.textContent = 'Submitting…';
-  try {
-    const response = await fetch('/api/community', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(fields)),
-    });
-    if (!response.ok) {
-      const result = await response.json();
-      joinStatus.textContent = result.error || 'Unable to save your signup. Please try again.';
-      return;
-    }
-    destinationStep.hidden = destinationStep.disabled = true;
-    joinForm.reset();
-    joinCount.parentElement.hidden = true;
-    joinTitle.textContent = 'You’re on the list';
-    joinSubtitle.textContent = 'Thanks for joining the OFF DUTY community.';
-    joinStatus.textContent = '';
-    done.hidden = false;
-    joinDialog.scrollTop = 0;
-    if (joinDialog.open) joinTitle.focus({ preventScroll: true });
-  } catch {
-    joinStatus.textContent = 'Unable to save your signup. Please try again.';
-  } finally {
-    joinSubmit.disabled = false;
-    document.querySelector('#join-back').disabled = false;
-  }
+  moveCommunity(event.key === 'ArrowRight' ? 1 : -1);
 });
+communityTrack.addEventListener('touchstart', event => {
+  communityTouch = event.touches.length === 1 ? event.touches[0] : undefined;
+  scheduleCommunity();
+}, { passive: true });
+communityTrack.addEventListener('touchcancel', () => {
+  communityTouch = undefined;
+  scheduleCommunity();
+});
+communityTrack.addEventListener('touchend', event => {
+  if (!communityTouch) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - communityTouch.clientX;
+  const dy = end.clientY - communityTouch.clientY;
+  communityTouch = undefined;
+  if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.25) moveCommunity(dx < 0 ? 1 : -1);
+  scheduleCommunity();
+}, { passive: true });
 
-const lensFeature = document.querySelector('.experience-lenses');
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const lensObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    lensObserver.disconnect();
-    const looks = ['stays', 'games', 'music', 'fire'];
-    const photos = ['card-stays.webp', 'card-games.webp', 'montage-party-landscape-native.webp', 'montage-camping-landscape-native.webp'];
 
-    Promise.all(photos.map(src => {
-      const photo = new Image();
-      photo.src = src;
-      return photo.decode();
-    })).then(() => {
-      if (reducedMotion.matches) return;
-      const frames = lensFeature.querySelector('.experience-frames');
-      const lenses = lensFeature.querySelectorAll('.experience-lens');
-      const showLook = (look, index) => {
-        if (reducedMotion.matches) return;
-        lensFeature.dataset.look = look;
-        lensFeature.dataset.playing = '';
-        const turn = index % 2 ? -1 : 1;
-        frames.animate([
-          { transform: 'perspective(900px) rotateY(0deg) rotateX(0deg)' },
-          { transform: `perspective(900px) rotateY(${turn * 12}deg) rotateX(5deg)`, offset: .34 },
-          { transform: 'perspective(900px) rotateY(0deg) rotateX(0deg)' },
-        ], { duration: 620, easing: 'cubic-bezier(.22,.65,.32,1)' });
-        for (const lens of lenses) {
-          for (const animation of lens.getAnimations({ subtree: true })) {
-            if (animation.animationName === 'lens-push-in') animation.currentTime = 0;
-          }
-        }
-      };
-      looks.forEach((look, index) => {
-        if (index === 0) showLook(look, index);
-        else setTimeout(() => showLook(look, index), index * 1500);
-      });
-    }).catch(() => {
-      // The initial still remains available if a later scene fails to load.
-    });
-  }, { threshold: .4 });
-  lensObserver.observe(lensFeature);
+
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    communityVisible = entry.isIntersecting;
+    scheduleCommunity();
+  }).observe(communityTrack);
+  communityAutoplay.addEventListener('click', () => {
+    communityPaused = !communityPaused;
+    communityAutoplay.textContent = communityPaused ? 'Resume rotation' : 'Pause rotation';
+    scheduleCommunity();
+  });
+  communityArc.addEventListener('focusin', scheduleCommunity);
+  communityArc.addEventListener('focusout', () => requestAnimationFrame(scheduleCommunity));
+  document.addEventListener('visibilitychange', scheduleCommunity);
+  reducedMotion.addEventListener('change', scheduleCommunity);
+  scheduleCommunity();
 }
+
+const sectionLinks = [...document.querySelectorAll('.slide-nav a')];
+function highlightSection() {
+  const active = sectionLinks.findLast(link =>
+    document.querySelector(link.hash)?.getBoundingClientRect().top <= 125);
+  for (const link of sectionLinks) {
+    if (link === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', highlightSection, { passive: true });

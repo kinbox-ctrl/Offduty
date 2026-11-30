@@ -1,0 +1,86 @@
+.escape-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem) var(--off-gutter);
+  background: linear-gradient(90deg, #100e0d 25%, #100e0db3), url('/pano-manali-valley.webp') center 48% / cover;
+  border-block: 1px solid #ff8a3d4d;
+}
+.escape-banner h2, .escape-banner p { margin: 0; }
+.escape-banner h2 { font-size: clamp(1.65rem, 4vw, 3rem); }
+.escape-banner p { margin-top: .55rem; color: #e0d3c8; line-height: 1.5; }
+.escape-link { flex: none; text-decoration: none; text-align: center; }
+.escapes-page .main-header { position: relative; border-bottom: 1px solid #ff8a3d4d; }
+.escapes-page .wordmark { text-decoration: none; }
+.escapes-content {
+  width: min(90%, 76rem);
+  margin: auto;
+  padding-block: clamp(1.5rem, 5vw, 4.5rem) 4rem;
+}
+.escapes-back { color: var(--accent); }
+.escapes-content h1 { margin: .75rem 0 .35rem; font-size: clamp(3rem, 8vw, 6rem); }
+.escapes-content h1 em { color: var(--accent); }
+.escapes-description { color: #d6c8bc; line-height: 1.5; }
+.escapes-toolbar { display: flex; gap: 1rem; align-items: end; margin-top: 1.75rem; }
+.escapes-toolbar label, #escape-filter-sheet label { display: grid; gap: .5rem; min-width: 0; }
+.escapes-toolbar label:first-child { flex: 1; }
+.escapes-toolbar input, .escapes-toolbar select, #escape-filter-sheet select {
+  min-height: 2.9rem;
+  padding: .55rem .8rem;
+  border: 1px solid #65574e;
+  border-radius: .55rem;
+  background: #191614;
+  color: var(--paper);
+  font: inherit;
+}
+#escape-filters { display: none; }
+#escape-count, #escape-empty { color: #d6c8bc; }
+.escapes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; }
+.escape-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #71472f;
+  border-radius: .9rem;
+  background: #1b1512;
+}
+.escape-card[hidden] { display: none; }
+.escape-card-photo { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
+.escape-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.escape-card-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 38%, #110d0bf2); }
+.escape-card-heading { position: absolute; z-index: 1; inset: auto 1rem 1rem; }
+.escape-card-heading h2 { margin: .25rem 0 0; font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.escape-region { margin: 0; color: #ffd2b1; }
+.escape-card-details { display: flex; flex-direction: column; flex: 1; padding: 1rem; }
+.escape-card-details p { margin: 0 0 .85rem; color: #e2d2c7; line-height: 1.5; }
+.escape-card dl { display: flex; flex-wrap: wrap; gap: .65rem 1.1rem; margin: 0 0 1rem; }
+.escape-card dt { color: #e2d2c7; font-size: .875rem; margin-bottom: .25rem; }
+.escape-card dd { margin: 0; font-weight: 700; }
+.escape-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.escape-card .escape-actions { margin-top: auto; }
+.escape-actions button, #escape-filters { min-height: 2.75rem; }
+.escape-detail-note { line-height: 1.5; color: #ffd2b1; }
+#escape-filter-sheet { width: min(100%, 36rem); }
+#escape-filter-sheet form { padding: 1.25rem; }
+#escape-filter-sheet .escape-actions { margin-top: 1.25rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .escape-card-photo img { transition: transform .35s ease; }
+  .escape-card:hover img { transform: scale(1.045); }
+}
+@media (max-width: 65rem) {
+  .escapes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 44rem) {
+  .escape-banner { align-items: stretch; flex-direction: column; }
+  .escapes-grid { grid-template-columns: minmax(0, 1fr); }
+  .escape-card-photo { aspect-ratio: 5 / 4; }
+  .escape-card .enter { flex: 1; }
+  .escapes-toolbar { gap: .55rem; }
+  .escapes-toolbar .desktop-month { display: none; }
+  #escape-filters { display: inline-flex; align-items: center; }
+  #escape-filter-sheet { position: fixed; inset: auto 0 0; margin: 0 auto; border-radius: 1rem 1rem 0 0; max-width: 100%; }
+}
+
+/* the wordmark is a link on the escapes page: keep the brand colours */
+a.wordmark{color:inherit;text-decoration:none}
