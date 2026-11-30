@@ -131,50 +131,64 @@
     ['card-games.webp', 'Where strangers become a crew.'],
   ];
   const WELCOME_BG = small ? 'hero-1-m.webp' : 'hero-1.webp';
-  const STEP = 620, WELCOME = 2300;
+  const STEP = 700, WELCOME = 2400;
   // warm the photos up while the visitor is still reading the intro
   if (!reduced) addEventListener('load', () => setTimeout(() => {
     for (const src of [...SHOW.map((s) => s[0]), WELCOME_BG]) new Image().src = src;
   }, 600));
 
-  // Where each snapshot lands on the table: [x %, y %, tilt] — wide screens, then phones.
-  const SPOTS = small
-    ? [[29, 24, -7], [71, 27, 5], [28, 50, 6], [72, 53, -5], [29, 76, -4], [71, 79, 7], [50, 51, -2]]
-    : [[15, 33, -7], [38, 30, 4], [62, 33, -3], [85, 30, 6], [27, 71, 5], [50, 69, -4], [73, 71, 3]];
-  const HOLD = 900;
+  // the perks under the switch run as one ticker line: repeat the list so it loops without a gap
+  const perkList = opening.querySelector('.opening-badges');
+  if (perkList && !reduced) {
+    const originals = [...perkList.children];
+    for (let k = 0; k < 2; k++) for (const li of originals) {
+      const copy = li.cloneNode(true);
+      copy.classList.add('perk-clone'); copy.setAttribute('aria-hidden', 'true');
+      perkList.append(copy);
+    }
+    const first = originals[0], firstCopy = perkList.children[originals.length];
+    const measure = () => { const w = firstCopy.offsetLeft - first.offsetLeft; if (w > 0) perkList.style.setProperty('--track', w + 'px'); };
+    measure(); addEventListener('resize', measure); addEventListener('load', measure); document.fonts?.ready.then(measure);
+  }
+
+  const HOLD = 800;
 
   function playShow() {
     const perks = [...opening.querySelectorAll('.opening-badges li')].slice(0, SHOW.length);
     const n = perks.length;
     const el = document.createElement('div');
-    el.className = 'od-show od-pile';
+    el.className = 'od-show od-wall';
     el.innerHTML = `
       <div class="od-bg" aria-hidden="true"><img class="is-on" src="${WELCOME_BG}" alt=""></div>
       <button type="button" class="skip od-skip">Skip</button>
-      <p class="od-head"><span>Out of office</span><b>Your weekend, in ${n} snapshots.</b></p>
-      <div class="od-table" aria-live="polite">
-        ${perks.map((li, i) => `<figure class="od-snap" aria-hidden="true" style="--x:${SPOTS[i][0]}%;--y:${SPOTS[i][1]}%;--r:${SPOTS[i][2]}deg;--fx:${(SPOTS[i][0] - 50) * 2.4}vw;--fy:${(SPOTS[i][1] - 50) * 2.4}vh;z-index:${i + 1}"><span class="od-pin">${li.querySelector('svg').outerHTML}</span><img src="${SHOW[i][0]}" alt=""><figcaption><strong></strong><small></small></figcaption></figure>`).join('')}
+      <div class="od-strips" aria-live="polite">
+        ${perks.map((li, i) => `<figure class="od-strip" aria-hidden="true" style="--i:${i}"><img src="${SHOW[i][0]}" alt=""><figcaption><span class="od-num">${String(i + 1).padStart(2, '0')}</span><span class="od-pin">${li.querySelector('svg').outerHTML}</span><strong></strong><small></small></figcaption></figure>`).join('')}
       </div>
       <p class="od-count" aria-hidden="true"><i></i> / ${String(n).padStart(2, '0')}</p>
       <div class="od-step od-welcome" aria-hidden="true"><img src="logo.webp" alt="OFF DUTY"><strong>Welcome to <em>Off Duty.</em></strong><p>Take a break. Make memories.</p></div>`;
-    const snaps = [...el.querySelectorAll('.od-snap')];
+    const strips = [...el.querySelectorAll('.od-strip')];
     const count = el.querySelector('.od-count i');
     const welcome = el.querySelector('.od-welcome');
     perks.forEach((li, i) => {
-      snaps[i].querySelector('strong').textContent = li.textContent.trim();
-      snaps[i].querySelector('small').textContent = SHOW[i][1];
+      strips[i].querySelector('strong').textContent = li.textContent.trim();
+      strips[i].querySelector('small').textContent = SHOW[i][1];
     });
     document.body.append(el);
     let timer, ended = false;
     const show = (i) => {
-      if (i < n) {                                     // drop the next snapshot onto the table
-        snaps.forEach((s, k) => { s.classList.toggle('is-on', k <= i); s.classList.toggle('is-new', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
+      if (i < n) {                                     // the next panel slides in and takes the spotlight
+        strips.forEach((s, k) => { s.classList.toggle('is-on', k <= i); s.classList.toggle('is-new', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
         count.textContent = String(i + 1).padStart(2, '0');
-        timer = setTimeout(() => show(i + 1), i === n - 1 ? STEP + HOLD : STEP);
+        timer = setTimeout(() => show(i + 1), STEP);
         return;
       }
-      el.classList.add('is-welcome');                  // the pile scatters and the welcome steps forward
-      snaps.forEach((s) => s.setAttribute('aria-hidden', 'true'));
+      if (i === n) {                                   // all seven side by side for a beat
+        strips.forEach((s) => { s.classList.remove('is-new'); s.querySelector('img').style.filter = 'none'; });
+        timer = setTimeout(() => show(i + 1), HOLD);
+        return;
+      }
+      el.classList.add('is-welcome');                  // the wall parts and the welcome steps forward
+      strips.forEach((s) => s.setAttribute('aria-hidden', 'true'));
       welcome.classList.add('is-on'); welcome.setAttribute('aria-hidden', 'false');
       timer = setTimeout(finish, WELCOME);
     };

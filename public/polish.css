@@ -886,91 +886,81 @@ main footer{border-top-color:transparent}
   main#experience .closing-invitation-copy>p:not(.eyebrow):not(.closing-invitation-note){margin-block:1.1rem}
 }
 
-/* ============ Intro showcase v2: the weekend lands on the table as a pile of snapshots ============ */
-.od-pile{display:block}
-.od-pile .od-bg img{filter:blur(14px) saturate(.9);scale:1.12}
-.od-pile .od-bg::after{background:radial-gradient(80% 70% at 50% 50%,#080808b8,#080808f2)}
-.od-head{position:absolute;left:50%;top:clamp(1rem,3.4vh,2rem);translate:-50% 0;z-index:20;margin:0;display:grid;justify-items:center;gap:.35rem;width:max-content;max-width:calc(100% - 9rem);text-align:center;transition:opacity .5s ease,translate .6s ease}
-.od-head span{padding:.32rem .7rem;border-radius:999px;border:1px solid #ff8a3d80;background:#ff8a3d1f;color:var(--accent);font:700 .62rem/1 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase}
-.od-head b{font:italic 400 clamp(1rem,2.1vw,1.5rem)/1.15 Georgia,serif;color:#fff8ea}
-.od-table{position:absolute;inset:0}
-.od-snap{--w:min(21vw,35vh);position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0;padding:calc(var(--w) * .045) calc(var(--w) * .045) calc(var(--w) * .03);box-sizing:border-box;background:linear-gradient(175deg,#fffdf7,#efe8da);box-shadow:0 1.6rem 3rem #000000c7,0 .2rem .5rem #00000080;translate:-50% -50%;rotate:calc(var(--r) * 4);scale:1.75;opacity:0;transition:opacity .22s ease,scale .55s cubic-bezier(.2,1.25,.3,1),rotate .55s cubic-bezier(.2,1.25,.3,1),translate .95s cubic-bezier(.5,0,.2,1),filter .5s ease}
-.od-snap.is-on{opacity:1;scale:1;rotate:var(--r);filter:brightness(.72)}
-.od-snap.is-new{filter:none;box-shadow:0 1.6rem 3rem #000000c7,0 0 0 2px #ff8a3d,0 0 2.6rem #ff8a3d66}
-.od-snap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#222}
-.od-snap figcaption{display:grid;gap:.05em;padding:calc(var(--w) * .035) .1em 0;text-align:center;color:#2a1c0f}
-.od-snap strong{font:700 calc(var(--w) * .105)/1 "Caveat","Segoe Print","Bradley Hand",cursive}
-.od-snap small{font:400 calc(var(--w) * .052)/1.2 Arial,sans-serif;color:#5b4a3a;text-wrap:balance}
-.od-pin{position:absolute;left:calc(var(--w) * -.06);top:calc(var(--w) * -.06);display:grid;place-items:center;width:calc(var(--w) * .2);height:calc(var(--w) * .2);border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffc79a,#ff7a1f 70%);box-shadow:inset 0 1px 0 #ffffff8c,0 .4rem 1rem #00000099;scale:0;transition:scale .45s cubic-bezier(.2,1.5,.3,1) .18s}
-.od-snap.is-on .od-pin{scale:1}
-.od-pin svg{width:52%;height:52%;fill:none;stroke:#1b0e04;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.od-count{position:absolute;left:50%;bottom:clamp(.8rem,2.6vh,1.6rem);translate:-50% 0;z-index:20;margin:0;font:700 .7rem/1 Arial,sans-serif;letter-spacing:.28em;color:#ffffffb3;transition:opacity .4s ease}
-.od-count i{font-style:normal;color:var(--accent)}
-.od-pile .od-welcome{position:absolute;left:50%;top:50%;z-index:30;width:min(100% - 2rem,46rem);translate:-50% calc(-50% + 1.4rem);text-align:center}
-.od-pile .od-welcome.is-on{translate:-50% -50%;transition-delay:.35s}
-/* the pile scatters off the table as the welcome arrives */
-.od-pile.is-welcome .od-snap{translate:calc(-50% + var(--fx)) calc(-50% + var(--fy));rotate:calc(var(--r) * 5);opacity:0;transition:translate .95s cubic-bezier(.5,0,.2,1),rotate .95s ease,opacity .7s ease .2s}
-.od-pile.is-welcome .od-head,.od-pile.is-welcome .od-count{opacity:0}
-.od-pile.is-welcome .od-bg img{filter:blur(0) saturate(1);scale:1;transition:filter 1.4s ease,scale 2.4s ease-out}
-.od-pile.is-welcome .od-bg::after{background:radial-gradient(75% 65% at 50% 48%,#08080885,#080808eb)}
-@media(max-width:760px){.od-snap{--w:min(41vw,25vh)}.od-head{max-width:calc(100% - 7rem)}.od-head b{font-size:.95rem}}
-
-/* ============ Intro perks v3: a fanned hand of black-and-white snapshots that turn to colour ============ */
-.opening .opening-badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:0;width:100%;margin-top:.5rem;padding-bottom:1rem}
-.opening .opening-badges::before{flex:0 0 100%;height:2.1rem}
+/* ============ Intro perks v4: one running ticker line (no cards, no photos) ============ */
+.opening .opening-badges{position:relative;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:0;width:min(100%,50rem);margin:.6rem auto 0;padding:2.5rem 0 .85rem;overflow:hidden;border-bottom:1px solid #ffffff1f;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.opening .opening-badges::before{position:absolute;inset:0 0 auto;height:1.6rem;margin:0;flex:none;background:linear-gradient(90deg,transparent,#ffffff3d) left .3rem/calc(50% - 7.4rem) 1px no-repeat,linear-gradient(270deg,transparent,#ffffff3d) right .3rem/calc(50% - 7.4rem) 1px no-repeat}
 .opening .opening-badges::after{display:none}
-.opening .opening-badges li,.opening .opening-badges .opening-games-badge{--t:0deg;--dy:0rem;position:relative;z-index:1;flex:none;display:flex;flex-direction:column;align-items:stretch;gap:0;width:6.6rem;margin-inline:-.28rem;padding:.3rem .3rem .28rem;box-sizing:border-box;border:0;border-radius:.2rem;background:linear-gradient(175deg,#fffdf7,#e9e1d1);box-shadow:0 .7rem 1.4rem #000000b3,0 1px 2px #00000080;rotate:var(--t);translate:0 var(--dy);color:#2a1c0f;font-size:inherit;line-height:1;white-space:nowrap;cursor:default;
-  animation:snap-peek 7.7s calc(var(--badge-i) * 1.1s) ease-in-out infinite backwards;transition:rotate .55s cubic-bezier(.3,1.3,.4,1),translate .55s cubic-bezier(.3,1.3,.4,1),scale .45s cubic-bezier(.3,1.4,.4,1),box-shadow .45s ease}
-.opening .opening-badges li:nth-child(1){--t:-10deg;--dy:1rem;--ph:url("card-stays.webp")}
-.opening .opening-badges li:nth-child(2){--t:-6.5deg;--dy:.42rem;--ph:url("montage-coach-landscape.webp")}
-.opening .opening-badges li:nth-child(3){--t:-3deg;--dy:.1rem;--ph:url("montage-food-landscape-native.webp")}
-.opening .opening-badges li:nth-child(4){--t:0deg;--dy:0rem;--ph:url("montage-party-landscape-native.webp")}
-.opening .opening-badges li:nth-child(5){--t:3deg;--dy:.1rem;--ph:url("music-2x.webp")}
-.opening .opening-badges li:nth-child(6){--t:6.5deg;--dy:.42rem;--ph:url("montage-food-portrait-native.webp")}
-.opening .opening-badges li:nth-child(7){--t:10deg;--dy:1rem;--ph:url("card-games.webp")}
-/* the photo: black and white until its turn (or until the switch is flipped) */
-.opening .opening-badges li::before{content:"";display:block;width:100%;aspect-ratio:4/3;background:var(--ph) center/cover #222;filter:grayscale(1) brightness(.72) contrast(1.05);animation:snap-develop 7.7s calc(var(--badge-i) * 1.1s) ease-in-out infinite backwards;transition:filter .7s ease}
-.opening .opening-badges li span,.opening .opening-games-badge span{display:block;width:auto;padding-top:.22rem;text-align:center;font:700 .92rem/1 "Caveat","Segoe Print","Bradley Hand",cursive;letter-spacing:0;color:#2a1c0f;animation:none;overflow:hidden;text-overflow:ellipsis}
-.opening .opening-badges li svg{position:absolute;left:-.45rem;top:-.45rem;box-sizing:border-box;width:1.55rem;height:1.55rem;padding:.36rem;border-radius:50%;border:1px solid #ffffff40;background:#1a1a1a;-webkit-backdrop-filter:none;backdrop-filter:none;stroke:#fff8ead9;box-shadow:0 .25rem .6rem #000000a6;scale:1;animation:none;transition:background .5s ease,stroke .5s ease,border-color .5s ease}
-@keyframes snap-develop{0%,3%{filter:grayscale(1) brightness(.72) contrast(1.05)}8%,16%{filter:none}22%,100%{filter:grayscale(1) brightness(.72) contrast(1.05)}}
-@keyframes snap-peek{0%,3%{translate:0 var(--dy)}8%,16%{translate:0 calc(var(--dy) - .55rem)}22%,100%{translate:0 var(--dy)}}
-/* hover: pull one out of the hand */
-.opening .opening-badges li:hover{z-index:5;animation:none;rotate:0deg;translate:0 calc(var(--dy) - .8rem);scale:1.18;box-shadow:0 1.1rem 2rem #000000cc,0 0 0 2px #ff8a3d}
-.opening .opening-badges li:hover::before{animation:none;filter:none}
-.opening .opening-badges li:hover svg{animation:none;scale:1;background:linear-gradient(180deg,#ffc79a,#ff7a1f);stroke:#1b0e04;border-color:#ffd2ae;box-shadow:0 .25rem .6rem #000000a6}
-.opening .opening-badges li:hover span{animation:none;color:#2a1c0f}
-/* switch flipped: the whole hand develops into colour and lifts, one after another */
-.opening.switched .opening-badges li{animation:none;rotate:calc(var(--t) * .45);translate:0 calc(var(--dy) * .4 - .5rem);box-shadow:0 1rem 1.8rem #000000cc,0 0 0 2px #ff8a3d,0 0 1.6rem #ff8a3d66;transition-delay:calc(var(--badge-i) * 70ms)}
-.opening.switched .opening-badges li::before{animation:none;filter:none;transition-delay:calc(var(--badge-i) * 70ms)}
-.opening.switched .opening-badges li svg{animation:none;scale:1;background:linear-gradient(180deg,#ffc79a,#ff7a1f);stroke:#1b0e04;border-color:#ffd2ae;box-shadow:0 .25rem .6rem #000000a6;transition-delay:calc(var(--badge-i) * 70ms)}
-.opening.switched .opening-badges li span{animation:none;color:#2a1c0f}
-/* phones: two fanned rows, 4 + 3 */
+.opening .opening-badges li,.opening .opening-badges .opening-games-badge{flex:none;display:inline-flex;flex-direction:row;align-items:center;gap:.6rem;width:auto;margin:0;padding:0 1.1rem 0 0;border:0;border-radius:0;background:none;box-shadow:none;rotate:none;translate:none;white-space:nowrap;text-align:left;font:italic 400 1.7rem/1.1 Georgia,serif;letter-spacing:-.02em;color:#fff8eae6;cursor:default;
+  animation:perk-ticker 30s linear infinite;transition:color .6s ease,text-shadow .6s ease}
+.opening .opening-badges li:nth-child(even){color:transparent;-webkit-text-stroke:1px #fff8eab3}
+.opening .opening-badges li::before{display:none}
+.opening .opening-badges li::after{content:"✦";margin-left:.5rem;font:400 .8rem/1 Arial,sans-serif;color:var(--accent);-webkit-text-stroke:0}
+.opening .opening-badges li span,.opening .opening-games-badge span{display:inline;width:auto;padding:0;font:inherit;letter-spacing:inherit;color:inherit;animation:none;text-wrap:nowrap;white-space:nowrap;overflow:visible}
+.opening .opening-badges li span br{display:none}
+.opening .opening-badges li svg{position:static;box-sizing:content-box;flex:none;width:1.15rem;height:1.15rem;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;scale:1;stroke:var(--accent);stroke-width:1.7;animation:none;transition:none}
+@keyframes perk-ticker{to{transform:translateX(calc(var(--track,60rem) * -1))}}
+.opening .opening-badges:hover li{animation-play-state:paused}
+.opening .opening-badges li:hover{color:#fff;-webkit-text-stroke:0}
+.opening .opening-badges li:hover svg{scale:1;border:0;background:none;box-shadow:none;stroke:var(--accent)}
+/* switch flipped: the whole line fills in orange */
+.opening.switched .opening-badges li,.opening.switched .opening-badges li:nth-child(even){color:#ff9a57;-webkit-text-stroke:0;text-shadow:0 0 1.4rem #ff8a3d80;rotate:none;translate:none;box-shadow:none}
+.opening.switched .opening-badges li svg{scale:1;border:0;background:none;box-shadow:none;stroke:#fff8ea}
+.opening.switched .opening-badges li span{color:inherit}
 @media(max-width:700px){
-  .opening .opening-badges{width:min(100%,23rem);margin-inline:auto;row-gap:.55rem;padding-bottom:.6rem}
-  .opening .opening-badges::before{height:1.5rem;margin-bottom:.1rem}
-  .opening .opening-badges li,.opening .opening-badges .opening-games-badge{grid-column:auto;width:5.5rem;margin-inline:-.2rem;padding:.24rem .24rem .22rem}
-  .opening .opening-badges li span,.opening .opening-games-badge span{font-size:.8rem}
-  .opening .opening-badges li:nth-child(1){--t:-7deg;--dy:.45rem}
-  .opening .opening-badges li:nth-child(2){--t:-2.5deg;--dy:0rem}
-  .opening .opening-badges li:nth-child(3){--t:2.5deg;--dy:0rem}
-  .opening .opening-badges li:nth-child(4){--t:7deg;--dy:.45rem}
-  .opening .opening-badges li:nth-child(5){--t:-5deg;--dy:.25rem}
-  .opening .opening-badges li:nth-child(6){--t:0deg;--dy:0rem}
-  .opening .opening-badges li:nth-child(7){--t:5deg;--dy:.25rem}
+  .opening .opening-badges{display:flex;width:100%;padding:2rem 0 .7rem}
+  .opening .opening-badges li,.opening .opening-badges .opening-games-badge{grid-column:auto;font-size:1.3rem;padding:0 .9rem 0 0;gap:.5rem}
+  .opening .opening-badges li svg{width:1rem;height:1rem;padding:0}
 }
 @media(prefers-reduced-motion:reduce){
-  .opening .opening-badges li,.opening .opening-badges li::before{animation:none}
-  .opening .opening-badges li::before{filter:none}
+  .opening .opening-badges{flex-wrap:wrap;justify-content:center;row-gap:.4rem;-webkit-mask-image:none;mask-image:none}
+  .opening .opening-badges li{animation:none;font-size:1.2rem}
+  .opening .opening-badges li.perk-clone{display:none}
 }
-.opening .opening-badges{padding-bottom:.3rem}
-.opening .opening-badges li,.opening .opening-badges .opening-games-badge{width:7.1rem}
-.opening .opening-badges li span,.opening .opening-games-badge span{white-space:nowrap;font-size:.84rem;letter-spacing:-.01em;text-wrap:nowrap}
-.opening .opening-badges li span br{display:none}
-@media(max-width:700px){
-  .opening .opening-badges li,.opening .opening-badges .opening-games-badge{width:5.6rem}
-  .opening .opening-badges li span,.opening .opening-games-badge span{font-size:.7rem}
-  .opening .opening-badges .opening-games-badge{width:6.6rem}
+
+/* ============ Intro showcase v3: seven photo panels build a wall, then part for the welcome ============ */
+.od-wall{display:block}
+.od-wall .od-bg::after{background:radial-gradient(75% 65% at 50% 48%,#08080885,#080808eb)}
+.od-strips{position:absolute;inset:0;display:flex}
+.od-strip{position:relative;flex:1 1 0;min-width:0;min-height:0;margin:0;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .75s cubic-bezier(.7,0,.2,1),flex-grow .75s cubic-bezier(.6,0,.2,1),translate 1s cubic-bezier(.7,0,.2,1)}
+.od-strip:nth-child(even){clip-path:inset(0 0 100% 0)}
+.od-strip.is-on{clip-path:inset(0)}
+.od-strip.is-new{flex-grow:2.4}
+.od-strip+.od-strip{box-shadow:-1px 0 0 #ffffff2e}
+.od-strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.18;filter:brightness(.55) saturate(.9);transition:scale 2.4s ease-out,filter .7s ease}
+.od-strip.is-on img{scale:1}
+.od-strip.is-new img{filter:none}
+.od-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08080866 0,#08080800 30%,#08080800 50%,#080808e6 100%)}
+.od-strip figcaption{position:absolute;z-index:1;inset:auto 0 0;display:grid;justify-items:start;gap:.5rem;padding:1.4rem 1.2rem 3.4rem;color:#fff8ea}
+.od-strip .od-num{font:700 .66rem/1 Arial,sans-serif;letter-spacing:.26em;color:var(--accent)}
+.od-strip .od-pin{position:static;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffc79a,#ff7a1f 70%);box-shadow:inset 0 1px 0 #ffffff8c,0 .4rem 1rem #00000099;scale:1;transition:none}
+.od-strip .od-pin svg{width:52%;height:52%;fill:none;stroke:#1b0e04;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.od-strip strong{font:400 clamp(1.15rem,1.7vw,1.9rem)/1.05 Georgia,serif;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 18px #000000cc}
+.od-strip small{max-height:0;opacity:0;overflow:hidden;font:400 .92rem/1.35 Arial,sans-serif;color:#fff8eacc;transition:opacity .4s ease .25s,max-height .5s ease}
+.od-strip.is-new small{max-height:4rem;opacity:1}
+.od-wall .od-count{position:absolute;left:50%;bottom:clamp(.8rem,2.6vh,1.6rem);translate:-50% 0;z-index:20;margin:0;padding:.4rem .8rem;border-radius:999px;background:#080808a6;font:700 .7rem/1 Arial,sans-serif;letter-spacing:.28em;color:#ffffffb3;transition:opacity .4s ease}
+.od-wall .od-count i{font-style:normal;color:var(--accent)}
+.od-wall .od-skip{z-index:40}
+.od-wall .od-welcome{position:absolute;left:50%;top:50%;z-index:30;width:min(100% - 2rem,46rem);translate:-50% calc(-50% + 1.4rem);text-align:center}
+.od-wall .od-welcome.is-on{translate:-50% -50%;transition-delay:.45s}
+/* the wall parts: odd panels rise, even panels drop, the view behind is the welcome */
+.od-wall.is-welcome .od-strip{translate:0 -101%;transition-delay:calc(var(--i) * 45ms)}
+.od-wall.is-welcome .od-strip:nth-child(even){translate:0 101%}
+.od-wall.is-welcome .od-count{opacity:0}
+/* phones: the panels are rows instead of columns */
+@media(max-width:760px){
+  .od-strips{flex-direction:column}
+  .od-strip{clip-path:inset(0 100% 0 0)}
+  .od-strip:nth-child(even){clip-path:inset(0 0 0 100%)}
+  .od-strip.is-on{clip-path:inset(0)}
+  .od-strip.is-new{flex-grow:2}
+  .od-strip+.od-strip{box-shadow:0 -1px 0 #ffffff2e}
+  .od-strip::after{background:linear-gradient(90deg,#080808d9 0,#08080859 60%,#08080826 100%)}
+  .od-strip figcaption{inset:0 auto 0 0;align-content:center;grid-template-columns:auto 1fr;column-gap:.8rem;row-gap:.2rem;padding:0 1.1rem;max-width:calc(100% - 1rem)}
+  .od-strip .od-num{grid-column:1/-1}
+  .od-strip .od-pin{width:2rem;height:2rem}
+  .od-strip strong{font-size:1.25rem}
+  .od-strip small{grid-column:1/-1;font-size:.82rem}
+  .od-wall.is-welcome .od-strip{translate:-101% 0}
+  .od-wall.is-welcome .od-strip:nth-child(even){translate:101% 0}
 }
-@media(min-width:701px){.opening .opening-badges .opening-games-badge{width:8.6rem}}
-@media(min-width:701px){.opening .opening-badges li,.opening .opening-badges .opening-games-badge{width:6.7rem;margin-inline:-.5rem}.opening .opening-badges .opening-games-badge{width:8.1rem}.opening .opening-badges .opening-games-badge span{font-size:.8rem}.opening .opening-badges li span{font-size:.82rem}}
-@media(min-width:701px){.opening .opening-badges li span,.opening .opening-badges .opening-games-badge span{padding-inline:.5rem;font-size:.76rem}}
