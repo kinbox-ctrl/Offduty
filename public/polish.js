@@ -45,6 +45,64 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
 
+  // desktop: the wheel and the page keys glide one full screen at a time
+  const paged = matchMedia('(min-width:900px) and (min-height:560px)');
+  const root = document.documentElement;
+  const GLIDE = 900, REST = 260;
+  let gliding = false, restUntil = 0;
+  const pageTops = () => [...main.querySelectorAll(':scope > section')]
+    .filter((s) => s.offsetHeight > 0)
+    .map((s) => Math.round(s.getBoundingClientRect().top + scrollY));
+  const glideTo = (top) => {
+    const from = scrollY, dist = top - from;
+    if (Math.abs(dist) < 2) return;
+    gliding = true;
+    root.style.scrollSnapType = 'none'; root.style.scrollBehavior = 'auto';
+    const t0 = performance.now();
+    const ease = (t) => (t < .5 ? 16 * t ** 5 : 1 - (-2 * t + 2) ** 5 / 2);   // slow start, long soft landing
+    const frame = (now) => {
+      const t = Math.min(1, (now - t0) / GLIDE);
+      scrollTo(0, from + dist * ease(t));
+      if (t < 1) return requestAnimationFrame(frame);
+      root.style.scrollSnapType = ''; root.style.scrollBehavior = '';
+      gliding = false; restUntil = performance.now() + REST;
+    };
+    requestAnimationFrame(frame);
+  };
+  const turnPage = (dir) => {
+    const tops = pageTops();
+    if (!tops.length) return;
+    let at = 0;
+    tops.forEach((t, i) => { if (Math.abs(t - scrollY) < Math.abs(tops[at] - scrollY)) at = i; });
+    const next = Math.max(0, Math.min(tops.length - 1, at + dir));
+    glideTo(Math.min(tops[next], root.scrollHeight - innerHeight));
+  };
+  const pagingOff = () => reduced || !paged.matches || main.hidden || main.inert || document.querySelector('dialog[open]') || root.classList.contains('xp-lock');
+  const scrollsInside = (el, dy) => {                 // let lists and panels that scroll on their own keep the wheel
+    for (; el && el !== document.body && el !== root; el = el.parentElement) {
+      const o = getComputedStyle(el).overflowY;
+      if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1 &&
+        (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true;
+    }
+    return false;
+  };
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || pagingOff() || Math.abs(e.deltaY) <= Math.abs(e.deltaX) || scrollsInside(e.target, e.deltaY)) return;
+    e.preventDefault();
+    if (gliding || performance.now() < restUntil || Math.abs(e.deltaY) < 4) return;
+    turnPage(e.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (pagingOff() || e.altKey || e.ctrlKey || e.metaKey) return;
+    const el = document.activeElement;
+    const busy = el && el !== document.body && el.matches('input, textarea, select, button, a, [tabindex], [contenteditable]');
+    const dir = e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'PageUp' || (e.key === ' ' && e.shiftKey) ? -1
+      : e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+    if (!dir || (busy && !e.key.startsWith('Page'))) return;
+    e.preventDefault();
+    if (!gliding) turnPage(dir);
+  });
+
   // intro: flipping the switch plays a short "going off duty" moment, then enters the site
   const opening = document.querySelector('#opening');
   const enterBtn = document.querySelector('#enter');
