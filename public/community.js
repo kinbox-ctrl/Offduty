@@ -104,3 +104,13 @@ joinForm.addEventListener('submit', async (event) => {
   }
 });
 
+
+// Any pop-up closes when you click the dimmed page around it.
+document.addEventListener('mousedown', (event) => {
+  const dialog = event.target;
+  if (!(dialog instanceof HTMLDialogElement) || !dialog.open) return;
+  const box = dialog.getBoundingClientRect();
+  const inside = event.clientX >= box.left && event.clientX <= box.right &&
+    event.clientY >= box.top && event.clientY <= box.bottom;
+  if (!inside) dialog.close();
+});

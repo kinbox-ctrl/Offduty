@@ -863,3 +863,25 @@ main footer{border-top-color:transparent}
 /* destinations carousel: cards fade out softly at both ends of the row instead of being cut off */
 .scenic-track{--scenic-fade:3.5rem;margin-left:calc(var(--scenic-fade) * -1);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--scenic-fade),#000 calc(100% - 5rem),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--scenic-fade),#000 calc(100% - 5rem),transparent 100%)}
 .scenic-card{left:var(--scenic-fade)}
+
+/* desktop: scrolling always lands on a full screen, never halfway between two */
+@media(min-width:900px) and (min-height:560px){
+  html{scroll-snap-type:y mandatory}
+  main#experience>section,main#experience>.brand-info{scroll-snap-stop:always}
+}
+@media(min-width:900px) and (min-height:560px){main#experience>.escape-banner.rise{translate:none}}
+
+/* last page: the invitation, with About Us folded in underneath (the separate About/Contact page is gone) */
+.closing-invitation{align-content:center;row-gap:clamp(2rem,5vw,3.2rem)}
+.closing-invitation-copy>.eyebrow{margin:0 0 1.1rem;color:var(--accent);max-width:none}
+.closing-about{box-sizing:border-box;width:min(100%,64rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.5rem 3rem;align-items:center;padding:1.6rem 2rem;text-align:left;border-radius:1.2rem;border:1px solid #ffffff1f;background:linear-gradient(180deg,#ffffff0d,#ffffff05),#12121280;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 #ffffff24;scroll-margin-top:6rem}
+.closing-about .eyebrow{margin:0 0 .7rem;color:var(--accent);max-width:none}
+.closing-about h3{margin:0;font:400 clamp(1.7rem,3vw,2.3rem)/1.02 Georgia,serif;letter-spacing:-.04em;color:var(--paper)}
+.closing-about h3 em{font-style:italic;color:var(--accent)}
+.closing-about>p{margin:0;max-width:none;font-size:1rem;line-height:1.6;color:#e3d9c8}
+@media(max-width:760px){.closing-about{grid-template-columns:minmax(0,1fr);padding:1.3rem 1.2rem}}
+@media(min-width:900px) and (min-height:560px){
+  main#experience .closing-invitation{box-sizing:border-box;padding-block:5.2rem 1.2rem}
+  main#experience .closing-invitation h2{font-size:5rem}
+  main#experience .closing-invitation-copy>p:not(.eyebrow):not(.closing-invitation-note){margin-block:1.1rem}
+}
