@@ -838,3 +838,10 @@ main footer{border-top-color:transparent}
 .scenic-progress::before,.experience-picker-progress::before{transition-duration:1s;transition-timing-function:cubic-bezier(.3,0,.15,1)}
 .scenic-backdrops img,.experience-backdrop{will-change:clip-path,opacity,transform}
 @media(prefers-reduced-motion:reduce){.scenic-card,.scenic-progress::before{transition:none}}
+
+/* community: the "Coming solo?" note sits low on the right, clear of the headline and the cards */
+@media(min-width:1240px){
+  .community-slide .n5{top:auto;bottom:6.2rem;right:calc(var(--edge) - 2.6rem);width:9.4rem;padding:1.1rem .8rem .8rem;font-size:1rem;--r:5deg}
+  .community-slide .n5 b{font-size:1.15rem}
+  .community-slide .c5{bottom:1.6rem}
+}
