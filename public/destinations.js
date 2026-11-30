@@ -3,7 +3,7 @@ const carouselReadingTime = 6000;
 
 document.querySelectorAll('.destination-deck:not(.classic-deck)').forEach(deck => {
   const isPackage = deck.classList.contains('package-deck');
-  const carouselInterval = isPackage ? 2000 : 1500;
+  const carouselInterval = isPackage ? 2000 : 4600;   // slower, calmer rotation for the destinations
   const stack = deck.querySelector('.destination-stack');
   const cards = [...stack.querySelectorAll('.destination-card')];
   const count = deck.querySelector('.destination-count');
@@ -64,14 +64,16 @@ document.querySelectorAll('.destination-deck:not(.classic-deck)').forEach(deck =
       cardBounds.top - bounds.top, bounds.right - cardBounds.right,
       bounds.bottom - cardBounds.bottom, cardBounds.left - bounds.left
     ].map(value => Math.max(0, value) + 'px').join(' ');
+    // the new photo grows out of its card while fading in, and settles with a slow zoom
     backdropAnimation = backdrop.animate([
-      { clipPath: 'inset(' + inset + ' round 12px)', opacity: .7 },
-      { clipPath: 'inset(0 round 0)', opacity: 1 }
-    ], { duration: 550, easing: 'cubic-bezier(.22,.75,.27,1)' });
+      { clipPath: 'inset(' + inset + ' round 12px)', opacity: 0, transform: 'scale(1.06)' },
+      { opacity: 1, offset: .45 },
+      { clipPath: 'inset(0 round 0)', opacity: 1, transform: 'scale(1)' }
+    ], { duration: 1300, easing: 'cubic-bezier(.33,.0,.15,1)' });
     captionAnimation = scenicCaption.animate([
-      { opacity: 0, transform: 'translateY(10px)' },
-      { opacity: 1, transform: 'translateY(0)' }
-    ], { duration: 320, delay: 210, fill: 'backwards', easing: 'ease-out' });
+      { opacity: 0, transform: 'translateY(14px)', filter: 'blur(6px)' },
+      { opacity: 1, transform: 'translateY(0)', filter: 'blur(0)' }
+    ], { duration: 800, delay: 260, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.2,1)' });
   }
 
   function step(direction) {

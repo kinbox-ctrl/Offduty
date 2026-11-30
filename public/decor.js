@@ -24,6 +24,14 @@
       <div class="note note--orange n2"><b>In the bag</b><ul><li>Coach from Delhi</li><li>Stay &amp; meals</li><li>Music nights</li><li>New friends</li></ul></div>
       <svg class="doodle route" viewBox="0 0 1000 140" preserveAspectRatio="none"><path d="M10 110 C160 20 260 130 400 90 S640 10 760 70 900 120 990 30" stroke-dasharray="2 9" vector-effect="non-scaling-stroke"/></svg>
       <svg class="doodle compass" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-dasharray="2 6"/><path d="M50 18l8 32-8 32-8-32z"/><path d="M18 50l32-8 32 8-32 8z" opacity=".5"/><text x="46" y="9">N</text></svg>
+      <div class="polaroid float p5" style="--p:center;--d:8s;--dl:-1s"><img src="montage-coach-landscape.webp" alt="" loading="lazy"><span>road trip mode</span></div>
+      <div class="sticker sticker--dark float k6" style="--d:7s;--dl:-4s"><span><b>17</b>escapes</span></div>
+      <div class="note note--paper n6"><b>Friday, 8 pm</b>Coach leaves <u>Delhi &amp; Gurgaon</u>.</div>
+      <span class="chip c6"><i></i>Trip Captain on board</span>
+      <div class="note note--orange n7"><b>Saturday night</b>DJ party, <u>8:30 sharp</u>.</div>
+      <div class="sticker float k7" style="--d:6s;--dl:-2s"><span><b>4–5★</b>stays</span></div>
+      <div class="polaroid float p6" style="--p:center;--d:9s;--dl:-5s"><img src="montage-food-landscape-native.webp" alt="" loading="lazy"><span>lunch is on us</span></div>
+      <span class="chip c7"><i></i>Sunday: live music night</span>
       <i class="spark s1"></i><i class="spark s2"></i>
     </div>`);
   add('.community-slide', `

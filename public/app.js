@@ -168,10 +168,10 @@ async function selectExperience(index) {
       if (before.right >= railBounds.left && before.left < railBounds.right &&
           after.right >= railBounds.left && after.left < railBounds.right) {
         tile.animate([{transform: 'translateX(' + delta + 'px)'}, {transform: 'translateX(0)'}],
-          {duration: 510, easing: 'cubic-bezier(.22,.75,.27,1)'});
+          {duration: 900, easing: 'cubic-bezier(.3,.0,.15,1)'});
       } else if (after.left < railBounds.right) {
         tile.animate([{transform: 'translateX(70%)', opacity: 0}, {transform: 'translateX(0)', opacity: 1}],
-          {duration: 510, easing: 'cubic-bezier(.22,.75,.27,1)'});
+          {duration: 900, easing: 'cubic-bezier(.3,.0,.15,1)'});
       }
     }
   }
@@ -201,11 +201,12 @@ async function selectExperience(index) {
   experienceCaption.animate([
     {opacity: 0, transform: 'translateY(18px)'},
     {opacity: 1, transform: 'translateY(0)'},
-  ], {duration: 380, delay: 130, fill: 'backwards', easing: 'ease-out'});
+  ], {duration: 760, delay: 220, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.2,1)'});
   const motion = image.animate([
-    {clipPath: 'inset(' + reveal + ' round 12px)', opacity: .75},
+    {clipPath: 'inset(' + reveal + ' round 12px)', opacity: 0},
+    {opacity: 1, offset: .45},
     {clipPath: 'inset(0)', opacity: 1},
-  ], {duration: 570, easing: 'cubic-bezier(.22,.75,.27,1)'});
+  ], {duration: 1200, easing: 'cubic-bezier(.33,.0,.15,1)'});
   motion.finished.then(() => previous.remove(), () => previous.remove());
 }
 
@@ -257,7 +258,7 @@ function syncExperienceRotation() {
   clearInterval(experienceRotation);
   if (!experienceVisible || document.hidden || reducedMotion.matches || detail.open ||
       stage.querySelector(':focus-visible') || experienceSwipe) return;
-  experienceRotation = setInterval(() => stepExperience(1), 2000);
+  experienceRotation = setInterval(() => stepExperience(1), 4200);
 }
 
 new IntersectionObserver(([entry]) => {
