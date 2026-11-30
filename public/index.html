@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="polish.css?v=25">
+<link rel="stylesheet" href="polish.css?v=28">
 <link rel="preload" as="image" href="himalayan-intro.webp" fetchpriority="high">
 <link rel="preload" as="image" href="montage-camping-portrait-native.webp" media="(orientation: portrait)">
 <link rel="preload" as="image" href="montage-camping-landscape-native.webp" media="(orientation: landscape)">
@@ -17,16 +17,21 @@
 <script src="app.js?v=3" defer></script>
 <script src="destinations.js" defer></script>
 <script src="explore.js?v=2" defer></script>
-<script src="polish.js?v=4" defer></script>
+<script src="polish.js?v=5" defer></script>
 <script src="reels.js?v=3" defer></script>
 <script src="decor.js?v=4" defer></script>
 </head>
 <body>
 <section id="opening" class="opening" aria-labelledby="opening-title">
+  <div class="opening-slides" aria-hidden="true">
+    <picture><source media="(max-width:760px)" srcset="hero-5-m.webp"><img src="hero-5.webp" alt="" fetchpriority="high"></picture>
+    <picture><source media="(max-width:760px) and (orientation:portrait)" srcset="montage-camping-portrait-native.webp"><img src="hero-3.webp" alt="" decoding="async"></picture>
+    <picture><source media="(max-width:760px) and (orientation:portrait)" srcset="montage-party-portrait-native.webp"><img src="hero-4.webp" alt="" decoding="async"></picture>
+  </div>
   <header class="opening-bar"><img src="logo.webp" alt="OFF DUTY"><button id="skip" class="skip">Skip intro</button></header>
   <div class="intro-copy">
     <h1 id="opening-title">Go <em>Off Duty.</em></h1>
-    <p>Take a break. Make memories.</p>
+    <p class="tagline"><span>Take a break.</span> <em>Make memories.</em></p>
     <div class="opening-orbit">
       <p class="duty-status" aria-hidden="true"><span class="duty-on">On duty</span><span class="duty-off">Off duty</span></p>
       <button class="enter" id="enter" aria-label="Flip the switch to go off duty"><span class="sw-thumb" aria-hidden="true"></span><span class="sw-label">Flip the switch</span></button>

@@ -600,3 +600,56 @@ main footer{border-top-color:transparent}
 #film::after{content:"";position:absolute;inset:auto 0 0;height:38%;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0e0e0e00 0,#0e0e0ecc 55%,#0e0e0e 88%)}
 .film-slides::after{display:none}
 .decor-topo{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16rem,#000 calc(100% - 16rem),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16rem,#000 calc(100% - 16rem),transparent 100%)}
+
+/* ============ Intro: photos slowly cross-fade behind the switch ============ */
+.opening{position:relative;isolation:isolate;overflow:hidden;background:#0a0a0a}
+@media(max-width:760px){.opening{background:#0a0a0a;background-image:none}}
+.opening-slides{position:absolute;inset:0;z-index:-2;background:#0a0a0a url("hero-5.webp") center/cover}
+.opening-slides picture{position:absolute;inset:0;opacity:0;animation:opening-fade 21s linear infinite backwards;will-change:opacity}
+.opening-slides picture:nth-child(2){animation-delay:7s}
+.opening-slides picture:nth-child(3){animation-delay:14s}
+.opening-slides img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;animation:opening-drift 21s linear infinite backwards;animation-delay:inherit;backface-visibility:hidden}
+/* each photo: 2.5s fade in, holds, 2.5s fade out as the next one arrives */
+@keyframes opening-fade{0%{opacity:0}12%{opacity:1}33.3%{opacity:1}45.3%{opacity:0}100%{opacity:0}}
+@keyframes opening-drift{0%{transform:scale(1.03)}45.3%{transform:scale(1.12) translate3d(-.8%,-.5%,0)}100%{transform:scale(1.12) translate3d(-.8%,-.5%,0)}}
+.opening-slides::after{content:"";position:absolute;inset:0;background:linear-gradient(#080808b0,#07070770 38%,#080808e0)}
+@media(max-width:760px){.opening-slides{background-image:url("hero-5-m.webp")}}
+@media(prefers-reduced-motion:reduce){.opening-slides picture,.opening-slides img{animation:none}.opening-slides picture:first-child{opacity:1}}
+
+/* ============ Intro tagline: large, serif, with the second half in orange ============ */
+.opening .tagline{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1em .4em;max-width:none;margin:1.1rem auto 0;
+  font:400 clamp(1.55rem,3.3vw,2.75rem)/1.15 Georgia,serif;letter-spacing:-.015em;color:#fff8ea;text-shadow:0 2px 24px #000000b3}
+.opening .tagline span,.opening .tagline em{display:inline-block;animation:tagline-in 1s cubic-bezier(.2,.8,.2,1) both}
+.opening .tagline span{animation-delay:.35s}
+.opening .tagline em{font-style:italic;color:var(--accent);animation-delay:.7s;position:relative}
+/* hand-drawn underline that draws itself under "Make memories." */
+.opening .tagline em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.28em;height:.36em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9c48-7 96-8 146-5s98 5 148 0' fill='none' stroke='%23ff8a3d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  clip-path:inset(0 100% 0 0);animation:tagline-line .9s 1.5s cubic-bezier(.3,.8,.3,1) forwards}
+.opening .tagline::before,.opening .tagline::after{content:"";flex:none;width:clamp(1.5rem,5vw,4rem);height:1px;background:linear-gradient(90deg,transparent,#fff8ea8c)}
+.opening .tagline::after{background:linear-gradient(90deg,#fff8ea8c,transparent)}
+@keyframes tagline-in{from{opacity:0;transform:translateY(.5em);filter:blur(6px)}}
+@keyframes tagline-line{to{clip-path:inset(0 0 0 0)}}
+.opening-orbit{margin-top:2.6rem}
+@media(max-width:560px){
+  .opening .tagline{font-size:clamp(1.4rem,6.6vw,1.8rem);margin-top:.8rem}
+  .opening .tagline::before,.opening .tagline::after{display:none}
+  .opening-orbit{margin-top:2.1rem}
+}
+@media(prefers-reduced-motion:reduce){.opening .tagline span,.opening .tagline em{animation:none}.opening .tagline em::after{animation:none;clip-path:none}}
+/* a little more shade over the busier intro photos so the text stays readable */
+.opening-slides::after{background:linear-gradient(#080808b8,#0707078f 40%,#080808e6)}
+
+/* intro photos: slower, softer cross-fade (4.5s blend, each photo on screen about 10s) */
+.opening-slides picture{animation:opening-fade 30s infinite backwards}
+.opening-slides picture:nth-child(2){animation-delay:10s}
+.opening-slides picture:nth-child(3){animation-delay:20s}
+.opening-slides img{animation:opening-drift 30s linear infinite backwards;animation-delay:inherit}
+@keyframes opening-fade{
+  0%{opacity:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  15%{opacity:1}
+  33.33%{opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  48.33%{opacity:0}
+  100%{opacity:0}
+}
+@keyframes opening-drift{0%{transform:scale(1.03)}48.33%{transform:scale(1.11) translate3d(-.7%,-.4%,0)}100%{transform:scale(1.11) translate3d(-.7%,-.4%,0)}}

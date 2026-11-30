@@ -71,7 +71,7 @@
   const opening = document.querySelector('#opening');
   const enterBtn = document.querySelector('#enter');
   const swLabel = enterBtn?.querySelector('.sw-label');
-  let passing = false;
+  const passing = false;
   const resetSwitch = () => { opening.classList.remove('switched'); enterBtn.classList.remove('is-on'); if (swLabel) swLabel.textContent = 'Flip the switch'; };
   document.addEventListener('click', (e) => {
     if (!enterBtn || !e.target.closest?.('#enter') || passing || reduced) return;
@@ -79,7 +79,8 @@
     if (opening.classList.contains('switched')) return;
     opening.classList.add('switched'); enterBtn.classList.add('is-on');
     if (swLabel) swLabel.textContent = 'You’re off duty';
-    setTimeout(() => { passing = true; enterBtn.click(); passing = false; }, 900);
+    // straight into the site once the switch has flipped (no in-between montage)
+    setTimeout(() => { document.querySelector('#skip').click(); }, 900);
   }, true);
   document.querySelector('#replay')?.addEventListener('click', resetSwitch);
   document.querySelector('#skip')?.addEventListener('click', resetSwitch);
