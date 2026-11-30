@@ -188,3 +188,6 @@ a.wordmark{color:inherit;text-decoration:none}
 /* phones: the nav stays on one line and scrolls sideways */
 .escapes-page .main-header-links{flex-wrap:nowrap;min-width:0}
 @media(max-width:44rem){.escapes-page .main-header{align-items:center}.escapes-page .main-header-links{flex:0 1 auto;justify-content:flex-start}}
+
+/* the content column no longer paints its own solid box over the page background */
+.escapes-page .escapes-content{background:none}
