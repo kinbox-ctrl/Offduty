@@ -587,3 +587,10 @@ main footer{border-top-color:transparent}
   .destinations .n4{top:3%}
   .destinations .p4{top:42%}
 }
+/* phones: the route ("Delhi round trip") wraps instead of being cut off */
+@media(max-width:560px){
+  #destinations .itinerary-card .itinerary-stats div:last-child dd{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
+  #destinations .itinerary-card .itinerary-stats{align-items:start}
+}
+/* small phones: community choices in two columns so long labels don't break mid-word */
+@media(max-width:420px){.community-options{grid-template-columns:repeat(2,minmax(0,1fr))}.community-options .option-card{min-height:4.2rem;overflow-wrap:normal}}
