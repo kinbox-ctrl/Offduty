@@ -47,3 +47,36 @@
   #getaway .slide-heading{grid-template-columns:minmax(0,1fr)}
   #getaway .slide-heading p:last-child{margin-top:1.2rem}
 }
+/* ---- desktop: the whole getaway page fits one screen (same design, scaled to the window height) ---- */
+@media(min-width:900px) and (min-height:560px){
+  main#experience .getaway{box-sizing:border-box;height:100svh;min-height:0;padding-block:5rem 1.4rem;overflow:hidden}
+  #getaway .slide-heading{margin:0}
+  #getaway .slide-heading>.eyebrow{margin-bottom:.7rem}
+  #getaway-title{font-size:3.7rem;line-height:.98}
+  .getaway .classic-deck{margin-top:1.1rem}
+  .getaway .classic-stack{--classic-card-width:clamp(9rem,calc((100svh - 21.6rem) * .5625),20rem)}
+  .getaway .classic-card{padding:.8rem}
+  .getaway .classic-card h3{font-size:1.5rem}
+  .getaway .classic-card p{font-size:.85rem;line-height:1.35;margin:.35rem 0 0}
+  .getaway .destination-controls{margin-top:.9rem}
+  .getaway .classic-note{margin-top:.5rem;text-align:center}
+}
+/* decorations scaled down to match the shorter page (they only show on wide screens) */
+@media(min-width:1240px) and (min-height:560px){
+  .getaway .polaroid{width:7.6rem;padding:.36rem .36rem .25rem}
+  .getaway .polaroid span{font-size:.85rem;padding-top:.2rem}
+  .getaway .polaroid::before{width:2.6rem;height:.95rem;top:-.48rem}
+  .getaway .note{width:9.2rem;padding:1.1rem .8rem .8rem;font-size:.98rem}
+  .getaway .note b{font-size:1.12rem}
+  .getaway .note::before{width:3.4rem;height:1.1rem;top:-.5rem}
+  .getaway .sticker{width:4.2rem;font-size:.47rem}
+  .getaway .sticker b{font-size:1.08rem}
+  .getaway .chip{font-size:.66rem;padding:.4rem .7rem}
+  .getaway .n1{left:calc(var(--edge) + 1.6rem)}
+  .getaway .k1{left:calc(var(--edge) + 6.6rem)}
+  .getaway .tent{left:calc(var(--edge) + 3rem);width:5.8rem}
+  .getaway .k2{right:calc(var(--edge) + 6.5rem)}
+  .getaway .notes{right:calc(var(--edge) + 7.6rem);width:2.9rem}
+  .getaway .compass{right:calc(var(--edge) + 3rem);width:3.6rem}
+  .getaway .route{display:none}
+}

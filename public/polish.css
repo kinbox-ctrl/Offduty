@@ -811,3 +811,23 @@ main footer{border-top-color:transparent}
   main#experience .explore{max-width:none}
   main#experience .getaway{min-height:100svh}
 }
+
+/* ============ "Find Your Next Escape" is its own page ============ */
+.escape-facts{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:1.4rem 0 0;padding:0}
+.escape-facts li{display:grid;gap:.2rem;padding:.75rem 1rem;border-radius:.9rem;border:1px solid #ffffff24;background:linear-gradient(180deg,#ffffff14,#ffffff05),#12121266;-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);font-size:.78rem;color:#e0d3c8;line-height:1.2}
+.escape-facts strong{font:400 1.5rem/1 Georgia,serif;color:var(--paper);letter-spacing:-.02em}
+.escape-banner .eyebrow{margin:0 0 .8rem;color:var(--accent);letter-spacing:.21em;font-size:.75rem;font-weight:700}
+.escape-banner h2 em{font-style:italic;color:var(--accent)}
+@media(min-width:900px) and (min-height:560px){
+  main#experience .escape-banner{height:100svh;flex-direction:column;justify-content:center;align-items:center;gap:2.2rem;text-align:center;padding-block:5rem 3rem;border-block:0;
+    background:linear-gradient(180deg,#0e0e0e 0%,#0e0e0e99 26%,#0e0e0e8c 62%,#0e0e0e 100%),url("pano-manali-valley.webp") center 48%/cover}
+  main#experience .escape-banner h2{font-size:6rem;line-height:.95}
+  main#experience .escape-banner p:not(.eyebrow){margin:1.1rem auto 0;max-width:36rem;font-size:1.2rem}
+  main#experience .escape-facts{justify-content:center;margin-top:2rem}
+  main#experience .escape-facts li{min-width:10rem;justify-items:center;padding:1rem 1.3rem;font-size:.82rem}
+  main#experience .escape-facts strong{font-size:1.9rem}
+  main#experience .escape-link{font-size:1rem;padding:1.15rem 2.2rem}
+  /* …and so is Who We Serve */
+  main#experience>.audience{scroll-snap-align:start;scroll-margin-top:0;min-height:100svh;padding-block:5rem 1.6rem}
+  main#experience .audience-card img{height:clamp(8rem,calc(100svh - 26rem),30rem)}
+}
