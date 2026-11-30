@@ -747,11 +747,6 @@ main footer{border-top-color:transparent}
   /* experiences */
   main#experience .experience-stage,main#experience .experience-stage-inner{min-height:100svh}
   /* step inside */
-  main#experience .explore{display:flex;flex-direction:column;justify-content:center;min-height:100svh;max-width:96rem;padding-block:5rem 1.2rem}
-  main#experience .explore .slide-heading{margin:0 0 .9rem}
-  main#experience .explore .slide-heading h2{font-size:3.2rem;line-height:1}
-  main#experience .explore .xp{margin-top:0}
-  main#experience .explore .xp-stage{aspect-ratio:auto;max-height:none;height:clamp(15rem,calc(100svh - 24.5rem),48rem)}
   /* destinations */
   main#experience .destinations{min-height:100svh;max-width:none;align-content:center}
   main#experience .destinations>*{max-width:88rem}
@@ -808,7 +803,6 @@ main footer{border-top-color:transparent}
 #getaway-title{font:400 clamp(2.6rem,6vw,5.4rem)/.94 Georgia,serif;letter-spacing:-.065em}
 #getaway-title em{font-style:italic;font-weight:400;color:var(--accent)}
 @media(min-width:900px) and (min-height:560px){
-  main#experience .explore{max-width:none}
   main#experience .getaway{min-height:100svh}
 }
 
@@ -845,3 +839,8 @@ main footer{border-top-color:transparent}
   .community-slide .n5 b{font-size:1.15rem}
   .community-slide .c5{bottom:1.6rem}
 }
+
+/* ============ Step Inside: exactly as on our previous version (large 16:9 viewer, original heading and spacing) ============ */
+.explore{padding-block:clamp(3.75rem,8vw,7rem);max-width:none;margin:0}
+.explore .slide-heading{margin-bottom:0}
+.explore .xp{margin-top:clamp(1.75rem,4vw,3rem)}
