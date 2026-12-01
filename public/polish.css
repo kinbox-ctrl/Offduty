@@ -1121,3 +1121,11 @@ body:has(.about-dialog[open]){overflow:hidden}
 }
 .closing-about-copy .experience-link{padding:.6rem 1.1rem;border-radius:999px;border:1px solid var(--accent);background:none;color:var(--accent);font:700 .78rem/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .25s ease,color .25s ease}
 .closing-about-copy .experience-link:hover,.closing-about-copy .experience-link:focus-visible{background:var(--accent);color:#1b0e04}
+
+/* Destinations: "Explore All Escapes" sits beside View Itinerary (the separate banner page is gone) */
+.scenic-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+.scenic-actions .scenic-itinerary{margin:0}
+.scenic-all{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#1b0e04;font:700 .95rem/1 Arial,sans-serif;text-decoration:none;white-space:nowrap;transition:background .25s ease,color .25s ease,translate .25s ease}
+.scenic-all:hover,.scenic-all:focus-visible{background:#ffa25e;translate:0 -2px}
+.scenic-all span{transition:translate .25s ease}
+.scenic-all:hover span{translate:.2rem 0}

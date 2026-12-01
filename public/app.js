@@ -55,7 +55,7 @@ reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches && enter.disabled && main.hidden) reveal();
 });
 
-if (['#escapes-preview', '#about-us', '#contact', '#getaway'].includes(location.hash)) {
+if (['#destinations', '#about-us', '#contact', '#getaway'].includes(location.hash)) {
   // Allow catalog links to return visitors directly to the relevant homepage section.
   opening.hidden = true;
   main.hidden = false;
