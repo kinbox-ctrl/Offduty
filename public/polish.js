@@ -271,3 +271,20 @@
   });
   document.querySelector('#skip')?.addEventListener('click', resetSwitch);
 })();
+
+/* Section bar: hidden while the first page (the film) fills the screen */
+{
+  const bar = document.querySelector('.slide-nav');
+  const second = document.getElementById('getaway');
+  if (bar && second) {
+    const syncBar = () => {
+      const away = second.getBoundingClientRect().top > innerHeight * .5 && !bar.contains(document.activeElement);
+      bar.classList.toggle('nav-away', away);
+    };
+    addEventListener('scroll', syncBar, { passive: true });
+    addEventListener('resize', syncBar);
+    document.getElementById('replay')?.addEventListener('click', () => setTimeout(syncBar, 0));
+    new MutationObserver(syncBar).observe(document.getElementById('experience'), { attributes: true, attributeFilter: ['hidden'] });
+    syncBar();
+  }
+}

@@ -993,3 +993,8 @@ main footer{border-top-color:transparent}
 .od-pile.is-welcome .od-bg img{filter:blur(0) saturate(1);scale:1;transition:filter 1.4s ease,scale 2.4s ease-out}
 .od-pile.is-welcome .od-bg::after{background:radial-gradient(75% 65% at 50% 48%,#08080885,#080808eb)}
 @media(max-width:760px){.od-snap{--w:min(41vw,25vh)}.od-head{max-width:calc(100% - 7rem)}.od-head b{font-size:.95rem}}
+
+/* Section bar stays away on the first page (the film) and arrives from the second */
+.slide-nav{transition:opacity .45s ease,visibility 0s linear 0s}
+.slide-nav.nav-away{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
+@media(prefers-reduced-motion:reduce){.slide-nav,.slide-nav.nav-away{transition:none}}
