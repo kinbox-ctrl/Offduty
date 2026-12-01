@@ -137,20 +137,6 @@
     for (const src of [...SHOW.map((s) => s[0]), WELCOME_BG]) new Image().src = src;
   }, 600));
 
-  // the perks under the switch run as one ticker line: repeat the list so it loops without a gap
-  const perkList = opening.querySelector('.opening-badges');
-  if (perkList && !reduced) {
-    const originals = [...perkList.children];
-    for (let k = 0; k < 2; k++) for (const li of originals) {
-      const copy = li.cloneNode(true);
-      copy.classList.add('perk-clone'); copy.setAttribute('aria-hidden', 'true');
-      perkList.append(copy);
-    }
-    const first = originals[0], firstCopy = perkList.children[originals.length];
-    const measure = () => { const w = firstCopy.offsetLeft - first.offsetLeft; if (w > 0) perkList.style.setProperty('--track', w + 'px'); };
-    measure(); addEventListener('resize', measure); addEventListener('load', measure); document.fonts?.ready.then(measure);
-  }
-
   const HOLD = 800;
 
   function playWall() {
