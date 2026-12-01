@@ -274,3 +274,14 @@
     syncBar();
   }
 }
+
+/* About Us: the full story opens in a pop-up from the card on the last page */
+{
+  const about = document.getElementById('about');
+  if (about) {
+    for (const opener of document.querySelectorAll('[data-open-about]')) {
+      opener.addEventListener('click', () => { about.showModal(); about.scrollTop = 0; });
+    }
+    about.querySelector('[data-about-close]')?.addEventListener('click', () => about.close());
+  }
+}

@@ -11,14 +11,14 @@
 <link rel="icon" href="logo.webp">
 <link rel="stylesheet" href="style.css?v=4">
 <link rel="stylesheet" href="escapes.css?v=2">
-<link rel="stylesheet" href="polish.css?v=63">
+<link rel="stylesheet" href="polish.css?v=69">
 <link rel="stylesheet" href="classic.css?v=6">
 <script src="community.js?v=2" defer></script>
 <script src="app.js?v=7" defer></script>
 <script src="destinations.js?v=5" defer></script>
 <script src="classic-deck.js?v=2" defer></script>
 <script src="explore.js?v=2" defer></script>
-<script src="polish.js?v=14" defer></script>
+<script src="polish.js?v=15" defer></script>
 <script src="decor.js?v=7" defer></script>
 </head>
 <body>
@@ -641,13 +641,70 @@
     <div class="closing-about" id="about-us" aria-labelledby="about-title">
       <div>
         <p class="eyebrow">ABOUT US</p>
-        <h3 id="about-title">Go away. <em>Come back with stories.</em></h3>
+        <h3 id="about-title">A reason <em>to travel.</em></h3>
       </div>
-      <p>OFF DUTY creates group getaways built around good company. We bring together premium stays, comfortable travel, shared meals, live music, and time outdoors. Come solo, bring friends, or get your team out of town.</p>
+      <div class="closing-about-copy">
+        <p>OFF DUTY started with a question: what makes a trip worth taking? We think the answer lies in how it makes you feel. That belief shapes who we work with and what we build.</p>
+        <button class="experience-link" type="button" data-open-about aria-haspopup="dialog">Read our story <span aria-hidden="true">→</span></button>
+      </div>
     </div>
   </section>
   <footer><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><small>Take a break. Make memories.</small><small>Destination and experience imagery is illustrative.</small></footer>
 </main>
+<dialog class="about-dialog" id="about" aria-labelledby="about-dialog-title">
+  <form method="dialog"><button class="close" aria-label="Close about us">×</button></form>
+  <header class="about-hero">
+    <img src="hero-5.webp" alt="" decoding="async">
+    <div><p class="eyebrow">ABOUT US</p><h2 id="about-dialog-title">A reason <em>to travel.</em></h2></div>
+  </header>
+  <section class="about-block about-belief">
+    <p class="eyebrow">WHY WE EXIST</p>
+    <h3>The destination is <em>only the beginning.</em></h3>
+    <p>OFF DUTY started with a question.</p>
+    <p class="about-question">What makes a trip worth taking?</p>
+    <p>We think the answer lies in how it makes you feel.</p>
+    <p>That belief shapes who we work with and what we build.</p>
+  </section>
+  <section class="about-block">
+    <h3>One getaway. <em>Everything to experience.</em></h3>
+    <div class="about-panels">
+      <article><img src="montage-hills-landscape-native.webp" alt="" loading="lazy" decoding="async"><div><h4>Explore</h4><p>New destinations. Hidden places. Unforgettable journeys.</p></div></article>
+      <article><img src="stay.webp" alt="" loading="lazy" decoding="async"><div><h4>Stay</h4><p>Exceptional properties and premium hospitality.</p></div></article>
+      <article><img src="montage-party-landscape-native.webp" alt="" loading="lazy" decoding="async"><div><h4>Celebrate</h4><p>Music, parties, food and shared moments.</p></div></article>
+      <article><img src="montage-camping-landscape-native.webp" alt="" loading="lazy" decoding="async"><div><h4>Connect</h4><p>New people. New friendships. New stories.</p></div></article>
+    </div>
+  </section>
+  <section class="about-block">
+    <h3>From the first hello <em>to the last memory.</em></h3>
+    <ol class="about-journey">
+      <li><img src="montage-coach-landscape.webp" alt="" loading="lazy" decoding="async"><span>The Journey</span></li>
+      <li><img src="hero-5.webp" alt="" loading="lazy" decoding="async"><span>The Stay</span></li>
+      <li><img src="destination-peaks.webp" alt="" loading="lazy" decoding="async"><span>The Discovery</span></li>
+      <li><img src="music.webp" alt="" loading="lazy" decoding="async"><span>The Celebration</span></li>
+      <li><img src="journey-summit.webp" alt="" loading="lazy" decoding="async"><span>The Memories</span></li>
+    </ol>
+  </section>
+  <section class="about-block about-vision">
+    <p class="eyebrow">OUR VISION</p>
+    <h3>We’re creating places <em>worth travelling for.</em></h3>
+    <p>From exceptional partner hotels and resorts to our future signature stays and unique destinations, we’re building a new experience-led hospitality network.</p>
+    <ul class="about-steps">
+      <li><strong>Curate</strong><span>Handpicked partner stays</span></li>
+      <li><strong>Create</strong><span>Future signature stays</span></li>
+      <li><strong>Expand</strong><span>A wider hospitality network</span></li>
+    </ul>
+  </section>
+  <section class="about-block about-community">
+    <h3>Strangers today. <em>Stories tomorrow.</em></h3>
+    <p>Different people. Shared experiences. Memories that last.</p>
+    <p class="about-question">New places. New people. New stories.</p>
+  </section>
+  <section class="about-block about-end">
+    <h3>Less routine. <em>More life.</em></h3>
+    <p>Take a break. Discover more. Make memories.</p>
+    <a class="enter" href="#destinations" data-about-close>Explore Getaways</a>
+  </section>
+</dialog>
 <dialog class="join-dialog" id="join" aria-labelledby="join-title">
   <div class="join-inner">
     <button class="close" id="close-join" type="button" aria-label="Close community signup">×</button>
