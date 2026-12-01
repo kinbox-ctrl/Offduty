@@ -5,7 +5,7 @@ const carouselReadingTime = 6000;
 
 document.querySelectorAll('.classic-deck').forEach(deck => {
   const isPackage = true;
-  const carouselInterval = isPackage ? 3600 : 4400;
+  const carouselInterval = 2500;
   const stack = deck.querySelector('.destination-stack');
   const cards = [...stack.querySelectorAll('.destination-card')];
   const count = deck.querySelector('.destination-count');

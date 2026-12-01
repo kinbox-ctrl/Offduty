@@ -258,7 +258,7 @@ function syncExperienceRotation() {
   clearInterval(experienceRotation);
   if (!experienceVisible || document.hidden || reducedMotion.matches || detail.open ||
       stage.querySelector(':focus-visible') || experienceSwipe) return;
-  experienceRotation = setInterval(() => stepExperience(1), 4200);
+  experienceRotation = setInterval(() => stepExperience(1), 2500);
 }
 
 new IntersectionObserver(([entry]) => {
@@ -293,7 +293,7 @@ function startFilm() {
     heroSlides[heroIndex].classList.remove('is-on');
     heroIndex = next;
     heroSlides[heroIndex].classList.add('is-on');
-  }, 4400);
+  }, 2500);
 }
 
 function stopFilm() {
@@ -388,7 +388,7 @@ function scheduleCommunity() {
   if (!paused) communityTimer = setTimeout(() => {
     moveCommunity(1);
     scheduleCommunity();
-  }, 3000);
+  }, 2500);
 }
 
 function moveCommunity(direction) {

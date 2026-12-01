@@ -3,7 +3,7 @@ const carouselReadingTime = 6000;
 
 document.querySelectorAll('.destination-deck:not(.classic-deck)').forEach(deck => {
   const isPackage = deck.classList.contains('package-deck');
-  const carouselInterval = isPackage ? 2000 : 4600;   // slower, calmer rotation for the destinations
+  const carouselInterval = 2500;   // every auto rotation on the site turns every 2.5 s
   const stack = deck.querySelector('.destination-stack');
   const cards = [...stack.querySelectorAll('.destination-card')];
   const count = deck.querySelector('.destination-count');
