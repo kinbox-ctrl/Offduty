@@ -285,3 +285,31 @@
     about.querySelector('[data-about-close]')?.addEventListener('click', () => about.close());
   }
 }
+
+/* The Getaway cards: play the front card's video while the section is on screen */
+{
+  const stack = document.querySelector('.classic-stack');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  if (stack && 'IntersectionObserver' in window) {
+    const cards = [...stack.querySelectorAll('.classic-card')];
+    let onScreen = false;
+    const sync = () => {
+      for (const card of cards) {
+        const video = card.querySelector('video');
+        if (!video) continue;
+        const front = card.dataset.position === 'front';
+        if (front && onScreen && !still.matches && !document.hidden) {
+          video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+          if (!front) { video.classList.remove('is-playing'); try { video.currentTime = 0; } catch (e) {} }
+        }
+      }
+    };
+    new MutationObserver(sync).observe(stack, { attributes: true, attributeFilter: ['data-position'], subtree: true });
+    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }, { threshold: .3 }).observe(stack);
+    document.addEventListener('visibilitychange', sync);
+    still.addEventListener('change', sync);
+  }
+}

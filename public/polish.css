@@ -1129,3 +1129,18 @@ body:has(.about-dialog[open]){overflow:hidden}
 .scenic-all:hover,.scenic-all:focus-visible{background:#ffa25e;translate:0 -2px}
 .scenic-all span{transition:translate .25s ease}
 .scenic-all:hover span{translate:.2rem 0}
+
+/* Phones: the Games & Entertainment polaroid is the same size as the others (its caption takes two lines) */
+@media(max-width:700px){
+  .opening .opening-badges .opening-games-badge{width:4.9rem}
+  .opening .opening-badges li span,.opening .opening-badges .opening-games-badge span{display:grid;place-items:center;height:1.25rem;padding-top:.12rem;line-height:.9}
+  .opening .opening-badges .opening-games-badge span{font-size:.58rem;white-space:normal;text-wrap:balance;overflow:visible}
+  .opening .opening-badges li:nth-child(5){--dy:.85rem}
+  .opening .opening-badges li:nth-child(6){--dy:1.12rem}
+  .opening .opening-badges li:nth-child(7){--dy:.85rem}
+}
+
+/* The Getaway cards: each card's own video plays while it is at the front */
+.classic-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;opacity:0;transition:opacity .4s ease;pointer-events:none}
+.classic-card[data-position="front"] video.is-playing{opacity:1}
+@media(prefers-reduced-motion:reduce){.classic-card video{display:none}}
