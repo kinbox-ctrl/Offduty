@@ -313,3 +313,109 @@
     still.addEventListener('change', sync);
   }
 }
+
+/* The Getaway cards: click / tap / Enter on the front card opens its whole video (uncropped, with controls) */
+{
+  const stack = document.querySelector('.classic-stack');
+  const viewer = document.getElementById('video-viewer');
+  if (stack && viewer?.showModal) {
+    const player = viewer.querySelector('video');
+    const title = viewer.querySelector('h3');
+    const text = viewer.querySelector('figcaption p');
+    const cards = [...stack.querySelectorAll('.classic-card')];
+    const frontCard = () => cards.find(c => c.dataset.position === 'front');
+    let opener;
+
+    // only the front card acts as a button
+    const syncButtons = () => cards.forEach(card => {
+      const front = card.dataset.position === 'front' && card.querySelector('video');
+      card.classList.toggle('has-viewer', !!front);
+      if (front) {
+        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+        card.setAttribute('aria-label', 'Watch the full video: ' + card.querySelector('h3').textContent);
+      } else {
+        card.removeAttribute('role'); card.removeAttribute('tabindex'); card.removeAttribute('aria-label');
+      }
+    });
+    new MutationObserver(syncButtons).observe(stack, { attributes: true, attributeFilter: ['data-position'], subtree: true });
+    syncButtons();
+
+    const open = card => {
+      const source = card?.querySelector('video');
+      if (!source) return;
+      opener = card;
+      player.poster = source.poster;
+      player.src = source.getAttribute('src');
+      title.textContent = card.querySelector('h3').textContent;
+      text.textContent = card.querySelector('p')?.textContent || '';
+      source.pause();
+      viewer.showModal();
+      player.currentTime = 0;
+      player.play().catch(() => {});
+    };
+
+    stack.addEventListener('click', event => {
+      const card = event.target.closest('.classic-card');
+      if (card && card === frontCard()) open(card);
+    });
+    stack.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && event.target === frontCard()) {
+        event.preventDefault();
+        open(event.target);
+      }
+    });
+
+    viewer.querySelector('[data-viewer-close]').addEventListener('click', () => viewer.close());
+    // click on the dark backdrop (outside the video) closes it
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+    viewer.addEventListener('close', () => {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      if (opener === frontCard()) opener.querySelector('video')?.play().catch(() => {});
+      opener?.focus({ preventScroll: true });
+    });
+  }
+}
+
+/* Phones & tablets: Menu sheet, floating action bar, and a few more sections that rise in */
+{
+  const header = document.querySelector('.main-header');
+  const toggle = header?.querySelector('.menu-toggle');
+  const menu = header?.querySelector('.main-header-links');
+  if (toggle && menu) {
+    const setOpen = (open) => {
+      header.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('.menu-toggle-label').textContent = open ? 'Close' : 'Menu';
+    };
+    toggle.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a, button')) setOpen(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); toggle.focus(); } });
+    matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  }
+
+  // floating "Explore Escapes · Join" bar: shown once past the hero, hidden again at the contact section
+  const dock = document.querySelector('.mobile-dock');
+  const film = document.querySelector('#film');
+  const contact = document.querySelector('#contact');
+  if (dock && film && 'IntersectionObserver' in window) {
+    let heroOnScreen = true, contactOnScreen = false;
+    const sync = () => dock.classList.toggle('is-on', !heroOnScreen && !contactOnScreen && !document.querySelector('#experience').hidden);
+    new IntersectionObserver(([e]) => { heroOnScreen = e.isIntersecting; sync(); }, { threshold: .25 }).observe(film);
+    if (contact) new IntersectionObserver(([e]) => { contactOnScreen = e.isIntersecting; sync(); }, { threshold: .05 }).observe(contact);
+  }
+
+  // more content glides up into place as you scroll (same motion as the desktop sections)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.experience-stage-copy, .scenic-copy, .decor-strip, .closing-cards, .community-arc, .workation-copy, .workation-reels').forEach((t) => {
+      if (t.classList.contains('rise')) return;
+      t.classList.add('rise'); io.observe(t);
+    });
+  }
+}

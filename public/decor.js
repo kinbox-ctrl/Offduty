@@ -43,6 +43,25 @@
       <i class="spark s3"></i>
     </div>`);
 
+  // phones & tablets: the side columns don't fit, so the same pieces go into a
+  // swipeable scrapbook strip under the section heading (shown only below 1240px)
+  const strip = (sel, after, picks) => {
+    const s = document.querySelector(sel), side = s?.querySelector('.decor-side'), anchor = s?.querySelector(after);
+    if (!side || !anchor) return;
+    const row = document.createElement('div');
+    row.className = 'decor-strip'; row.setAttribute('aria-hidden', 'true');
+    picks.forEach((cls, i) => {
+      const el = side.querySelector('.' + cls); if (!el) return;
+      const c = el.cloneNode(true);
+      c.classList.remove(cls);
+      c.style.setProperty('--r', (i % 2 ? 4 : -4) + 'deg');
+      row.append(c);
+    });
+    anchor.after(row);
+  };
+  strip('.getaway', '.slide-heading', ['p1', 'n1', 'k1', 'p2', 'n2', 'k2', 'p5', 'n6', 'k6', 'p6', 'n7', 'k7']);
+  strip('.community-slide', '.community-intro', ['n5', 'k5', 'c5']);
+
   // keep side decorations below each section's heading, whatever size the heading wraps to
   const place = () => {
     for (const sel of ['.getaway']) {

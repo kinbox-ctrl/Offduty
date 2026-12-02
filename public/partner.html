@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Be Our Partner | OFF DUTY</title>
+<link rel="icon" href="/logo.webp">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/partner.css">
+<link rel="stylesheet" href="/pages.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script src="/partner.js" defer></script>
+</head>
+<body class="partner-page">
+<header class="site-top">
+  <a href="/" class="wordmark" aria-label="OFF DUTY home">OFF<span>DUTY</span><i>.</i></a>
+  <nav aria-label="Main navigation"><a href="/about">About Us</a><a href="/partner" aria-current="page">Be Our Partner</a><a href="/#contact">Contact</a><a href="/#destinations">Our Packages</a><a class="site-join" href="/escapes">Explore Escapes</a></nav>
+</header>
+<main>
+  <section class="partner-hero partner-width" aria-labelledby="partner-title">
+    <div>
+      <p class="eyebrow">GROW WITH OFF DUTY</p>
+      <h1 id="partner-title"><span style="--order:0">Be</span> <span style="--order:1">Part</span> <span style="--order:2">of</span> <span style="--order:3">Something</span> <em style="--order:4">Different.</em></h1>
+      <p>We believe unforgettable experiences are created through great partnerships.</p>
+      <p>Whether you own a premium hotel, manage a resort, create experiences or share our vision for hospitality, let’s build something extraordinary together.</p>
+      <a class="enter partner-cta" href="#enquiry">Become Our Partner <span aria-hidden="true">→</span></a>
+      <a class="partner-secondary" href="#enquiry">Have an idea? Let’s connect.</a>
+    </div>
+    <div class="partner-collage" aria-hidden="true">
+      <div class="page-sticker"><span><b>Grow</b>with OFF DUTY</span></div>
+      <figure class="polaroid-frame"><img src="/hero-5.webp" alt="" fetchpriority="high"></figure>
+      <figure class="polaroid-frame"><img src="/montage-food-landscape-native.webp" alt="" loading="lazy"></figure>
+      <figure class="polaroid-frame"><img src="/montage-camping-landscape-native.webp" alt="" loading="lazy"></figure>
+    </div>
+  </section>
+  <section class="partner-types partner-width" aria-label="Partnership categories">
+    <a href="#enquiry" data-category="Hotels &amp; Resorts" style="--order:0"><h2>Hotels &amp; Resorts</h2><p>Bring your property into the OFF DUTY experience network.</p><span aria-hidden="true">↗</span></a>
+<a href="#enquiry" data-category="Property Owners" style="--order:1"><h2>Property Owners</h2><p>Explore opportunities to create distinctive hospitality destinations.</p><span aria-hidden="true">↗</span></a>
+<a href="#enquiry" data-category="Creators &amp; Influencers" style="--order:2"><h2>Creators &amp; Influencers</h2><p>Collaborate on exclusive creator-led getaways and experiences.</p><span aria-hidden="true">↗</span></a>
+<a href="#enquiry" data-category="Business &amp; Experience Partners" style="--order:3"><h2>Business &amp; Experience Partners</h2><p>Let’s bring new ideas, experiences and opportunities to life.</p><span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="partner-enquiry partner-width" id="enquiry" aria-labelledby="enquiry-title">
+    <div class="page-note" aria-hidden="true"><b>Have an idea?</b>Let’s connect.</div>
+    <div><p class="eyebrow">PARTNERSHIP ENQUIRY</p><h2 id="enquiry-title">Let’s create experiences <em>people travel for.</em></h2></div>
+    <form class="partner-form" method="post" action="/api/partnership">
+      <label class="partner-full">Partnership category<select name="category" required><option value="">Select a category</option><option>Hotels &amp; Resorts</option>
+<option>Property Owners</option>
+<option>Creators &amp; Influencers</option>
+<option>Business &amp; Experience Partners</option>
+<option>Strategic Partnerships</option></select></label>
+      <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Organisation<input name="organisation" required maxlength="150" autocomplete="organization"></label>
+      <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>Phone number<input name="phone" type="tel" required maxlength="25" autocomplete="tel"></label>
+      <label class="partner-full">Short message<textarea name="message" rows="4" required maxlength="1000"></textarea></label>
+      <p class="partner-full partner-note">OFF DUTY will use these details to respond to your enquiry.</p>
+      <button class="enter partner-cta" type="submit">Send Enquiry <span aria-hidden="true">→</span></button>
+      <p class="partner-full partner-status" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><a href="/">Back to OFF DUTY</a><small>Take a break. Make memories.</small></footer>
+</body>
+</html>

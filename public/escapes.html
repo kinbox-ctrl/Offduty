@@ -7,9 +7,9 @@
   <title>All Escapes | OFF DUTY</title>
   <link rel="icon" href="/logo.webp">
   <link rel="stylesheet" href="/style.css?v=4">
-  <link rel="stylesheet" href="/escapes.css?v=9">
+  <link rel="stylesheet" href="/escapes.css?v=13">
   <script src="/community.js?v=2" defer></script>
-  <script src="/escapes.js" defer></script>
+  <script src="/escapes.js?v=3" defer></script>
 </head>
 <body class="escapes-page">
   <header class="top main-header">
@@ -29,6 +29,18 @@
       <p class="eyebrow">UPCOMING ESCAPES</p>
       <h1>All <em>Escapes.</em></h1>
       <p class="escapes-description">Find a destination and explore the OFF DUTY signature weekend.</p>
+      <figure class="escapes-reel" aria-label="Escape film reel">
+        <div class="escapes-reel-screen">
+          <video class="is-on" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video muted playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <figcaption>
+          <span class="escapes-reel-region" id="reel-region">Himachal Pradesh</span>
+          <b id="reel-title">Manali Escape</b>
+          <button class="enter" type="button" id="reel-open" aria-haspopup="dialog">View this escape <span aria-hidden="true">→</span></button>
+        </figcaption>
+        <div class="escapes-reel-bars" aria-hidden="true"></div>
+      </figure>
       <ul class="escape-facts" aria-label="At a glance">
         <li><strong>17</strong>escapes</li>
         <li><strong>2</strong>states: Himachal &amp; Uttarakhand</li>
@@ -42,9 +54,9 @@
       <button id="escape-filters" class="skip" type="button" aria-haspopup="dialog">Filters</button>
     </div>
     <p id="escape-count" role="status"></p>
-    <div class="escapes-grid"><article class="escape-card" data-search="Manali Escape Himachal Pradesh">
+    <div class="escapes-grid"><article class="escape-card" data-clip="esc-manali" data-search="Manali Escape Himachal Pradesh">
     <div class="escape-card-photo">
-      <img src="/pano-manali-valley.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-manali-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Himachal Pradesh</p><h2>Manali Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -56,9 +68,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Shimla Escape Himachal Pradesh">
+<article class="escape-card" data-clip="esc-shimla" data-search="Shimla Escape Himachal Pradesh">
     <div class="escape-card-photo">
-      <img src="/pano-shimla-ridge.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-shimla-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Himachal Pradesh</p><h2>Shimla Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -70,9 +82,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Kasol Escape Himachal Pradesh">
+<article class="escape-card" data-clip="esc-kasol" data-search="Kasol Escape Himachal Pradesh">
     <div class="escape-card-photo">
-      <img src="/destination-river-2x.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-kasol-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Himachal Pradesh</p><h2>Kasol Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -84,9 +96,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Jibhi &amp; Tirthan Escape Himachal Pradesh">
+<article class="escape-card" data-clip="esc-jibhi" data-search="Jibhi &amp; Tirthan Escape Himachal Pradesh">
     <div class="escape-card-photo">
-      <img src="/destination-pines-2x.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-jibhi-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Himachal Pradesh</p><h2>Jibhi &amp; Tirthan Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -98,9 +110,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Bir Billing Escape Himachal Pradesh">
+<article class="escape-card" data-clip="esc-bir" data-search="Bir Billing Escape Himachal Pradesh">
     <div class="escape-card-photo">
-      <img src="/journey-summit.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-bir-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Himachal Pradesh</p><h2>Bir Billing Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -112,9 +124,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="McLeod Ganj Escape Himachal Pradesh">
+<article class="escape-card" data-clip="esc-mcleod" data-search="McLeod Ganj Escape Himachal Pradesh">
     <div class="escape-card-photo">
-      <img src="/mountain.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-mcleod-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Himachal Pradesh</p><h2>McLeod Ganj Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -126,9 +138,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Sissu Valley Escape Himachal Pradesh">
+<article class="escape-card" data-clip="esc-sissu" data-search="Sissu Valley Escape Himachal Pradesh">
     <div class="escape-card-photo">
-      <img src="/pano-lahaul-valley.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-sissu-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Himachal Pradesh</p><h2>Sissu Valley Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -140,9 +152,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Kasauli Escape Himachal Pradesh">
+<article class="escape-card" data-clip="esc-kasauli" data-search="Kasauli Escape Himachal Pradesh">
     <div class="escape-card-photo">
-      <img src="/destination-pines-2x.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-kasauli-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Himachal Pradesh</p><h2>Kasauli Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -154,9 +166,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Mussoorie Escape Uttarakhand">
+<article class="escape-card" data-clip="esc-mussoorie" data-search="Mussoorie Escape Uttarakhand">
     <div class="escape-card-photo">
-      <img src="/destination-town-2x.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-mussoorie-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Uttarakhand</p><h2>Mussoorie Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -168,9 +180,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Nainital Escape Uttarakhand">
+<article class="escape-card" data-clip="esc-nainital" data-search="Nainital Escape Uttarakhand">
     <div class="escape-card-photo">
-      <img src="/destination.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-nainital-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Uttarakhand</p><h2>Nainital Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -182,9 +194,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Rishikesh Riverside Escape Uttarakhand">
+<article class="escape-card" data-clip="esc-rishikesh" data-search="Rishikesh Riverside Escape Uttarakhand">
     <div class="escape-card-photo">
-      <img src="/destination-river-2x.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-rishikesh-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Uttarakhand</p><h2>Rishikesh Riverside Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -196,9 +208,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Jim Corbett Escape Uttarakhand">
+<article class="escape-card" data-clip="esc-corbett" data-search="Jim Corbett Escape Uttarakhand">
     <div class="escape-card-photo">
-      <img src="/destination-pines-2x.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-corbett-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Uttarakhand</p><h2>Jim Corbett Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -210,9 +222,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Lansdowne Escape Uttarakhand">
+<article class="escape-card" data-clip="esc-lansdowne" data-search="Lansdowne Escape Uttarakhand">
     <div class="escape-card-photo">
-      <img src="/destination-pines-2x.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-lansdowne-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Uttarakhand</p><h2>Lansdowne Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -224,9 +236,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Mukteshwar Escape Uttarakhand">
+<article class="escape-card" data-clip="esc-mukteshwar" data-search="Mukteshwar Escape Uttarakhand">
     <div class="escape-card-photo">
-      <img src="/destination-peaks-2x.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-mukteshwar-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Uttarakhand</p><h2>Mukteshwar Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -238,9 +250,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Kanatal Escape Uttarakhand">
+<article class="escape-card" data-clip="esc-kanatal" data-search="Kanatal Escape Uttarakhand">
     <div class="escape-card-photo">
-      <img src="/journey-summit.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-kanatal-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Uttarakhand</p><h2>Kanatal Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -252,9 +264,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Bhimtal Escape Uttarakhand">
+<article class="escape-card" data-clip="esc-bhimtal" data-search="Bhimtal Escape Uttarakhand">
     <div class="escape-card-photo">
-      <img src="/destination.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-bhimtal-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Uttarakhand</p><h2>Bhimtal Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -266,9 +278,9 @@
       </div>
     </div>
   </article>
-<article class="escape-card" data-search="Chakrata Escape Uttarakhand">
+<article class="escape-card" data-clip="esc-chakrata" data-search="Chakrata Escape Uttarakhand">
     <div class="escape-card-photo">
-      <img src="/mountain.webp" alt="" loading="lazy" decoding="async">
+      <img src="/esc-chakrata-poster.webp" alt="" loading="lazy" decoding="async"><video class="escape-card-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="escape-card-heading"><p class="escape-region">Uttarakhand</p><h2>Chakrata Escape</h2></div>
     </div>
     <div class="escape-card-details">
@@ -295,10 +307,21 @@
     </form>
   </dialog>
   <dialog id="escape-detail" class="itinerary-dialog" aria-labelledby="escape-detail-title">
-    <form method="dialog"><button type="submit" class="skip" autofocus>Close itinerary</button></form>
+    <form method="dialog" class="itin-close"><button type="submit" class="itin-x" aria-label="Close itinerary" autofocus><span aria-hidden="true">×</span></button></form>
+    <header class="itin-hero">
+      <img id="escape-detail-photo" alt="">
+      <div class="itin-hero-copy">
+        <p id="escape-detail-region"></p>
+        <h2 id="escape-detail-title"></h2>
+        <ul class="itin-facts">
+          <li><b>3 days</b>2 nights</li>
+          <li><b>Fri night</b>from Delhi &amp; Gurgaon</li>
+          <li><b>4–5★</b>hotel or resort</li>
+          <li><b>2</b>signature nights</li>
+        </ul>
+      </div>
+    </header>
     <div class="itinerary-body">
-      <h2 id="escape-detail-title"></h2>
-      <p id="escape-detail-region"></p>
       <p class="escape-detail-note">Sample itinerary. Confirmed departures and package details will be announced when available.</p>
       
       <div class="weekend-plan">
@@ -306,46 +329,46 @@
         <p>Every Friday night from Delhi and Gurgaon. Saturday morning check-in, two nights at a premium 4–5 star hotel or resort, and Monday morning checkout.</p>
         <h4>Your weekend, day by day</h4>
       <details class="weekend-day">
-        <summary><span>Day 0 · Friday night</span>The journey starts before the destination</summary>
+        <summary><b class="day-num" aria-hidden="true">0</b><span class="day-meta"><small>Day 0 · Friday night</small>The journey starts before the destination</span></summary>
         <ol class="itinerary-days">
-          <li><strong>8:00–10:00 PM · Luxury coach pickup</strong><p>Board at a designated Delhi or Gurgaon pickup point. Meet your OFF DUTY Trip Captain and enjoy welcome snacks and non-alcoholic refreshments.</p></li>
-          <li><strong>10:00 PM–midnight · Meet your OFF DUTY crew</strong><p>Break the ice with games, challenges and music. A comedian or host, singer and onboard DJ may join on selected departures, depending on the coach and operating arrangements.</p></li>
-          <li><strong>From midnight · Highway dinner on us</strong><p>Stop at a handpicked restaurant or dhaba for an included dinner and a comfort break before continuing overnight.</p></li>
+          <li><span class="itin-time">8:00–10:00 PM</span><strong>Luxury coach pickup</strong><p>Board at a designated Delhi or Gurgaon pickup point. Meet your OFF DUTY Trip Captain and enjoy welcome snacks and non-alcoholic refreshments.</p></li>
+          <li><span class="itin-time">10:00 PM–midnight</span><strong>Meet your OFF DUTY crew</strong><p>Break the ice with games, challenges and music. A comedian or host, singer and onboard DJ may join on selected departures, depending on the coach and operating arrangements.</p></li>
+          <li><span class="itin-time">From midnight</span><strong>Highway dinner on us</strong><p>Stop at a handpicked restaurant or dhaba for an included dinner and a comfort break before continuing overnight.</p></li>
         </ol>
       </details>
       <details class="weekend-day">
-        <summary><span>Day 1 · Saturday</span>Arrive. Explore. Party.</summary>
+        <summary><b class="day-num" aria-hidden="true">1</b><span class="day-meta"><small>Day 1 · Saturday</small>Arrive. Explore. Party.</span></summary>
         <ol class="itinerary-days">
-          <li><strong>6:00–8:00 AM · Arrival and early check-in</strong><p>Arrive at a selected 4–5 star hotel or resort for welcome refreshments. Early room access is arranged for the confirmed package.</p></li>
-          <li><strong>8:00–10:00 AM · Buffet breakfast</strong><p>Ease into the morning with Indian and continental options, juice, tea and coffee.</p></li>
-          <li><strong>10:00 AM–1:30 PM · Local exploration</strong><p>Head out with your Trip Captain for curated sightseeing, offbeat viewpoints, photo stops and group activities.</p></li>
-          <li><strong>1:30–2:30 PM · Lunch on us</strong><p>Try regional favourites at a handpicked restaurant or partner hotel.</p></li>
-          <li><strong>2:30–5:30 PM · Leisure at the hotel</strong><p>Take some time for yourself and enjoy available property amenities, such as the pool or spa.</p></li>
-          <li><strong>7:30–8:30 PM · Dinner</strong><p>Enjoy a curated dinner at the hotel or a partner restaurant.</p></li>
-          <li><strong>8:30–11:30 PM · OFF DUTY DJ Party</strong><p>Meet your crew and own the night with a professional DJ, a dance floor, themed games and three hours of selected drinks and party snacks as included in your package.</p></li>
+          <li><span class="itin-time">6:00–8:00 AM</span><strong>Arrival and early check-in</strong><p>Arrive at a selected 4–5 star hotel or resort for welcome refreshments. Early room access is arranged for the confirmed package.</p></li>
+          <li><span class="itin-time">8:00–10:00 AM</span><strong>Buffet breakfast</strong><p>Ease into the morning with Indian and continental options, juice, tea and coffee.</p></li>
+          <li><span class="itin-time">10:00 AM–1:30 PM</span><strong>Local exploration</strong><p>Head out with your Trip Captain for curated sightseeing, offbeat viewpoints, photo stops and group activities.</p></li>
+          <li><span class="itin-time">1:30–2:30 PM</span><strong>Lunch on us</strong><p>Try regional favourites at a handpicked restaurant or partner hotel.</p></li>
+          <li><span class="itin-time">2:30–5:30 PM</span><strong>Leisure at the hotel</strong><p>Take some time for yourself and enjoy available property amenities, such as the pool or spa.</p></li>
+          <li><span class="itin-time">7:30–8:30 PM</span><strong>Dinner</strong><p>Enjoy a curated dinner at the hotel or a partner restaurant.</p></li>
+          <li><span class="itin-time">8:30–11:30 PM</span><strong>OFF DUTY DJ Party</strong><p>Meet your crew and own the night with a professional DJ, a dance floor, themed games and three hours of selected drinks and party snacks as included in your package.</p></li>
         </ol>
       </details>
       <details class="weekend-day">
-        <summary><span>Day 2 · Sunday</span>Discover more. Feel more. Live more.</summary>
+        <summary><b class="day-num" aria-hidden="true">2</b><span class="day-meta"><small>Day 2 · Sunday</small>Discover more. Feel more. Live more.</span></summary>
         <ol class="itinerary-days">
-          <li><strong>8:30–10:00 AM · Buffet breakfast</strong><p>Start the day with Indian and continental selections, tea, coffee and juice.</p></li>
-          <li><strong>10:00 AM–1:30 PM · A different side of the destination</strong><p>Explore new viewpoints, local attractions and nature spots. Optional adventure activities may be available through authorised operators.</p></li>
-          <li><strong>1:30–2:30 PM · Lunch on us</strong><p>Sit down for a curated local meal at a restaurant or partner property.</p></li>
-          <li><strong>2:30–5:30 PM · Relax and reconnect</strong><p>Spend the afternoon by the pool where available, take group photos or enjoy some free time.</p></li>
-          <li><strong>7:30–8:30 PM · Dinner</strong><p>Have dinner at the hotel or selected venue before the second signature evening.</p></li>
-          <li><strong>8:30–11:30 PM · OFF DUTY Live Music Night</strong><p>Sing along to a live or acoustic set and gather around a bonfire where permitted. The package includes three hours of selected drinks and snacks.</p></li>
+          <li><span class="itin-time">8:30–10:00 AM</span><strong>Buffet breakfast</strong><p>Start the day with Indian and continental selections, tea, coffee and juice.</p></li>
+          <li><span class="itin-time">10:00 AM–1:30 PM</span><strong>A different side of the destination</strong><p>Explore new viewpoints, local attractions and nature spots. Optional adventure activities may be available through authorised operators.</p></li>
+          <li><span class="itin-time">1:30–2:30 PM</span><strong>Lunch on us</strong><p>Sit down for a curated local meal at a restaurant or partner property.</p></li>
+          <li><span class="itin-time">2:30–5:30 PM</span><strong>Relax and reconnect</strong><p>Spend the afternoon by the pool where available, take group photos or enjoy some free time.</p></li>
+          <li><span class="itin-time">7:30–8:30 PM</span><strong>Dinner</strong><p>Have dinner at the hotel or selected venue before the second signature evening.</p></li>
+          <li><span class="itin-time">8:30–11:30 PM</span><strong>OFF DUTY Live Music Night</strong><p>Sing along to a live or acoustic set and gather around a bonfire where permitted. The package includes three hours of selected drinks and snacks.</p></li>
         </ol>
       </details>
       <details class="weekend-day">
-        <summary><span>Day 3 · Monday</span>One last morning together</summary>
+        <summary><b class="day-num" aria-hidden="true">3</b><span class="day-meta"><small>Day 3 · Monday</small>One last morning together</span></summary>
         <ol class="itinerary-days">
-          <li><strong>8:00–10:00 AM · Breakfast on us</strong><p>Share a final buffet breakfast with the crew.</p></li>
-          <li><strong>10:00–11:00 AM · Final OFF DUTY moments</strong><p>Take a group photo, exchange contacts and wrap up with a final activity. Professional photos and videos are available where included.</p></li>
-          <li><strong>11:00 AM · Checkout and return</strong><p>Load your luggage and board the coach. Rest stops are planned along the route. Delhi and Gurgaon drop-off times depend on the route and traffic.</p></li>
+          <li><span class="itin-time">8:00–10:00 AM</span><strong>Breakfast on us</strong><p>Share a final buffet breakfast with the crew.</p></li>
+          <li><span class="itin-time">10:00–11:00 AM</span><strong>Final OFF DUTY moments</strong><p>Take a group photo, exchange contacts and wrap up with a final activity. Professional photos and videos are available where included.</p></li>
+          <li><span class="itin-time">11:00 AM</span><strong>Checkout and return</strong><p>Load your luggage and board the coach. Rest stops are planned along the route. Delhi and Gurgaon drop-off times depend on the route and traffic.</p></li>
         </ol>
       </details>
         <details class="weekend-day">
-          <summary>What’s included</summary>
+          <summary><b class="day-num" aria-hidden="true">✓</b><span class="day-meta"><small>Your package</small>What’s included</span></summary>
           <ul class="weekend-inclusions">
             <li><strong>Luxury travel.</strong> Round-trip coach, a dedicated Trip Captain, onboard games and entertainment as scheduled, plus complimentary non-alcoholic drinks and snacks on the outbound journey.</li>
             <li><strong>Premium hospitality.</strong> Two hotel or resort nights, pre-arranged Saturday early check-in and access to amenities included by the property.</li>
@@ -358,7 +381,10 @@
         <p class="weekend-note">Timing, early check-in, entertainment, transport, beverages and activities depend on the confirmed package, venue arrangements and applicable permissions. The onboard refreshments are non-alcoholic.</p>
         <p class="weekend-signoff">Take a break. Make memories.</p>
       </div>
-    
+    </div>
+    <div class="itin-cta">
+      <p><b>Next departure</b>Dates coming soon</p>
+      <button class="enter" type="button" id="escape-detail-join" data-open-join aria-haspopup="dialog">Notify me <span aria-hidden="true">→</span></button>
     </div>
   </dialog>
   <dialog class="join-dialog" id="join" aria-labelledby="join-title">

@@ -55,7 +55,7 @@ reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches && enter.disabled && main.hidden) reveal();
 });
 
-if (['#destinations', '#about-us', '#contact', '#getaway'].includes(location.hash)) {
+if (['#destinations', '#about-us', '#contact', '#getaway', '#workation'].includes(location.hash)) {
   // Allow catalog links to return visitors directly to the relevant homepage section.
   opening.hidden = true;
   main.hidden = false;
@@ -65,6 +65,7 @@ if (['#destinations', '#about-us', '#contact', '#getaway'].includes(location.has
 const experiences = [
   {
     name: "Stay Experiences",
+    clip: "exp-stays",
     headline: "Stay Somewhere Extraordinary.",
     effect: "stays",
     description: "From handpicked premium hotels and resorts to luxury domes, glamping and distinctive stays, discover places that make you want to stay a little longer.",
@@ -72,6 +73,7 @@ const experiences = [
   },
   {
     name: "Food Experiences",
+    clip: "exp-food",
     headline: "Good Food. Better Company.",
     effect: "stays",
     description: "Enjoy thoughtfully curated meals, delicious breakfast spreads, group dining, evening snacks and refreshing refreshments. Because great conversations always happen around good food.",
@@ -79,6 +81,7 @@ const experiences = [
   },
   {
     name: "Music & Party Experiences",
+    clip: "exp-music",
     headline: "Turn Ordinary Nights Into Extraordinary Memories.",
     effect: "music",
     description: "Experience electrifying DJ nights, live singers, acoustic music, bonfire evenings and themed parties. Enjoy unlimited selected drinks and snacks during designated 2–3-hour party sessions, as included in your getaway package.",
@@ -86,6 +89,7 @@ const experiences = [
   },
   {
     name: "Adventure & Activity Experiences",
+    clip: "exp-adventure",
     headline: "Explore More. Try Something Different.",
     effect: "games",
     description: "Discover scenic trails, local sightseeing, outdoor adventures, recreational games and exciting group challenges. Every destination brings a new opportunity to step outside your routine.",
@@ -93,6 +97,7 @@ const experiences = [
   },
   {
     name: "Social & Community Experiences",
+    clip: "exp-social",
     headline: "Meet People. Find Your Tribe.",
     effect: "fire",
     description: "Come solo or with friends. Break the ice through interactive games, social meetups, networking sessions and shared experiences. Connect with founders, professionals, creators and travellers who love experiencing more.",
@@ -100,6 +105,7 @@ const experiences = [
   },
   {
     name: "Memory Experiences",
+    clip: "exp-memory",
     headline: "Make Moments Worth Remembering.",
     effect: "stays",
     description: "Capture the laughter, landscapes, celebrations and little moments that make every getaway special through professional photography, travel videos and shared memories.",
@@ -115,6 +121,27 @@ const experienceCount = stage.querySelector('.experience-picker-count');
 const experienceOpen = stage.querySelector('.experience-showcase-open');
 let activeExperience = 0;
 let experienceSelection = 0;
+
+// Looping stock clip (Pexels, free licence) that fades in over the photo backdrop.
+// Phones get the 720p file, larger screens 1080p; a clip only loads once that experience is shown.
+const smallScreen = matchMedia('(max-width: 760px)');
+const clipSource = clip => clip + (smallScreen.matches ? '' : '-hd') + '.mp4';   // phones 720p, larger screens 1080p
+const experienceFilm = document.createElement('video');
+experienceFilm.className = 'experience-film';
+Object.assign(experienceFilm, {muted: true, loop: true, playsInline: true, preload: 'none'});
+experienceFilm.setAttribute('aria-hidden', 'true');
+experienceFilm.addEventListener('playing', () => experienceFilm.classList.add('is-on'));
+let filmVisible = false;
+function showExperienceFilm(index) {
+  experienceFilm.classList.remove('is-on');
+  const {clip} = experiences[index];
+  if (!clip || reducedMotion.matches) { experienceFilm.pause(); return; }
+  // keep the film above whichever photo was just revealed, below the dark overlay copy
+  stage.insertBefore(experienceFilm, stage.querySelector('.experience-stage-inner'));
+  const src = clipSource(clip);
+  if (!experienceFilm.src.endsWith('/' + src)) experienceFilm.src = src;
+  if (filmVisible && !document.hidden) experienceFilm.play().catch(() => {});
+}
 
 const experienceButtons = experiences.map(({name, photos}, index) => {
   const button = document.createElement('button');
@@ -144,6 +171,7 @@ async function selectExperience(index) {
   image.alt = '';
   image.src = photos[0];
 
+  experienceFilm.classList.remove('is-on');
   for (const [position, tile] of experienceButtons.entries()) {
     tile.setAttribute('aria-pressed', String(position === index));
   }
@@ -189,6 +217,7 @@ async function selectExperience(index) {
   experienceBackdrop = image;
   if (reducedMotion.matches || !image.animate) {
     previous.remove();
+    showExperienceFilm(index);
     return;
   }
   const scene = stage.getBoundingClientRect();
@@ -207,7 +236,7 @@ async function selectExperience(index) {
     {opacity: 1, offset: .45},
     {clipPath: 'inset(0)', opacity: 1},
   ], {duration: 1200, easing: 'cubic-bezier(.33,.0,.15,1)'});
-  motion.finished.then(() => previous.remove(), () => previous.remove());
+  motion.finished.then(() => { previous.remove(); if (selection === experienceSelection) showExperienceFilm(index); }, () => previous.remove());
 }
 
 function stepExperience(direction) {
@@ -239,6 +268,15 @@ cards.addEventListener('touchend', event => {
 experienceOpen.addEventListener('click', () => {
   const {name, headline, description, photos} = experiences[activeExperience];
   detail.querySelector('#detail-photo').src = photos[0];
+  const detailFilm = detail.querySelector('#detail-film');
+  const {clip} = experiences[activeExperience];
+  detailFilm.hidden = !clip || reducedMotion.matches;
+  detailFilm.classList.remove('is-on');
+  if (!detailFilm.hidden) {
+    detailFilm.poster = photos[0];
+    detailFilm.src = clipSource(clip);
+    detailFilm.play().catch(() => {});
+  }
   detail.querySelector('#detail-category').textContent = name;
   detail.querySelector('#detail-title').textContent = headline;
   detail.querySelector('#detail-text').textContent = description;
@@ -250,7 +288,8 @@ experienceOpen.addEventListener('click', () => {
   }));
   detail.showModal();
 });
-detail.addEventListener('close', () => experienceOpen.focus());
+detail.querySelector('#detail-film').addEventListener('playing', event => event.target.classList.add('is-on'));
+detail.addEventListener('close', () => { detail.querySelector('#detail-film').pause(); experienceOpen.focus(); });
 
 let experienceVisible = false;
 let experienceRotation;
@@ -258,11 +297,13 @@ function syncExperienceRotation() {
   clearInterval(experienceRotation);
   if (!experienceVisible || document.hidden || reducedMotion.matches || detail.open ||
       stage.querySelector(':focus-visible') || experienceSwipe) return;
-  experienceRotation = setInterval(() => stepExperience(1), 2500);
+  experienceRotation = setInterval(() => stepExperience(1), 7000);
 }
 
 new IntersectionObserver(([entry]) => {
   experienceVisible = entry.isIntersecting;
+  filmVisible = entry.isIntersecting;
+  if (filmVisible) showExperienceFilm(activeExperience); else experienceFilm.pause();
   syncExperienceRotation();
 }).observe(stage);
 stage.addEventListener('focusin', syncExperienceRotation);
@@ -277,28 +318,57 @@ document.addEventListener('visibilitychange', syncExperienceRotation);
 reducedMotion.addEventListener('change', syncExperienceRotation);
 
 
+// Hero film: six short cinematic shots that crossfade into one another.
+// Each shot loads only just before it is needed; phones get the 720p cut.
 const heroSlides = [...document.querySelectorAll('.film-slide')];
+const heroSmall = matchMedia('(max-width: 760px)');
 let heroIndex = 0;
 let heroTimer;
 let filmInView = false;
 
+const heroSource = slide => slide.dataset.clip + (heroSmall.matches ? '-m' : '') + '.mp4';
+function primeSlide(slide) {
+  if (!slide.getAttribute('src')) { slide.src = heroSource(slide); slide.preload = 'auto'; slide.load(); }
+}
+primeSlide(heroSlides[0]);
+
+function playSlide(slide) {
+  primeSlide(slide);
+  const attempt = slide.play();
+  if (attempt) attempt.catch(() => {});
+}
+
+function nextShot() {
+  const current = heroSlides[heroIndex];
+  const nextIndex = (heroIndex + 1) % heroSlides.length;
+  const next = heroSlides[nextIndex];
+  primeSlide(next);
+  if (next.readyState < 3) return;          // not buffered yet: hold this shot a little longer
+  next.currentTime = 0;
+  playSlide(next);
+  next.classList.add('is-on');
+  current.classList.remove('is-on');
+  heroIndex = nextIndex;
+  setTimeout(() => { if (!current.classList.contains('is-on')) current.pause(); }, 1700);
+  primeSlide(heroSlides[(nextIndex + 1) % heroSlides.length]);
+}
+
 function startFilm() {
   stopFilm();
-  if (reducedMotion.matches || !filmInView || main.hidden || joinDialog.open || document.hidden) return;
-  for (const slide of heroSlides) slide.querySelector("img").loading = "eager";
-  heroTimer = setInterval(() => {
-    const next = (heroIndex + 1) % heroSlides.length;
-    const image = heroSlides[next].querySelector('img');
-    if (!image.complete || !image.naturalWidth) return;
-    heroSlides[heroIndex].classList.remove('is-on');
-    heroIndex = next;
-    heroSlides[heroIndex].classList.add('is-on');
-  }, 2500);
+  if (!filmInView || main.hidden || joinDialog.open || document.hidden) {
+    heroSlides[heroIndex].pause();
+    return;
+  }
+  playSlide(heroSlides[heroIndex]);
+  if (reducedMotion.matches) return;        // reduced motion: one calm shot, no cuts
+  primeSlide(heroSlides[(heroIndex + 1) % heroSlides.length]);
+  heroTimer = setInterval(nextShot, 5600);
 }
 
 function stopFilm() {
   clearInterval(heroTimer);
 }
+for (const slide of heroSlides) slide.loop = true;
 
 reducedMotion.addEventListener('change', startFilm);
 document.addEventListener('visibilitychange', startFilm);

@@ -96,3 +96,15 @@
   .getaway .p6{right:calc(50% - 25.5rem);top:44%;--r:-5deg}
   .getaway .c7{right:calc(50% - 27rem);top:79%;--r:-3deg}
 }
+
+/* back cards show their photo (they were rendering as empty outlined frames around the video) */
+main#experience .getaway .classic-card[data-position]:not([data-position="front"])>img{visibility:visible}
+main#experience .getaway .classic-card[data-position="next"],
+main#experience .getaway .classic-card[data-position="previous"]{opacity:.9}
+/* desktop: a taller video card, using the room the page has */
+@media(min-width:900px) and (min-height:560px){
+  .getaway{--ccw:clamp(10rem,calc((100svh - 20rem) * .5625),22rem)}
+  .getaway .classic-deck{margin-top:.7rem}
+  .getaway .destination-controls{margin-top:.7rem}
+  .getaway .classic-note{margin-top:.35rem}
+}

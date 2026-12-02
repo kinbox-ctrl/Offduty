@@ -19,7 +19,8 @@ function showJoinStep(destination) {
   destinationStep.hidden = destinationStep.disabled = !destination;
   joinDialog.dataset.step = destination ? '2' : '1';
   joinCount.textContent = destination ? '2 / 2' : '1 / 2';
-  joinTitle.textContent = destination ? 'Choose your favourite destination' : 'Be a Part of the OFF DUTY Community';
+  // fixed markup only (no user input), so the orange italic accent matches the rest of the site
+  joinTitle.innerHTML = destination ? 'Choose your favourite <em>destination</em>' : 'Be a Part of the<br>OFF DUTY <em>Community</em>';
   joinSubtitle.textContent = destination
     ? 'Where would you most like to go on your next getaway?'
     : 'Choose your community and get exclusive updates on upcoming trips & experiences.';

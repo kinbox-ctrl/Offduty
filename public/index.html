@@ -11,15 +11,16 @@
 <link rel="icon" href="logo.webp">
 <link rel="stylesheet" href="style.css?v=4">
 <link rel="stylesheet" href="escapes.css?v=2">
-<link rel="stylesheet" href="polish.css?v=71">
-<link rel="stylesheet" href="classic.css?v=6">
-<script src="community.js?v=2" defer></script>
-<script src="app.js?v=8" defer></script>
+<link rel="stylesheet" href="polish.css?v=86">
+<link rel="stylesheet" href="classic.css?v=8">
+<script src="community.js?v=3" defer></script>
+<script src="app.js?v=14" defer></script>
 <script src="destinations.js?v=5" defer></script>
 <script src="classic-deck.js?v=2" defer></script>
 <script src="explore.js?v=2" defer></script>
-<script src="polish.js?v=16" defer></script>
-<script src="decor.js?v=7" defer></script>
+  <script src="workation.js?v=3" defer></script>
+  <script src="polish.js?v=19" defer></script>
+<script src="decor.js?v=8" defer></script>
 </head>
 <body>
 <section id="opening" class="opening" aria-labelledby="opening-title">
@@ -55,18 +56,37 @@
   <button id="skip-film" class="skip">Skip intro</button>
 </section>
 <main id="experience" hidden>
-  <header class="top"><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><button class="skip" id="replay">Replay intro</button></header>
+  <header class="top main-header"><span class="wordmark">OFF<span>DUTY</span><i>.</i></span>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-toggle-lines" aria-hidden="true"><i></i><i></i></span><span class="menu-toggle-label">Menu</span></button>
+    <nav class="main-header-links" id="main-menu" aria-label="Main navigation">
+      <a href="/about">About Us</a>
+      <a href="/partner">Be Our Partner</a>
+      <a href="#contact">Contact</a>
+      <a href="#destinations">Our Packages</a>
+      <button class="skip" id="replay">Replay intro</button>
+    </nav>
+  </header>
   <section class="destination slide" id="film" aria-label="OFF DUTY experience film">
     <div class="film-slides" aria-hidden="true">
-      <picture class="film-slide is-on"><source media="(max-width:760px)" srcset="hero-1-m.webp"><img src="hero-1.webp" alt="" fetchpriority="high" decoding="async"></picture>
-      <picture class="film-slide"><source media="(max-width:760px)" srcset="hero-2-m.webp"><img src="hero-2.webp" alt="" loading="lazy" decoding="async"></picture>
-      <picture class="film-slide"><source media="(max-width:760px)" srcset="hero-3-m.webp"><img src="hero-3.webp" alt="" loading="lazy" decoding="async"></picture>
-      <picture class="film-slide"><source media="(max-width:760px)" srcset="hero-4-m.webp"><img src="hero-4.webp" alt="" loading="lazy" decoding="async"></picture>
-      <picture class="film-slide"><source media="(max-width:760px)" srcset="hero-5-m.webp"><img src="hero-5.webp" alt="" loading="lazy" decoding="async"></picture>
+      <video class="film-slide is-on" data-clip="film-cheer" poster="film-cheer-poster.webp" muted playsinline preload="auto" tabindex="-1"></video>
+      <video class="film-slide" data-clip="film-road" poster="film-road-poster.webp" muted playsinline preload="none" tabindex="-1"></video>
+      <video class="film-slide" data-clip="film-fire" poster="film-fire-poster.webp" muted playsinline preload="none" tabindex="-1"></video>
+      <video class="film-slide" data-clip="film-party" poster="film-party-poster.webp" muted playsinline preload="none" tabindex="-1"></video>
+      <video class="film-slide" data-clip="film-mountain" poster="film-mountain-poster.webp" muted playsinline preload="none" tabindex="-1"></video>
     </div>
     <div class="film-content">
       <p class="eyebrow">THE OFF DUTY EXPERIENCE</p>
-      <h1 tabindex="-1" id="reveal">Leave the routine <em>behind.</em></h1>
+      <h1 tabindex="-1" id="reveal" class="hero-headlines" aria-label="Your Quick Reset Starts Here.">
+        <span class="hero-headline-current" aria-hidden="true">Your Quick Reset Starts Here.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Your Quick Reset Starts Here.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Leave the Routine. Find Your People.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Strangers Today. Memories Forever.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Escape the Ordinary.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Less Planning. More Experiencing.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Good People. Great Stories.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Make Your Weekends Unforgettable.</span>
+        <span class="hero-headline-reserve" aria-hidden="true">Take A Break. Make Memories.</span>
+      </h1>
       <p class="destination-copy">OFF DUTY brings the stay, the plans, and the people together.</p>
       <div class="film-actions">
         <a class="enter" href="#getaway">Explore the Getaway</a>
@@ -79,6 +99,7 @@
     <a href="#categories">Experiences</a>
     <a href="#explore">Step Inside</a>
     <a href="#destinations">Destinations</a>
+    <a href="#workation">Workations</a>
     <a href="#who-we-serve">Who We Serve</a>
     <a href="#community">Community</a>
   </nav>
@@ -545,6 +566,113 @@
       <div class="itinerary-detail"></div>
     </dialog>
   </section>
+  <section class="slide workation" id="workation" aria-labelledby="workation-title">
+    <div class="workation-glow" aria-hidden="true"></div>
+    <div class="workation-hero">
+      <div class="workation-copy">
+        <p class="eyebrow">OFF DUTY WORKATION</p>
+        <h2 id="workation-title">Work from <em>somewhere better.</em></h2>
+        <p class="workation-lead">Your workweek, with a completely different lifestyle.</p>
+        <p class="workation-text">Work from a handpicked premium stay with good food, peaceful surroundings, and dedicated space to focus. When work ends, unwind with bonfires, music, and good company.</p>
+        <ul class="workation-chips" aria-label="At a glance">
+          <li><b>6N · 7D</b>Signature Workation</li>
+          <li><b>Wi-Fi</b>&amp; quiet workspaces</li>
+          <li><b>All meals</b>on us</li>
+        </ul>
+        <div class="workation-actions">
+          <button class="enter" type="button" data-workation-explore aria-haspopup="dialog">Explore Workations <span aria-hidden="true">→</span></button>
+          <button class="skip" type="button" data-open-join>Join the Community</button>
+        </div>
+      </div>
+      <div class="workation-reels" role="region" aria-label="A day on an OFF DUTY workation">
+        <p class="workation-reels-title" aria-hidden="true">A day on a workation</p>
+        <div class="workation-reel-track">
+          <button type="button" class="workation-reel" data-slot="0"><video data-src="work-checkin.mp4" poster="work-checkin-poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video><span class="workation-reel-label"><small>01</small>Check In</span><i class="workation-reel-bar" aria-hidden="true"></i></button>
+          <button type="button" class="workation-reel" data-slot="1"><video data-src="work-logon.mp4" poster="work-logon-poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video><span class="workation-reel-label"><small>02</small>Log On</span><i class="workation-reel-bar" aria-hidden="true"></i></button>
+          <button type="button" class="workation-reel" data-slot="2"><video data-src="work-lunch.mp4" poster="work-lunch-poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video><span class="workation-reel-label"><small>03</small>Lunch Break</span><i class="workation-reel-bar" aria-hidden="true"></i></button>
+          <button type="button" class="workation-reel" data-slot="3"><video data-src="work-outside.mp4" poster="work-outside-poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video><span class="workation-reel-label"><small>04</small>Get Outside</span><i class="workation-reel-bar" aria-hidden="true"></i></button>
+          <button type="button" class="workation-reel" data-slot="-2"><video data-src="work-bonfire.mp4" poster="work-bonfire-poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video><span class="workation-reel-label"><small>05</small>Bonfire Hours</span><i class="workation-reel-bar" aria-hidden="true"></i></button>
+          <button type="button" class="workation-reel" data-slot="-1"><video data-src="work-party.mp4" poster="work-party-poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video><span class="workation-reel-label"><small>06</small>Party Night</span><i class="workation-reel-bar" aria-hidden="true"></i></button>
+        </div>
+        <div class="workation-controls">
+          <button class="workation-arrow" type="button" data-reel-step="-1" aria-label="Previous moment">←</button>
+          <span class="workation-reel-count" role="status">01 / 06</span>
+          <button class="workation-arrow" type="button" data-reel-step="1" aria-label="Next moment">→</button>
+        </div>
+      </div>
+    </div>
+    <dialog class="workation-detail" aria-labelledby="workation-detail-title">
+      <form method="dialog" class="wd-close"><button type="submit" class="itin-x" aria-label="Close details" autofocus><span aria-hidden="true">×</span></button></form>
+      <header class="wd-hero">
+        <video data-src="work-hero.mp4" poster="work-hero-poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+        <div class="wd-hero-copy">
+          <p class="eyebrow">OFF DUTY WORKATION · 6 NIGHTS / 7 DAYS</p>
+          <h3 id="workation-detail-title">Explore <em>Workations</em></h3>
+          <p>Same work. Different world.</p>
+        </div>
+      </header>
+      <div class="workation-detail-body">
+        <section class="workation-package">
+          <p class="wd-kicker">What’s included</p>
+          <h3>Everything taken care of.</h3>
+          <div class="workation-slider" aria-label="Workation package inclusions">
+            <div class="workation-slider-photo"><img class="workation-panel-photo" src="stay.webp" alt="" loading="lazy"></div>
+            <div class="workation-slider-body">
+              <ol class="workation-panels" aria-label="Package highlights" tabindex="0">
+                <li data-photo="stay.webp"><span>01</span><h4>Your Stay, Our Choice</h4><p>Premium accommodation, reliable Wi-Fi, and quiet workspaces.</p></li>
+                <li data-photo="montage-food-landscape-native.webp"><span>02</span><h4>All Meals on Us</h4><p>Breakfast, lunch, evening snacks, and dinner.</p></li>
+                <li data-photo="montage-camping-landscape-native.webp"><span>03</span><h4>Evenings Made Better</h4><p>Bonfires, music, conversations, and good company.</p></li>
+                <li data-photo="montage-party-landscape-native.webp"><span>04</span><h4>One Day. Full Party Mode.</h4><p>A signature celebration with DJ sets and live music.</p></li>
+                <li data-photo="montage-coach-landscape.webp"><span>05</span><h4>Travel Is on Us</h4><p>Round-trip transport from confirmed pickup points and local transfers as specified.</p></li>
+                <li data-photo="games.webp"><span>06</span><h4>Time to Offload</h4><p>Optional yoga, meditation, outdoor activities, and games.</p></li>
+              </ol>
+              <div class="workation-controls">
+                <button class="workation-arrow" type="button" data-workation-step="-1" aria-label="Previous inclusion">←</button>
+                <span class="workation-count" aria-hidden="true">01 / 06</span>
+                <button class="workation-arrow" type="button" data-workation-step="1" aria-label="Next inclusion">→</button>
+                <span class="workation-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="workation-options" class="workation-options">
+          <p class="wd-kicker">Choose your setting</p>
+          <h3>Find your workation.</h3>
+          <div class="workation-collection">
+            <article>
+              <div class="wc-photo"><img src="montage-hills-landscape-native.webp" alt="" loading="lazy"><span>6 Nights / 7 Days</span></div>
+              <div><h4>Mountain Workation</h4><p>Work from a mountain stay, then wind down by the bonfire.</p><button class="skip" type="button" data-open-join data-destination="Mountain Workation">Notify Me</button></div>
+            </article>
+            <article>
+              <div class="wc-photo"><img src="destination-river.webp" alt="" loading="lazy"><span>6 Nights / 7 Days</span></div>
+              <div><h4>Riverside Workation</h4><p>Spend the week by the river, with outdoor activities and evening music.</p><button class="skip" type="button" data-open-join data-destination="Riverside Workation">Notify Me</button></div>
+            </article>
+            <article>
+              <div class="wc-photo"><img src="stay.webp" alt="" loading="lazy"><span>6 Nights / 7 Days</span></div>
+              <div><h4>Resort Workation</h4><p>Make yourself at home with dedicated workspaces, great food, and time to socialise.</p><button class="skip" type="button" data-open-join data-destination="Resort Workation">Notify Me</button></div>
+            </article>
+          </div>
+        </section>
+        <section class="workation-itinerary">
+          <p class="wd-kicker">6 Nights / 7 Days · Suggested Signature Workation</p>
+          <h3>Your seven-day itinerary.</h3>
+          <details open><summary><b class="day-num" aria-hidden="true">01</b><span class="day-meta"><small>Day 01</small>Check In &amp; Switch Off</span></summary><ul><li>Travel to your destination and enjoy welcome drinks and snacks.</li><li>Check into your handpicked stay, explore the property, and meet fellow travellers.</li><li>Spend the evening around the bonfire with music and dinner.</li></ul></details>
+          <details><summary><b class="day-num" aria-hidden="true">02</b><span class="day-meta"><small>Day 02</small>Settle Into Your New Routine</span></summary><ul><li>Start with optional yoga or a wellness session.</li><li>Have breakfast and lunch at the property, with dedicated work hours and Wi-Fi.</li><li>Unwind with bonfire snacks, music, and conversation.</li></ul></details>
+          <details><summary><b class="day-num" aria-hidden="true">03</b><span class="day-meta"><small>Day 03</small>Work, Explore &amp; Unwind</span></summary><ul><li>Have breakfast, focus on work, then pause for lunch before an afternoon work session.</li><li>Explore nearby or try an outdoor activity after work.</li><li>End the day with games, a bonfire, and dinner.</li></ul></details>
+          <details><summary><b class="day-num" aria-hidden="true">04</b><span class="day-meta"><small>Day 04</small>The OFF DUTY Party</span></summary><ul><li>Ease into the morning with breakfast, work, and lunch.</li><li>Take the afternoon at your own pace before the evening celebration.</li><li>Join the signature DJ night with live music and food.</li></ul></details>
+          <details><summary><b class="day-num" aria-hidden="true">05</b><span class="day-meta"><small>Day 05</small>Slow Down &amp; Recharge</span></summary><ul><li>Start with optional yoga and breakfast.</li><li>Settle into work, with a lunch break and a focused afternoon session.</li><li>Spend the evening around the fire with acoustic music, snacks, and conversation.</li></ul></details>
+          <details><summary><b class="day-num" aria-hidden="true">06</b><span class="day-meta"><small>Day 06</small>Your Last Workday, Your Best Evening</span></summary><ul><li>Have breakfast and lunch around your remote working hours.</li><li>Make time for group games and activities at a special farewell evening.</li><li>Share dinner, music, and one last night together.</li></ul></details>
+          <details><summary><b class="day-num" aria-hidden="true">07</b><span class="day-meta"><small>Day 07</small>Check Out &amp; Head Back</span></summary><ul><li>Have breakfast and take final group photos.</li><li>Check out and make the return journey.</li></ul></details>
+        </section>
+        <section class="workation-closing">
+          <h3>Same work. <em>Different world.</em></h3>
+          <p>Your deadlines don’t have to change. Your surroundings can.</p>
+          <button class="enter" type="button" data-open-join data-destination="Workation">Notify me about workations <span aria-hidden="true">→</span></button>
+        </section>
+      </div>
+    </dialog>
+  </section>
+
   <section class="slide audience" id="who-we-serve" aria-labelledby="audience-title">
     <header class="audience-heading">
       <p class="eyebrow">WHO WE SERVE</p>
@@ -631,19 +759,38 @@
       <button class="enter" type="button" data-open-join>Join Our Community <span aria-hidden="true">→</span></button>
       <p class="closing-invitation-note">Get updates on upcoming getaways.</p>
     </div>
-    <div class="closing-about" id="about-us" aria-labelledby="about-title">
-      <div>
-        <p class="eyebrow">ABOUT US</p>
-        <h3 id="about-title">A reason <em>to travel.</em></h3>
-      </div>
-      <div class="closing-about-copy">
+    <div class="closing-cards">
+      <div class="closing-about" id="about-us" aria-labelledby="about-title">
+        <div>
+          <p class="eyebrow">ABOUT US</p>
+          <h3 id="about-title">A reason <em>to travel.</em></h3>
+        </div>
         <p>OFF DUTY started with a question: what makes a trip worth taking? We think the answer lies in how it makes you feel. That belief shapes who we work with and what we build.</p>
-        <button class="experience-link" type="button" data-open-about aria-haspopup="dialog">Read our story <span aria-hidden="true">→</span></button>
+        <a class="experience-link" href="/about">Read our story <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="closing-about closing-partner" aria-labelledby="partner-card-title">
+        <div>
+          <p class="eyebrow">GROW WITH OFF DUTY</p>
+          <h3 id="partner-card-title">Be Part of Something <em>Different.</em></h3>
+        </div>
+        <p>We believe unforgettable experiences are created through great partnerships.</p>
+        <a class="experience-link" href="/partner">Become Our Partner <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
   <footer><span class="wordmark">OFF<span>DUTY</span><i>.</i></span><small>Take a break. Make memories.</small><small>Destination and experience imagery is illustrative.</small></footer>
+  <div class="mobile-dock" aria-label="Quick actions">
+    <a class="mobile-dock-link" href="/escapes">Explore Escapes</a>
+    <button class="mobile-dock-join" type="button" data-open-join>Join <span aria-hidden="true">→</span></button>
+  </div>
 </main>
+<dialog class="video-viewer" id="video-viewer" aria-labelledby="video-viewer-title">
+  <button class="close" type="button" data-viewer-close aria-label="Close video">×</button>
+  <figure>
+    <video controls playsinline loop preload="metadata"></video>
+    <figcaption><h3 id="video-viewer-title"></h3><p></p></figcaption>
+  </figure>
+</dialog>
 <dialog class="about-dialog" id="about" aria-labelledby="about-dialog-title">
   <form method="dialog"><button class="close" aria-label="Close about us">×</button></form>
   <header class="about-hero">
@@ -706,7 +853,7 @@
       <div class="progress-bars" aria-hidden="true"><i></i><i></i></div>
     </div>
     <header class="join-heading">
-      <h2 id="join-title" tabindex="-1">Be a Part of the<br>OFF DUTY Community</h2>
+      <h2 id="join-title" tabindex="-1">Be a Part of the<br>OFF DUTY <em>Community</em></h2>
       <p id="join-subtitle">Choose your community and get exclusive updates on upcoming trips &amp; experiences.</p>
     </header>
     <form id="join-form">
@@ -752,7 +899,7 @@
 </dialog>
 <dialog id="detail" aria-labelledby="detail-title">
   <form method="dialog"><button class="close" aria-label="Close experience">×</button></form>
-  <img id="detail-photo" alt="">
+  <div class="detail-media"><img id="detail-photo" alt=""><video id="detail-film" muted loop playsinline preload="none" aria-hidden="true" hidden></video></div>
   <div class="detail-copy"><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2><p id="detail-text"></p></div>
   <div class="experience-filmstrip" aria-label="Experience photo gallery"></div>
 </dialog>

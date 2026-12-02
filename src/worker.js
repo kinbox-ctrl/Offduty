@@ -1,5 +1,6 @@
 // Cloudflare Worker: serves /public as static assets and handles the sign-up API.
-// Sign-ups are stored in the SIGNUPS KV namespace (key: signup:<time>:<id>).
+// Sign-ups are stored in the SIGNUPS KV namespace (key: signup:<time>:<id>);
+// partner enquiries go in the same namespace (key: partnership:<time>:<id>).
 const COMMUNITIES = ['Group Getaways', 'Solo Travellers', 'Couples Getaways', 'Creators & Influencers'];
 const DESTINATIONS = ['Hills', 'Sea', 'Forests & Wildlife', 'Desert', 'Lakes & Rivers', 'Other'];
 
@@ -18,6 +19,23 @@ function readSignup(body) {
   return { entry: { name, phone, community: b.community, destination: b.destination,
     otherDestination: b.destination === 'Other' ? other : undefined, createdAt: new Date().toISOString() } };
 }
+const PARTNER_CATEGORIES = ['Hotels & Resorts', 'Property Owners', 'Creators & Influencers', 'Business & Experience Partners', 'Strategic Partnerships'];
+
+// Partner enquiry form (/partner). Returns { entry } or { error }.
+function readPartnership(body) {
+  const b = body || {};
+  const field = (k, max) => String(b[k] || '').trim().slice(0, max);
+  const name = field('name', 100), organisation = field('organisation', 150), email = field('email', 254);
+  const phone = field('phone', 25), message = field('message', 1000);
+  const digits = phone.replace(/\D/g, '');
+  if (!PARTNER_CATEGORIES.includes(b.category)) return { error: 'Please choose a partnership category.' };
+  if (name.length < 2) return { error: 'Please enter your name.' };
+  if (organisation.length < 2) return { error: 'Please enter your organisation.' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Please enter a valid email address.' };
+  if (!/^\+?[\d ().-]+$/.test(phone) || digits.length < 10 || digits.length > 15) return { error: 'Enter a valid phone number, including the country code if needed.' };
+  if (message.length < 2) return { error: 'Please add a short message.' };
+  return { entry: { category: b.category, name, organisation, email, phone, message, createdAt: new Date().toISOString() } };
+}
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 async function community(request, env) {
@@ -34,12 +52,30 @@ async function community(request, env) {
   return json({ ok: true });
 }
 
+async function partnership(request, env) {
+  let body;
+  try { body = await request.json(); } catch { body = {}; }
+  const { entry, error } = readPartnership(body);
+  if (error) return json({ ok: false, error }, 400);
+  try {
+    await env.SIGNUPS.put(`partnership:${entry.createdAt}:${crypto.randomUUID()}`, JSON.stringify(entry));
+  } catch (err) {
+    console.error(err);
+    return json({ ok: false, error: 'Unable to send your enquiry. Please try again.' }, 500);
+  }
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/community') {
       if (request.method !== 'POST') return json({ ok: false }, 405);
       return community(request, env);
+    }
+    if (url.pathname === '/api/partnership') {
+      if (request.method !== 'POST') return json({ ok: false }, 405);
+      return partnership(request, env);
     }
     if (url.pathname === '/api/health') return json({ ok: true });
     return env.ASSETS.fetch(request);

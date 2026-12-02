@@ -8,6 +8,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.join(__dirname, 'data');
 const SIGNUPS = path.join(DATA_DIR, 'signups.json');
+const PARTNERSHIPS = path.join(DATA_DIR, 'partnerships.json');
 
 const COMMUNITIES = ['Group Getaways', 'Solo Travellers', 'Couples Getaways', 'Creators & Influencers'];
 const DESTINATIONS = ['Hills', 'Sea', 'Forests & Wildlife', 'Desert', 'Lakes & Rivers', 'Other'];
@@ -28,35 +29,66 @@ function readSignup(body) {
     otherDestination: b.destination === 'Other' ? other : undefined, createdAt: new Date().toISOString() } };
 }
 
+const PARTNER_CATEGORIES = ['Hotels & Resorts', 'Property Owners', 'Creators & Influencers', 'Business & Experience Partners', 'Strategic Partnerships'];
+
+// Partner enquiry form (/partner). Returns { entry } or { error }.
+function readPartnership(body) {
+  const b = body || {};
+  const field = (k, max) => String(b[k] || '').trim().slice(0, max);
+  const name = field('name', 100), organisation = field('organisation', 150), email = field('email', 254);
+  const phone = field('phone', 25), message = field('message', 1000);
+  const digits = phone.replace(/\D/g, '');
+  if (!PARTNER_CATEGORIES.includes(b.category)) return { error: 'Please choose a partnership category.' };
+  if (name.length < 2) return { error: 'Please enter your name.' };
+  if (organisation.length < 2) return { error: 'Please enter your organisation.' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Please enter a valid email address.' };
+  if (!/^\+?[\d ().-]+$/.test(phone) || digits.length < 10 || digits.length > 15) return { error: 'Enter a valid phone number, including the country code if needed.' };
+  if (message.length < 2) return { error: 'Please add a short message.' };
+  return { entry: { category: b.category, name, organisation, email, phone, message, createdAt: new Date().toISOString() } };
+}
+
 app.disable('x-powered-by');
 app.use(express.json({ limit: '10kb' }));
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: 0 }));
 
-async function loadSignups() {
-  try { return JSON.parse(await readFile(SIGNUPS, 'utf8')); } catch { return []; }
+async function loadList(file) {
+  try { return JSON.parse(await readFile(file, 'utf8')); } catch { return []; }
 }
 
 // Simple write queue so concurrent signups don't clobber each other.
 let writing = Promise.resolve();
-function saveSignup(entry) {
-  writing = writing.then(async () => {
+function append(file, entry) {
+  const job = writing.then(async () => {
     await mkdir(DATA_DIR, { recursive: true });
-    const all = await loadSignups();
+    const all = await loadList(file);
     all.push(entry);
-    await writeFile(SIGNUPS, JSON.stringify(all, null, 2));
+    await writeFile(file, JSON.stringify(all, null, 2));
   });
-  return writing;
+  writing = job.catch(() => {});
+  return job;
 }
 
 app.post('/api/community', async (req, res) => {
   const { entry, error } = readSignup(req.body);
   if (error) return res.status(400).json({ ok: false, error });
   try {
-    await saveSignup(entry);
+    await append(SIGNUPS, entry);
     res.json({ ok: true });
   } catch (err) {
     console.error(err);
     res.status(500).json({ ok: false, error: 'Unable to save your signup. Please try again.' });
+  }
+});
+
+app.post('/api/partnership', async (req, res) => {
+  const { entry, error } = readPartnership(req.body);
+  if (error) return res.status(400).json({ ok: false, error });
+  try {
+    await append(PARTNERSHIPS, entry);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ ok: false, error: 'Unable to send your enquiry. Please try again.' });
   }
 });
 
