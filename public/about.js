@@ -42,44 +42,11 @@ aboutMotion.addEventListener('change', () => {
 
 const journey = document.querySelector('.about-journey');
 const journeyButtons = [...journey.querySelectorAll('button')];
-const journeyMobile = matchMedia('(max-width: 760px)');
-let scrollFrame;
-let manualJourneyUntil = 0;
 function activateAboutStep(index) {
   journeyButtons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
 }
-journeyButtons.forEach((button, index) => button.addEventListener('click', () => {
-  manualJourneyUntil = performance.now() + 2600;
-  activateAboutStep(index);
-}));
-
-function updateAboutJourney() {
-  scrollFrame = undefined;
-  if (aboutMotion.matches || performance.now() < manualJourneyUntil) return;
-  const bounds = journey.getBoundingClientRect();
-  if (bounds.bottom < 0 || bounds.top > innerHeight) return;
-  const anchor = innerHeight * .55;
-  if (journeyMobile.matches) {
-    let nearest = 0;
-    let distance = Infinity;
-    for (const [index, button] of journeyButtons.entries()) {
-      const frame = button.getBoundingClientRect();
-      const nextDistance = Math.abs(frame.top + frame.height / 2 - anchor);
-      if (nextDistance < distance) {
-        distance = nextDistance;
-        nearest = index;
-      }
-    }
-    activateAboutStep(nearest);
-  } else {
-    const progress = Math.max(0, Math.min(.999, (anchor - bounds.top) / bounds.height));
-    activateAboutStep(Math.floor(progress * journeyButtons.length));
-  }
-}
-window.addEventListener('scroll', () => {
-  if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateAboutJourney);
-}, {passive:true});
-updateAboutJourney();
+// Steps change only when tapped: resizing them while the page scrolls made the layout shake.
+journeyButtons.forEach((button, index) => button.addEventListener('click', () => activateAboutStep(index)));
 
 const visionButtons = [...document.querySelectorAll('.about-vision-controls button')];
 const visionFrames = [...document.querySelectorAll('.about-vision-frame')];

@@ -139,3 +139,15 @@
   .about-journey-frames button[aria-pressed="true"]{height:14rem}
 }
 @media(prefers-reduced-motion:reduce){.about-journey-frames button,.about-hero video{transition:none}}
+
+/* Calm motion: no bobbing, drifting or scroll-driven resizing. Fades only. */
+.about-page .page-sticker,.about-page .about-down,
+.about-page .about-hero.is-playing video,.about-page .about-vision-frame.is-active img{animation:none}
+.about-page .polaroid-frame,.about-page .polaroid-frame:hover{rotate:var(--r,-2.5deg);scale:1;transition:opacity .65s ease!important}
+.about-page.has-reveals [data-reveal]:not(.is-revealed){transform:none}
+.about-page.has-reveals .about-belief-photo:not(.is-revealed){clip-path:inset(0)}
+.about-page .about-belief-photo img,.about-page .about-belief-photo.is-revealed img{transform:none;transition:none}
+.about-page .about-panel:hover h3{transform:none}
+@media(max-width:760px){
+  .about-journey-frames button,.about-journey-frames button[aria-pressed="true"]{height:11.5rem;transition:border-color .4s,box-shadow .4s}
+}
