@@ -151,3 +151,11 @@
 @media(max-width:760px){
   .about-journey-frames button,.about-journey-frames button[aria-pressed="true"]{height:11.5rem;transition:border-color .4s,box-shadow .4s}
 }
+
+/* Sharp, still images: nothing scaled, zoomed or blurred on top of photos and video. */
+.about-page .about-hero video,.about-page .about-panel img,.about-page .about-panel:hover img{transform:none;transition:opacity .9s ease}
+.about-page .site-top,.about-page .about-down,.about-page .about-panel div,
+.about-page .about-vision-copy>div,.about-page .about-vision-controls,.about-page .about-community-copy{-webkit-backdrop-filter:none;backdrop-filter:none}
+.about-page .site-top{background:#0b0b0bf2}
+.about-page .about-panel div{background:#0a0a0acc}
+.about-page .about-vision-copy>div,.about-page .about-vision-controls,.about-page .about-community-copy{background:#0e0e0ed9}
