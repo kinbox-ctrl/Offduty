@@ -56,3 +56,23 @@ visionButtons.forEach((button, index) => button.addEventListener('click', () => 
   visionFrames.forEach((frame, position) => frame.classList.toggle('is-active', position === index));
   visionCaption.textContent = button.dataset.caption;
 }));
+
+// Hero: sharp stills that cross-fade, in place of the shaky 720p film.
+const aboutSlides = [...document.querySelectorAll('.about-slides img')];
+if (aboutSlides.length > 1 && !aboutMotion.matches) {
+  let aboutSlide = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const next = aboutSlides[(aboutSlide + 1) % aboutSlides.length];
+    next.loading = 'eager';
+    const show = () => {
+      const previous = aboutSlides[aboutSlide];
+      aboutSlide = (aboutSlide + 1) % aboutSlides.length;
+      for (const slide of aboutSlides) slide.classList.toggle('is-under', slide === previous);
+      previous.classList.remove('is-on');
+      next.classList.add('is-on');
+    };
+    if (next.complete && next.naturalWidth) show();
+    else next.decode().then(show, () => {});
+  }, 2500);
+}
