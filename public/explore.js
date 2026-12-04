@@ -6,22 +6,6 @@
 (() => {
   const C = 'https://commons.wikimedia.org/wiki/File:';
   const PLACES = [
-    { id: 'agra', name: 'Agra', tag: 'Taj Mahal', scenes: [
-      { id: 'agra-garden', title: 'The gardens', w: 2808, h: 1300, arc: 100, start: .38,
-        credit: ['Biswarup Ganguly', 'CC BY 3.0', C + 'Taj_Mahal_with_Garden_-_Agra_2014-05-14_3956-3959_Compress.JPG'],
-        spots: [[.39, .25, 'The main dome', 'White Makrana marble, rising about 73 metres. It changes colour through the day, from pink at dawn to gold at dusk.'],
-                [.12, .5, 'The minarets', 'Four of them frame the tomb, each a little over 40 metres tall.'],
-                [.2, .86, 'The charbagh', 'A Mughal garden laid out in four parts, with a long walk up to the mausoleum.']] },
-      { id: 'agra-taj', title: 'Riverside terrace', w: 3840, h: 894, arc: 190, start: .5,
-        credit: ['Immanuelle', 'CC BY 4.0', C + 'Taj_Mahal-panorama.jpg'],
-        spots: [[.5, .6, 'The Yamuna', 'The river bends right behind the Taj. Early morning is the quiet hour here.'],
-                [.13, .42, 'The mosque', 'Red sandstone, on the western side of the tomb.'],
-                [.86, .38, 'The guest house', 'Built as the mosque’s mirror image to keep the whole complex symmetrical.']] },
-      { id: 'agra-fort', title: 'From Agra Fort', w: 3840, h: 1033, arc: 160, start: .62,
-        credit: ['VasuVR', 'CC BY-SA 3.0', C + 'Taj_Mahal_and_Yamuna_river_view_from_Agra_Fort.jpg'],
-        spots: [[.665, .33, 'The Taj, across the river', 'From the fort the Taj sits small on the horizon, about two and a half kilometres away.'],
-                [.93, .62, 'Fort ramparts', 'Thick red sandstone walls and a moat run around Agra Fort.']] },
-    ] },
     { id: 'manali', name: 'Manali', tag: 'Kullu Valley', scenes: [
       { id: 'manali-valley', title: 'Valley floor', w: 3840, h: 951, arc: 180, start: .42,
         credit: ['Vikramdeep Sidhu', 'CC BY 2.0', C + 'A_Panorama_at_Manali_(10441540385).jpg'],
@@ -55,22 +39,6 @@
         credit: ['Timothy A. Gonsalves', 'CC BY-SA 4.0', C + 'Keylong_West_Lahaul_Himachal_Oct22_A7C_03375_panorama.jpg'],
         spots: [[.78, .52, 'Snow peaks', 'Fresh snow on the tops while the valley stays green.'],
                 [.2, .68, 'Village and fields', 'Terraced fields and a scatter of houses on the valley floor.']] },
-    ] },
-    { id: 'jaipur', name: 'Jaipur', tag: 'Amber Fort', scenes: [
-      { id: 'jaipur-amber', title: 'Fort & Maota Lake', w: 2858, h: 1300, arc: 115, start: .42,
-        credit: ['Slyronit', 'CC BY-SA 4.0', C + 'Panorama_of_Amber_Fort.jpg'],
-        spots: [[.42, .2, 'Amber Fort', 'A palace-fort in honey-coloured stone, set on the hill above the lake.'],
-                [.4, .62, 'Maota Lake', 'On a still day the fort is mirrored in the water.']] },
-      { id: 'jaipur-amber2', title: 'Inside the fort', w: 3000, h: 1300, arc: 120, start: .4,
-        credit: ['Slyronit', 'CC BY-SA 4.0', C + 'Amber_Fort_Panorama_02.jpg'],
-        spots: [[.2, .76, 'The main courtyard', 'The first big court you walk into once you’re through the gate.'],
-                [.62, .5, 'Aravalli hills', 'Old watch walls run along the ridges around the fort.']] },
-    ] },
-    { id: 'goa', name: 'Goa', tag: 'The coast', scenes: [
-      { id: 'goa-vagator', title: 'Vagator headland', w: 3840, h: 562, arc: 200, start: .4,
-        credit: ['Anujain79', 'CC BY 3.0', C + 'Vagator_beach_Goa_180_Panorama.jpg'],
-        spots: [[.4, .42, 'Palms over the sea', 'Coconut palms lean out over the headland.'],
-                [.2, .62, 'The Arabian Sea', 'Grey monsoon water rolling in below the cliff.']] },
     ] },
   ];
 

@@ -17,7 +17,7 @@
 <script src="app.js?v=14" defer></script>
 <script src="destinations.js?v=5" defer></script>
 <script src="classic-deck.js?v=2" defer></script>
-<script src="explore.js?v=2" defer></script>
+<script src="explore.js?v=3" defer></script>
   <script src="workation.js?v=3" defer></script>
   <script src="polish.js?v=19" defer></script>
 <script src="decor.js?v=8" defer></script>
@@ -65,7 +65,7 @@
       <a href="#destinations">Our Packages</a>
       <div class="menu-only menu-sections">
         <p>On this page</p>
-        <span><a href="#getaway">The Getaway</a><a href="#categories">Experiences</a><a href="#explore">Step Inside</a><a href="#destinations">Destinations</a><a href="#workation">Workations</a><a href="#who-we-serve">Who We Serve</a><a href="#community">Community</a></span>
+        <span><a href="#getaway">The Getaway</a><a href="#categories">Experiences</a><a href="#destinations">Destinations</a><a href="#workation">Workations</a><a href="#explore">Step Inside</a><a href="#who-we-serve">Who We Serve</a><a href="#community">Community</a></span>
       </div>
       <button class="menu-only menu-join" type="button" data-open-join>Join the community <span aria-hidden="true">→</span></button>
       <button class="skip" id="replay">Replay intro</button>
@@ -103,9 +103,9 @@
   <nav class="slide-nav" aria-label="Explore OFF DUTY">
     <a href="#getaway">The Getaway</a>
     <a href="#categories">Experiences</a>
-    <a href="#explore">Step Inside</a>
     <a href="#destinations">Destinations</a>
     <a href="#workation">Workations</a>
+    <a href="#explore">Step Inside</a>
     <a href="#who-we-serve">Who We Serve</a>
     <a href="#community">Community</a>
   </nav>
@@ -170,39 +170,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
-  <section class="slide explore" id="explore" aria-labelledby="explore-title">
-    <header class="slide-heading">
-      <p class="eyebrow">STEP INSIDE</p>
-      <h2 id="explore-title">Look around<br><em>before you go.</em></h2>
-      <p>Pick a place, then drag to turn your head. Browse credited panoramas for a closer look at each place.</p>
-    </header>
-    <div class="xp" id="xp">
-      <div class="xp-places" role="tablist" aria-label="Choose a place"></div>
-      <div class="xp-stage" tabindex="0" aria-label="Look-around view. Drag or use the arrow keys to look around.">
-        <canvas></canvas>
-        <div class="xp-hotspots"></div>
-        <div class="xp-top">
-          <div class="xp-title"><small></small><strong>Loading…</strong></div>
-          <div class="xp-tools">
-            <button type="button" class="xp-gyro" aria-pressed="false" hidden><span>Tilt to look</span></button>
-            <button type="button" data-zoom="0.8" aria-label="Zoom out">−</button>
-            <button type="button" data-zoom="1.25" aria-label="Zoom in">+</button>
-            <button type="button" class="xp-fullbtn" aria-pressed="false"><span>Full screen</span></button>
-          </div>
-        </div>
-        <div class="xp-map" aria-hidden="true"><i></i></div>
-        <p class="xp-hint" aria-hidden="true"><i></i>Drag to look around</p>
-        <aside class="xp-card" hidden><button type="button" aria-label="Close">×</button><h3></h3><p></p></aside>
-        <div class="xp-loader" hidden><i></i></div>
-        <div class="xp-bottom">
-          <button type="button" class="xp-prev" aria-label="Previous view">‹</button>
-          <div class="xp-scenes" aria-label="Views of this place"></div>
-          <button type="button" class="xp-next" aria-label="Next view">›</button>
-        </div>
-      </div>
-      <p class="xp-credit"></p>
     </div>
   </section>
   <section class="slide destinations" id="destinations" aria-labelledby="destinations-title">
@@ -677,6 +644,40 @@
         </section>
       </div>
     </dialog>
+  </section>
+
+  <section class="slide explore" id="explore" aria-labelledby="explore-title">
+    <header class="slide-heading">
+      <p class="eyebrow">STEP INSIDE</p>
+      <h2 id="explore-title">Look around<br><em>before you go.</em></h2>
+      <p>Pick a place, then drag to turn your head. Browse credited panoramas for a closer look at each place.</p>
+    </header>
+    <div class="xp" id="xp">
+      <div class="xp-places" role="tablist" aria-label="Choose a place"></div>
+      <div class="xp-stage" tabindex="0" aria-label="Look-around view. Drag or use the arrow keys to look around.">
+        <canvas></canvas>
+        <div class="xp-hotspots"></div>
+        <div class="xp-top">
+          <div class="xp-title"><small></small><strong>Loading…</strong></div>
+          <div class="xp-tools">
+            <button type="button" class="xp-gyro" aria-pressed="false" hidden><span>Tilt to look</span></button>
+            <button type="button" data-zoom="0.8" aria-label="Zoom out">−</button>
+            <button type="button" data-zoom="1.25" aria-label="Zoom in">+</button>
+            <button type="button" class="xp-fullbtn" aria-pressed="false"><span>Full screen</span></button>
+          </div>
+        </div>
+        <div class="xp-map" aria-hidden="true"><i></i></div>
+        <p class="xp-hint" aria-hidden="true"><i></i>Drag to look around</p>
+        <aside class="xp-card" hidden><button type="button" aria-label="Close">×</button><h3></h3><p></p></aside>
+        <div class="xp-loader" hidden><i></i></div>
+        <div class="xp-bottom">
+          <button type="button" class="xp-prev" aria-label="Previous view">‹</button>
+          <div class="xp-scenes" aria-label="Views of this place"></div>
+          <button type="button" class="xp-next" aria-label="Next view">›</button>
+        </div>
+      </div>
+      <p class="xp-credit"></p>
+    </div>
   </section>
 
   <section class="slide audience" id="who-we-serve" aria-labelledby="audience-title">
