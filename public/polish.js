@@ -108,7 +108,7 @@
   const enterBtn = document.querySelector('#enter');
   const swLabel = enterBtn?.querySelector('.sw-label');
   const passing = false;
-  const resetSwitch = () => { opening.classList.remove('switched'); enterBtn.classList.remove('is-on'); if (swLabel) swLabel.textContent = 'Flip the switch'; };
+  const resetSwitch = () => { opening.classList.remove('switched'); enterBtn.classList.remove('is-on'); if (swLabel) swLabel.textContent = 'Let’s go off duty'; };
   document.addEventListener('click', (e) => {
     if (!enterBtn || !e.target.closest?.('#enter') || passing || reduced) return;
     e.stopImmediatePropagation(); e.preventDefault();

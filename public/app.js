@@ -122,26 +122,45 @@ const experienceOpen = stage.querySelector('.experience-showcase-open');
 let activeExperience = 0;
 let experienceSelection = 0;
 
-// Looping stock clip (Pexels, free licence) that fades in over the photo backdrop.
+// The big background is the experience's looping clip (Pexels, free licence) straight away;
+// its photo only appears on the small card. Reduced motion (or a missing clip) keeps the photo.
 // Phones get the 720p file, larger screens 1080p; a clip only loads once that experience is shown.
 const smallScreen = matchMedia('(max-width: 760px)');
 const clipSource = clip => clip + (smallScreen.matches ? '' : '-hd') + '.mp4';   // phones 720p, larger screens 1080p
-const experienceFilm = document.createElement('video');
-experienceFilm.className = 'experience-film';
-Object.assign(experienceFilm, {muted: true, loop: true, playsInline: true, preload: 'none'});
-experienceFilm.setAttribute('aria-hidden', 'true');
-experienceFilm.addEventListener('playing', () => experienceFilm.classList.add('is-on'));
 let filmVisible = false;
-function showExperienceFilm(index) {
-  experienceFilm.classList.remove('is-on');
-  const {clip} = experiences[index];
-  if (!clip || reducedMotion.matches) { experienceFilm.pause(); return; }
-  // keep the film above whichever photo was just revealed, below the dark overlay copy
-  stage.insertBefore(experienceFilm, stage.querySelector('.experience-stage-inner'));
-  const src = clipSource(clip);
-  if (!experienceFilm.src.endsWith('/' + src)) experienceFilm.src = src;
-  if (filmVisible && !document.hidden) experienceFilm.play().catch(() => {});
+function makeBackdrop(index, preload = 'auto') {
+  const {clip, photos} = experiences[index];
+  if (!clip || reducedMotion.matches) {
+    const image = new Image();
+    image.className = 'experience-backdrop';
+    image.alt = '';
+    image.src = photos[0];
+    return {element: image, ready: image.decode()};
+  }
+  const film = document.createElement('video');
+  film.className = 'experience-backdrop';
+  film.muted = true;
+  film.setAttribute('muted', '');
+  film.setAttribute('aria-hidden', 'true');
+  Object.assign(film, {loop: true, playsInline: true, preload});
+  const ready = new Promise((resolve, reject) => {
+    film.addEventListener('loadeddata', resolve, {once: true});
+    film.addEventListener('error', reject, {once: true});
+  });
+  film.src = clipSource(clip);
+  return {element: film, ready};
 }
+function playBackdrop() {
+  if (!(experienceBackdrop instanceof HTMLVideoElement)) return;
+  if (filmVisible && !document.hidden) experienceBackdrop.play().catch(() => {});
+  else experienceBackdrop.pause();
+}
+{ // swap the page's placeholder photo for the first experience's clip before anyone scrolls to it
+  const {element} = makeBackdrop(0, 'none');
+  experienceBackdrop.replaceWith(element);
+  experienceBackdrop = element;
+}
+document.addEventListener('visibilitychange', playBackdrop);
 
 const experienceButtons = experiences.map(({name, photos}, index) => {
   const button = document.createElement('button');
@@ -164,14 +183,10 @@ async function selectExperience(index) {
   if (index === activeExperience) return;
   const selection = ++experienceSelection;
   activeExperience = index;
-  const {name, headline, photos} = experiences[index];
+  const {name, headline} = experiences[index];
   const button = experienceButtons[index];
-  const image = new Image();
-  image.className = 'experience-backdrop';
-  image.alt = '';
-  image.src = photos[0];
+  const {element: image, ready} = makeBackdrop(index);
 
-  experienceFilm.classList.remove('is-on');
   for (const [position, tile] of experienceButtons.entries()) {
     tile.setAttribute('aria-pressed', String(position === index));
   }
@@ -205,19 +220,22 @@ async function selectExperience(index) {
   }
 
   try {
-    await image.decode();
+    await ready;
   } catch {
     return;
   }
-  if (selection !== experienceSelection) return;
+  if (selection !== experienceSelection) {   // a newer pick won: stop this clip downloading
+    if (image instanceof HTMLVideoElement) { image.removeAttribute('src'); image.load(); }
+    return;
+  }
   for (const old of stage.querySelectorAll('.experience-backdrop.previous')) old.remove();
   const previous = experienceBackdrop;
   previous.classList.add('previous');
   stage.insertBefore(image, stage.querySelector('.experience-stage-inner'));
   experienceBackdrop = image;
+  playBackdrop();
   if (reducedMotion.matches || !image.animate) {
     previous.remove();
-    showExperienceFilm(index);
     return;
   }
   const scene = stage.getBoundingClientRect();
@@ -236,7 +254,7 @@ async function selectExperience(index) {
     {opacity: 1, offset: .45},
     {clipPath: 'inset(0)', opacity: 1},
   ], {duration: 1200, easing: 'cubic-bezier(.33,.0,.15,1)'});
-  motion.finished.then(() => { previous.remove(); if (selection === experienceSelection) showExperienceFilm(index); }, () => previous.remove());
+  motion.finished.then(() => previous.remove(), () => previous.remove());
 }
 
 function stepExperience(direction) {
@@ -303,7 +321,7 @@ function syncExperienceRotation() {
 new IntersectionObserver(([entry]) => {
   experienceVisible = entry.isIntersecting;
   filmVisible = entry.isIntersecting;
-  if (filmVisible) showExperienceFilm(activeExperience); else experienceFilm.pause();
+  playBackdrop();
   syncExperienceRotation();
 }).observe(stage);
 stage.addEventListener('focusin', syncExperienceRotation);

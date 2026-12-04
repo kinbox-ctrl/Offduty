@@ -306,6 +306,7 @@ dialog.reels[open]{grid-template-columns:minmax(0,1fr)}
 @media(max-width:700px){
   .slide-nav{top:.5rem;max-width:calc(100% - 1rem)}
   .slide-nav a{padding:.55rem .85rem;font-size:.82rem}
+  .slide-nav{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 1.4rem,#000 calc(100% - 1.4rem),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 1.4rem,#000 calc(100% - 1.4rem),transparent)}
 }
 @media(prefers-reduced-motion:reduce){.nav-glider{transition:none}}
 /* browsers without backdrop blur get a more solid pill */
@@ -1170,8 +1171,6 @@ body:has(.about-dialog[open]){overflow:hidden}
 
 /* ============ Getaway cards: tap the front card to watch its full video ============ */
 .classic-card.has-viewer{cursor:pointer}
-.classic-card.has-viewer::before{content:"▶  Watch full video";position:absolute;top:.85rem;right:.85rem;z-index:3;padding:.45rem .8rem;border-radius:999px;font:700 .72rem/1 Arial,sans-serif;letter-spacing:.04em;color:var(--paper,#fff8ea);background:#0d0d0db3;border:1px solid #ff8a3d80;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:.9;transition:opacity .3s,background .3s}
-.classic-card.has-viewer:hover::before,.classic-card.has-viewer:focus-visible::before{opacity:1;background:#ff8a3d;color:#1b0e04}
 .classic-card.has-viewer:focus-visible{outline:2px solid var(--accent,#ff8a3d);outline-offset:4px}
 
 .video-viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(1rem,3vw,2.5rem);border:0;background:transparent;color:var(--paper,#fff8ea)}
@@ -1272,7 +1271,7 @@ body:has(.about-dialog[open]){overflow:hidden}
    PHONES & TABLETS: the same premium feel as desktop
    menu sheet · bigger hero · full-screen cinematic sections · tap feedback · floating action bar
    ===================================================================== */
-.menu-toggle,.mobile-dock{display:none}
+.menu-toggle,.mobile-dock,.menu-only{display:none}
 @media(max-width:899px){
   /* ---- header: a Menu pill that opens a full-screen glass menu ---- */
   .main-header{align-items:center}
@@ -1286,20 +1285,31 @@ body:has(.about-dialog[open]){overflow:hidden}
   .main-header.is-open .menu-toggle-lines i:last-child{top:calc(50% - 1px);transform:rotate(-45deg)}
   body.menu-open{overflow:hidden}
   body.menu-open #film{z-index:60}
-  .main-header .main-header-links{position:fixed;inset:0;z-index:41;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:.15rem;max-width:none;margin:0;padding:6.5rem var(--edge) calc(3rem + env(safe-area-inset-bottom));counter-reset:menu;
+  .main-header .main-header-links{position:fixed;inset:0;z-index:41;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:safe center;align-items:flex-start;gap:.15rem;overflow-y:auto;overscroll-behavior:contain;max-width:none;margin:0;padding:6.5rem var(--edge) calc(3rem + env(safe-area-inset-bottom));counter-reset:menu;
     background:radial-gradient(90% 55% at 100% 0%,#3a1c0a 0,transparent 65%),radial-gradient(70% 50% at 0% 100%,#24140b 0,transparent 70%),#0b0b0bf5;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
     opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
   .main-header.is-open .main-header-links{opacity:1;visibility:visible;transition:opacity .45s ease}
-  .main-header .main-header-links a{counter-increment:menu;display:flex;align-items:baseline;gap:.9rem;padding:.55rem 0;font:400 clamp(2.4rem,11vw,3.5rem)/1.02 Georgia,serif;letter-spacing:-.05em;color:var(--paper);white-space:nowrap;opacity:0;translate:0 1.4rem;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.7,.1,1),color .3s}
-  .main-header .main-header-links a::before{content:"0" counter(menu);font:700 .72rem/1 Arial,sans-serif;letter-spacing:.18em;color:var(--accent);translate:0 -.9em}
-  .main-header .main-header-links a:active,.main-header .main-header-links a:hover{color:var(--accent)}
-  .main-header.is-open .main-header-links a{opacity:1;translate:0 0}
-  .main-header.is-open .main-header-links a:nth-of-type(2){transition-delay:.06s}
-  .main-header.is-open .main-header-links a:nth-of-type(3){transition-delay:.12s}
-  .main-header.is-open .main-header-links a:nth-of-type(4){transition-delay:.18s}
-  .main-header .main-header-links #replay{display:inline-flex;margin:2rem 0 0;opacity:0;transition:opacity .5s ease .25s}
+  .main-header .main-header-links>a{counter-increment:menu;display:flex;align-items:baseline;gap:.9rem;padding:.45rem 0;font:400 clamp(1.5rem,6.4vw,2rem)/1.1 Georgia,serif;letter-spacing:-.03em;color:var(--paper);white-space:nowrap;opacity:0;translate:0 1.4rem;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.7,.1,1),color .3s}
+  .main-header .main-header-links>a::before{content:"0" counter(menu);font:700 .72rem/1 Arial,sans-serif;letter-spacing:.18em;color:var(--accent);translate:0 -.5em}
+  .main-header .main-header-links>a:active,.main-header .main-header-links>a:hover{color:var(--accent)}
+  .main-header.is-open .main-header-links>a{opacity:1;translate:0 0}
+  .main-header.is-open .main-header-links>a:nth-of-type(2){transition-delay:.06s}
+  .main-header.is-open .main-header-links>a:nth-of-type(3){transition-delay:.12s}
+  .main-header.is-open .main-header-links>a:nth-of-type(4){transition-delay:.18s}
+  .main-header .main-header-links #replay{display:inline-flex;margin:.9rem 0 0;opacity:0;transition:opacity .5s ease .25s}
   .main-header.is-open .main-header-links #replay{opacity:1}
 
+  /* menu extras: the page's sections, a Join button and the tagline */
+  .main-header .menu-sections{display:block;width:100%;margin:1.5rem 0 0;padding-top:1.3rem;border-top:1px solid #ffffff1f}
+  .menu-sections p{margin:0 0 .8rem;color:#a99e91;font:700 .66rem/1 Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase}
+  .menu-sections span{display:flex;flex-wrap:wrap;gap:.45rem}
+  .main-header .menu-sections a{padding:.6rem .95rem;border-radius:999px;border:1px solid #ffffff24;background:linear-gradient(180deg,#ffffff12,#ffffff05);box-shadow:inset 0 1px 0 #ffffff1a;color:var(--paper);font:600 .82rem/1 Arial,sans-serif;letter-spacing:.01em}
+  .main-header .menu-sections a:active{border-color:#ff8a3d99;color:var(--accent)}
+  .main-header .menu-join{display:inline-flex;align-items:center;gap:.55rem;margin:1.6rem 0 0;padding:1rem 1.55rem;border:0;border-radius:999px;background:var(--accent);color:#1b0e04;font:800 .9rem/1 Arial,sans-serif;letter-spacing:.02em;box-shadow:0 0 1.8rem #ff8a3d59;cursor:pointer}
+  .main-header .menu-tagline{display:block;margin:1.6rem 0 0;color:#a99e91;font:400 1.05rem/1.2 Georgia,serif;letter-spacing:-.02em}
+  .menu-tagline em{color:var(--accent)}
+  .main-header .main-header-links .menu-only{opacity:0;translate:0 1rem;transition:opacity .5s ease .2s,translate .6s cubic-bezier(.2,.7,.1,1) .2s}
+  .main-header.is-open .main-header-links .menu-only{opacity:1;translate:0 0}
   /* ---- hero: bigger headline, buttons side by side ---- */
   #film .hero-headlines{font-size:clamp(2.6rem,11.2vw,3.6rem);line-height:1;letter-spacing:-.055em}
   #film .destination-copy{font-size:1rem;line-height:1.55;margin-top:1rem}
@@ -1329,7 +1339,7 @@ body:has(.about-dialog[open]){overflow:hidden}
   .enter,.skip,.experience-link,.experience-picker-tile,.scenic-card,.audience-card,.option-card,.community-card,.classic-card,.mobile-dock a,.mobile-dock button,.closing-about,.decor-strip>*{-webkit-tap-highlight-color:transparent;transition:scale .25s cubic-bezier(.2,.7,.1,1)}
   .enter:active,.skip:active,.experience-link:active,.experience-picker-tile:active,.scenic-card:active,.audience-card:active,.option-card:active,.mobile-dock a:active,.mobile-dock button:active,.closing-about:active{scale:.96}
 }
-@media(prefers-reduced-motion:reduce){.main-header .main-header-links,.main-header .main-header-links a,.mobile-dock{transition:none}}
+@media(prefers-reduced-motion:reduce){.main-header .main-header-links,.main-header .main-header-links a,.main-header .main-header-links .menu-only,.mobile-dock{transition:none}}
 @media(max-width:899px){.main-header.is-open{z-index:100}}
 /* leave room for the floating action bar under bottom-anchored controls */
 @media(max-width:899px){
@@ -1505,4 +1515,17 @@ body:has(.workation-detail[open]){overflow:hidden}
   .workation-chips b{font-size:1.02rem}
   .workation-actions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
   .workation-actions .enter,.workation-actions .skip{display:inline-flex;align-items:center;justify-content:center;min-height:3.3rem;padding:.8rem .5rem;font-size:.8rem;white-space:nowrap}
+}
+
+/* =====================================================================
+   PHONES: finishing touches so mobile reads as polished as desktop
+   ===================================================================== */
+@media(max-width:899px){
+  /* hero: the rotating headline sits on the paragraph, so the spare room goes above it, not in between */
+  #film .hero-headlines{align-items:end}
+  /* rows you swipe sideways fade out at the screen edge instead of cutting a card or word in half */
+  .xp-places,.audience-grid{-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+  .decor-strip{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 82%,transparent)}
+  /* getaway: pull the video deck up under the scrapbook strip */
+  #getaway .decor-strip{margin-bottom:0;padding-bottom:1rem}
 }

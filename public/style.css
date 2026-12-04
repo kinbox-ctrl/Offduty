@@ -1153,9 +1153,10 @@ body:has(.package-detail[open]){overflow:hidden}
     min-height:max(33rem,83svh);padding:3rem 0 1.6rem 1.1rem;
   }
   .experience-showcase .experience-stage::before{
-    background:linear-gradient(0deg,#090908f0,#09090865 70%,#09090815);
+    background:linear-gradient(0deg,#090908f2 0,#090908b3 38%,#09090833 68%,#090908a6 100%);
   }
-  .experience-showcase .experience-picker-rail{grid-auto-columns:29%}
+  /* the next card fades out at the screen edge instead of being cut off mid-word */
+  .experience-showcase .experience-picker-rail{grid-auto-columns:29%;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 99%);mask-image:linear-gradient(90deg,#000 80%,transparent 99%)}
   .experience-showcase .experience-picker-tile{aspect-ratio:3/4}
 }
 @media(prefers-reduced-motion:reduce){.experience-picker-progress::before{transition:none}}
