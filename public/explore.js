@@ -412,6 +412,7 @@
     b.type = 'button'; b.role = 'tab'; b.dataset.place = p.id;
     b.innerHTML = '<strong></strong><small></small>';
     b.firstChild.textContent = p.name; b.lastChild.textContent = p.tag;
+    b.style.setProperty('--thumb', `url(/pano/t-${p.scenes[0].id}.jpg)`);   // photo tile on phones
     b.addEventListener('click', () => { if (place !== p || !scene) pick(p); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
     return b;
   }));

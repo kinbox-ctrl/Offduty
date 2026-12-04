@@ -1529,3 +1529,39 @@ body:has(.workation-detail[open]){overflow:hidden}
   /* getaway: pull the video deck up under the scrapbook strip */
   #getaway .decor-strip{margin-bottom:0;padding-bottom:1rem}
 }
+
+/* ============ Step Inside on phones: one screen, edge-to-edge viewer, photo tiles ============ */
+@media(max-width:760px){
+  main#experience .explore{box-sizing:border-box;height:100svh;min-height:0;padding:4.7rem 0 calc(5.3rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+  main#experience .explore .slide-heading{flex:none;margin:0;padding-inline:var(--edge)}
+  main#experience .explore .slide-heading>.eyebrow{margin:0 0 .35rem}
+  main#experience .explore #explore-title{margin:0;font-size:clamp(1.8rem,8.4vw,2.3rem);line-height:1.02}
+  main#experience .explore .slide-heading p:last-child{display:none}
+  main#experience .explore .xp{flex:1;min-height:0;margin-top:.85rem;display:flex;flex-direction:column}
+  main#experience .explore .xp:not(.xp-full) .xp-stage{order:1;flex:1;min-height:0;height:auto;max-height:none;aspect-ratio:auto;border-radius:0;border-inline:0;border-color:#ff8a3d4d;box-shadow:none}
+  main#experience .explore .xp-stage::after{background:linear-gradient(180deg,#000000b3 0,transparent 24%,transparent 66%,#000000d1 100%)}
+  /* place picker: a strip of photo tiles under the viewer, within thumb reach */
+  main#experience .explore .xp-places{order:2;flex:none;gap:.55rem;padding:.7rem var(--edge) .15rem;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);-webkit-mask-image:none;mask-image:none}
+  main#experience .explore .xp-places button{position:relative;isolation:isolate;overflow:hidden;width:6.5rem;height:4.6rem;padding:.5rem .6rem;align-content:end;gap:.05rem;border-radius:.85rem;border:1px solid #ffffff33;background:#111 var(--thumb) center/cover no-repeat;box-shadow:none;scroll-snap-align:start;transform:none}
+  main#experience .explore .xp-places button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#000000eb 6%,#00000059 62%,#0000001a)}
+  main#experience .explore .xp-places strong{font-size:.95rem;line-height:1.1;text-shadow:0 1px 6px #000}
+  main#experience .explore .xp-places small{font-size:.54rem;letter-spacing:.1em;color:#e9dfcd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main#experience .explore .xp-places button[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 1.1rem #ff8a3d73}
+  main#experience .explore .xp-places button[aria-selected="true"] small{color:var(--accent)}
+  main#experience .explore .xp-credit{order:3;flex:none;margin:.4rem var(--edge) 0;font-size:.62rem;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* viewer chrome: title keeps to its side, tools become round icon buttons */
+  main#experience .explore .xp-top{padding:.85rem var(--edge) 0;gap:.6rem}
+  main#experience .explore .xp-title small,main#experience .explore .xp-title strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  main#experience .explore .xp-title strong{font-size:1.5rem}
+  main#experience .explore .xp-tools button{width:2.4rem;height:2.4rem;min-width:0;padding:0;background-color:#0c0c0cc7;background-position:center;background-size:1.15rem;background-repeat:no-repeat}
+  main#experience .explore .xp-tools button span{display:none}
+  main#experience .explore .xp-fullbtn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff8ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E")}
+  main#experience .explore .xp-gyro{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff8ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='5' width='8' height='14' rx='1.5'/%3E%3Cpath d='M3 9a9 9 0 0 0 0 6M21 9a9 9 0 0 1 0 6'/%3E%3C/svg%3E")}
+  main#experience .explore .xp-tools button[aria-pressed="true"]{background-color:var(--accent)}
+  main#experience .explore .xp-hint{white-space:nowrap;font-size:.8rem;padding:.6rem 1rem}
+  main#experience .explore .xp-bottom{padding:.65rem .7rem;gap:.45rem}
+  main#experience .explore .xp-prev,main#experience .explore .xp-next{height:2.2rem;min-width:2.2rem}
+  main#experience .explore .xp-scenes button{width:4.9rem;border-radius:.6rem}
+  main#experience .explore .xp-scenes span{font-size:.62rem;padding:1rem .4rem .3rem}
+  main#experience .explore .xp-card{left:.75rem;right:.75rem;width:auto;bottom:4.9rem}
+}
