@@ -1215,3 +1215,13 @@ body:has(.package-detail[open]){overflow:hidden}
 .weekend-inclusions { display: grid; gap: .6rem; padding-left: 1.25rem; }
 .weekend-note { color: #c1bcb6; font-size: .9rem; }
 .weekend-signoff { color: var(--accent); font-weight: 700; }
+
+/* Join pop-up: the Youform signup sits where the old form was */
+.join-progress[hidden],#join-form[hidden]{display:none}
+.join-embed{border:1px solid #ffffff24;border-radius:1.4rem;overflow:hidden;background:#0b0b0b;box-shadow:0 2rem 4rem #000a}
+.join-embed iframe{display:block;width:100%;height:min(34rem,calc(100svh - 15rem));min-height:24rem;border:0;background:#0b0b0b}
+@media(max-width:760px){
+  .join-heading{margin:2.6rem auto 1rem}
+  .join-heading p{display:none}
+  .join-embed iframe{height:calc(100svh - 12.5rem)}
+}
