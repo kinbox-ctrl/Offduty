@@ -40,6 +40,50 @@
         spots: [[.78, .52, 'Snow peaks', 'Fresh snow on the tops while the valley stays green.'],
                 [.2, .68, 'Village and fields', 'Terraced fields and a scatter of houses on the valley floor.']] },
     ] },
+    { id: 'kasol', name: 'Kasol', tag: 'Parvati Valley', scenes: [
+      { id: 'kasol-valley', title: 'Above the village', w: 3840, h: 1248, arc: 140, start: .55,
+        credit: ['RawatKiran', 'CC BY-SA 4.0', C + 'Panorama_of_Kasol_mountain_view.jpg'],
+        spots: [[.62, .3, 'The rocky top', 'Grass and bare rock where the trees give out.'],
+                [.35, .62, 'Cedar forest', 'Tall, dark conifers cover the slopes around the village.']] },
+    ] },
+    { id: 'mcleod', name: 'McLeod Ganj', tag: 'Dharamshala', scenes: [
+      { id: 'mcleod-temple', title: 'From the temple complex', w: 3840, h: 844, arc: 190, start: .6,
+        credit: ['Adam Jones', 'CC BY-SA 2.0', C + 'Panorama_from_Tsuglagkhang_Complex_-_McLeod_Ganj_-_Himachal_Pradesh_-_India_(26749957226).jpg'],
+        spots: [[.58, .5, 'The far ridge', 'Forest covers the ridge on the other side of the valley.'],
+                [.91, .42, 'Hillside buildings', 'Guesthouses and homes step down the slope.']] },
+      { id: 'mcleod-tipa', title: 'Over the Kangra valley', w: 3782, h: 630, arc: 210, start: .47,
+        credit: ['Dave Kleinschmidt', 'CC BY-SA 2.0', C + 'Panoramic_view_from_the_Tibetan_Institute_of_Performing_Arts,_just_above_Dharamsala.jpg'],
+        spots: [[.47, .52, 'The plains below', 'The valley opens out far below the town.'],
+                [.17, .32, 'Steep slopes', 'The hills rise sharply right behind McLeod Ganj.']] },
+    ] },
+    { id: 'mussoorie', name: 'Mussoorie', tag: 'Above the Doon', scenes: [
+      { id: 'mussoorie-town', title: 'Above the clouds', w: 3494, h: 768, arc: 190, start: .5,
+        credit: ['DDohler', 'CC BY 2.0', C + 'Mussoorie_panorama.jpg'],
+        spots: [[.5, .42, 'Sea of cloud', 'Some mornings the valley below disappears under cloud.'],
+                [.9, .78, 'Hillside town', 'Red and green roofs stacked along the ridge.']] },
+      { id: 'mussoorie-dalai', title: 'Dalai Hills', w: 3840, h: 702, arc: 200, start: .5,
+        credit: ['Navneet Sharma', 'CC BY-SA 4.0', C + 'Dalai_Hills_Panorama.jpg'],
+        spots: [[.5, .62, 'Folded ridges', 'Dry, brown ridges run one behind the other.'],
+                [.75, .5, 'Snow on the horizon', 'On a clear day white peaks show behind the front range.']] },
+    ] },
+    { id: 'rishikesh', name: 'Rishikesh', tag: 'Ganga valley', scenes: [
+      { id: 'rishikesh-city', title: 'The town from the hills', w: 3840, h: 962, arc: 180, start: .42,
+        credit: ['Sunil3jat', 'CC BY-SA 4.0', C + 'View_of_rishikesh_city_from_wild.jpg'],
+        spots: [[.42, .62, 'The town', 'Rishikesh spread across the valley floor, catching the low sun.'],
+                [.14, .62, 'The river', 'The Ganga leaves the hills here and widens out.']] },
+    ] },
+    { id: 'nainital', name: 'Nainital', tag: 'Naini Lake', scenes: [
+      { id: 'nainital-lake', title: 'From the lake', w: 3840, h: 470, arc: 240, start: .5,
+        credit: ['Rishabh Tatiraju', 'CC BY-SA 3.0', C + 'Nainital_Panorama_from_Naini_Lake.jpg'],
+        spots: [[.52, .32, 'Wooded slopes', 'Forest climbs straight up from the water on every side.'],
+                [.56, .78, 'The lakefront', 'Hotels and the promenade line the shore.']] },
+    ] },
+    { id: 'bhimtal', name: 'Bhimtal', tag: 'Lake town', scenes: [
+      { id: 'bhimtal-lake', title: 'Lake and town', w: 3840, h: 1122, arc: 150, start: .4,
+        credit: ['Abhimanyu7793', 'CC BY-SA 4.0', C + 'Bhimtal_Panorama.jpg'],
+        spots: [[.17, .72, 'The lake', 'Bhimtal sits in a bowl of hills at about 1,370 metres.'],
+                [.6, .78, 'The town', 'Houses spread up the slope from the shore.']] },
+    ] },
   ];
 
   const root = document.querySelector('#xp');
