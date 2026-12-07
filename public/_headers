@@ -1,2 +1,10 @@
 /*.mp4
   Cache-Control: public, max-age=86400
+/*.webp
+  Cache-Control: public, max-age=86400
+/*.jpg
+  Cache-Control: public, max-age=86400
+/*.png
+  Cache-Control: public, max-age=86400
+/pano/*
+  Cache-Control: public, max-age=86400

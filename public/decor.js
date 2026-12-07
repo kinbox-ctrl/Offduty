@@ -109,31 +109,43 @@
   document.querySelectorAll('.audience-card').forEach((card, i) => card.dataset.no = '0' + (i + 1));
 })();
 
-// The photo-and-notes strips drift along continuously at a steady pace and loop without a seam;
-// touching one hands control back for a few seconds.
+// The photo-and-notes strips drift along continuously and loop without a seam. The movement is a
+// single transform animation, so the browser keeps it smooth even while photos are still loading.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const SPEED = 38;                                   // pixels per second
   for (const strip of document.querySelectorAll('.decor-strip')) {
     const originals = [...strip.children];
     if (!originals.length) continue;
-    const clones = originals.map(el => strip.appendChild(el.cloneNode(true)));
+    const run = document.createElement('div');
+    run.className = 'decor-run';
+    run.append(...originals);
+    strip.append(run);
     strip.classList.add('is-auto');
-    let seen = false, holdUntil = 0, pos = 0, last = 0, held = false;
-    const hold = () => { holdUntil = performance.now() + 4000; held = true; };
-    for (const type of ['pointerdown', 'touchstart', 'touchmove', 'wheel']) strip.addEventListener(type, hold, { passive: true });
-    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }).observe(strip);
-    const frame = (now) => {
-      requestAnimationFrame(frame);
-      const dt = Math.min(64, now - last); last = now;
-      if (!seen || document.hidden || now < holdUntil) return;
-      const loop = clones[0].offsetLeft - originals[0].offsetLeft;   // width of one full set
-      if (loop <= 0) return;
-      if (held) { pos = strip.scrollLeft; held = false; }           // carry on from where the finger left it
-      pos += SPEED * dt / 1000;
-      if (pos >= loop) pos -= loop;
-      strip.scrollLeft = pos;
+    const fit = () => {
+      run.querySelectorAll('[data-copy]').forEach(el => el.remove());
+      const setWidth = run.scrollWidth;
+      if (!setWidth) return;
+      // enough copies that half the row always covers the strip, in an even number of sets
+      const sets = 2 * Math.max(1, Math.ceil(strip.clientWidth / setWidth));
+      for (let n = 1; n < sets; n++) for (const el of originals) {
+        const copy = el.cloneNode(true); copy.dataset.copy = ''; run.append(copy);
+      }
+      run.style.animationDuration = (setWidth * sets / 2 / SPEED) + 's';
     };
-    requestAnimationFrame(frame);
+    // the page is hidden behind the intro at first, so measure again whenever the strip gets a new size
+    let fitted = -1;
+    const refit = () => { if (strip.clientWidth && strip.clientWidth !== fitted) { fitted = strip.clientWidth; fit(); } };
+    refit();
+    if ('ResizeObserver' in window) new ResizeObserver(refit).observe(strip);
+    const stage = document.querySelector('#experience');
+    if (stage) new MutationObserver(() => requestAnimationFrame(refit)).observe(stage, { attributes: true, attributeFilter: ['hidden'] });
+    addEventListener('resize', refit);
+    addEventListener('load', () => { fitted = -1; refit(); }, { once: true });
+    let timer;
+    const pause = () => { clearTimeout(timer); strip.classList.add('is-held'); };
+    const resume = () => { clearTimeout(timer); timer = setTimeout(() => strip.classList.remove('is-held'), 1200); };
+    strip.addEventListener('pointerdown', pause, { passive: true });
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave']) strip.addEventListener(type, resume, { passive: true });
   }
 })();

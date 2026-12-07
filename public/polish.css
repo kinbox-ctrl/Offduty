@@ -1637,8 +1637,11 @@ body:has(.workation-detail[open]){overflow:hidden}
   main#experience>footer{scroll-snap-align:end}
 }
 /* self-moving strips glide at a steady pace: no snapping, no eased jumps */
-.decor-strip.is-auto{scroll-snap-type:none;scroll-behavior:auto}
-.decor-strip.is-auto>*{scroll-snap-align:none}
+.decor-strip.is-auto{display:block;overflow:hidden;scroll-snap-type:none}
+.decor-run{display:flex;align-items:center;width:max-content;animation:decor-run 48s linear infinite;will-change:transform}
+.decor-run>*{position:relative;flex:none;margin-right:1.4rem}
+.decor-strip.is-held .decor-run{animation-play-state:paused}
+@keyframes decor-run{to{transform:translate3d(-50%,0,0)}}
 
 /* ===== Phones: The Getaway is one page — heading, strip, card and controls share the screen ===== */
 @media(max-width:899px){
