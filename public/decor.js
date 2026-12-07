@@ -75,3 +75,65 @@
   document.fonts?.ready.then(place);
   new MutationObserver(place).observe(document.querySelector('#experience'), { attributes: true, attributeFilter: ['hidden'] });
 })();
+
+// Phone signature layer: crossing ticker tapes, a turning stamp and a ticket stub.
+// Visual only; the styles keep all of it off larger screens.
+(() => {
+  const tape = (cls, words) => {
+    const run = '<span>' + words.map(w => w + ' ✦').join(' ') + '</span>';
+    const d = document.createElement('div');
+    d.className = 'm-tape ' + cls; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<div>' + run + run + '</div>';
+    return d;
+  };
+  const film = document.querySelector('#film'), content = film?.querySelector('.film-content');
+  if (film && content) {
+    content.before(
+      tape('m-tape--dark', ['Take a break', 'Make memories', 'Find your people', 'Go off duty']),
+      tape('m-tape--orange', ['Manali', 'Shimla', 'Kasol', 'Jibhi', 'Bir Billing', 'McLeod Ganj', 'Sissu', 'Mussoorie', 'Nainital', 'Rishikesh']));
+    const stamp = document.createElement('div');
+    stamp.className = 'm-stamp'; stamp.setAttribute('aria-hidden', 'true');
+    stamp.innerHTML = '<svg class="m-stamp-ring" viewBox="0 0 120 120"><defs><path id="m-stamp-arc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="33"/><text><textPath href="#m-stamp-arc" textLength="284">TAKE A BREAK ✦ MAKE MEMORIES ✦ OFF DUTY ✦</textPath></text></svg>' +
+      '<svg class="m-stamp-mark" viewBox="0 0 64 36"><path d="M2 34 22 6l9 13 7-9 24 24z"/><path d="M17 13l5 5 4-3M34 15l4 4 4-2"/></svg>';
+    content.before(stamp);
+  }
+  const contact = document.querySelector('#contact');
+  contact?.prepend(tape('m-tape--orange', ['Your next getaway', 'Starts here', 'Take a break', 'Make memories']));
+  const chips = document.querySelector('.workation-chips');
+  if (chips) {
+    const stub = document.createElement('li');
+    stub.className = 'm-stub'; stub.setAttribute('aria-hidden', 'true');
+    stub.innerHTML = '<small>Workation pass</small><b>Desk → Hills</b><i></i>';
+    chips.prepend(stub);
+  }
+  document.querySelectorAll('.audience-card').forEach((card, i) => card.dataset.no = '0' + (i + 1));
+})();
+
+// The photo-and-notes strips drift along continuously at a steady pace and loop without a seam;
+// touching one hands control back for a few seconds.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const SPEED = 38;                                   // pixels per second
+  for (const strip of document.querySelectorAll('.decor-strip')) {
+    const originals = [...strip.children];
+    if (!originals.length) continue;
+    const clones = originals.map(el => strip.appendChild(el.cloneNode(true)));
+    strip.classList.add('is-auto');
+    let seen = false, holdUntil = 0, pos = 0, last = 0, held = false;
+    const hold = () => { holdUntil = performance.now() + 4000; held = true; };
+    for (const type of ['pointerdown', 'touchstart', 'touchmove', 'wheel']) strip.addEventListener(type, hold, { passive: true });
+    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }).observe(strip);
+    const frame = (now) => {
+      requestAnimationFrame(frame);
+      const dt = Math.min(64, now - last); last = now;
+      if (!seen || document.hidden || now < holdUntil) return;
+      const loop = clones[0].offsetLeft - originals[0].offsetLeft;   // width of one full set
+      if (loop <= 0) return;
+      if (held) { pos = strip.scrollLeft; held = false; }           // carry on from where the finger left it
+      pos += SPEED * dt / 1000;
+      if (pos >= loop) pos -= loop;
+      strip.scrollLeft = pos;
+    };
+    requestAnimationFrame(frame);
+  }
+})();

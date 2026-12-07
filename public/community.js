@@ -1,33 +1,108 @@
 const joinDialog = document.querySelector('#join');
 const joinTriggers = document.querySelectorAll('[data-open-join]');
 let joinTrigger;
+const joinForm = document.querySelector('#join-form');
+const aboutStep = document.querySelector('#join-about');
+const destinationStep = document.querySelector('#join-destination');
+const phone = document.querySelector('#guest-phone');
+const otherDestination = document.querySelector('#other-destination');
+const otherLabel = document.querySelector('#other-label');
+const joinSubmit = document.querySelector('#join-submit');
+const joinStatus = document.querySelector('#join-status');
 const joinTitle = document.querySelector('#join-title');
+const joinSubtitle = document.querySelector('#join-subtitle');
+const joinCount = document.querySelector('#join-count');
+const done = document.querySelector('#join-done');
 
-// The signup itself is the Youform form, shown inside this pop-up.
-const YOUFORM = 'https://app.youform.com/forms/l8swd8k3';
-document.querySelector('.join-progress').hidden = true;
-document.querySelector('#join-form').hidden = true;
-const joinEmbed = document.createElement('div');
-joinEmbed.className = 'join-embed';
-document.querySelector('.join-inner').append(joinEmbed);
-
-function openJoin(event) {
-  joinTrigger = event.currentTarget;
-  // A fresh frame each time, so the form starts from its first question.
-  const frame = document.createElement('iframe');
-  frame.src = YOUFORM;
-  frame.title = 'Join the OFF DUTY community';
-  frame.allow = 'fullscreen';
-  joinEmbed.replaceChildren(frame);
-  joinDialog.showModal();
+function showJoinStep(destination) {
+  aboutStep.hidden = aboutStep.disabled = destination;
+  destinationStep.hidden = destinationStep.disabled = !destination;
+  joinDialog.dataset.step = destination ? '2' : '1';
+  joinCount.textContent = destination ? '2 / 2' : '1 / 2';
+  // fixed markup only (no user input), so the orange italic accent matches the rest of the site
+  joinTitle.innerHTML = destination ? 'Choose your favourite <em>destination</em>' : 'Be a Part of the<br>OFF DUTY <em>Community</em>';
+  joinSubtitle.textContent = destination
+    ? 'Where would you most like to go on your next getaway?'
+    : 'Choose your community and get exclusive updates on upcoming trips & experiences.';
+  joinStatus.textContent = '';
   joinDialog.scrollTop = 0;
   joinTitle.focus({ preventScroll: true });
 }
+
+function openJoin(event) {
+  joinTrigger = event.currentTarget;
+  joinForm.reset();
+  joinCount.parentElement.hidden = false;
+  done.hidden = true;
+  phone.setCustomValidity('');
+  const otherOption = destinationStep.querySelector('[value="Other"]');
+  otherOption.checked = Boolean(joinTrigger.dataset.destination);
+  otherDestination.value = joinTrigger.dataset.destination || '';
+  destinationStep.dispatchEvent(new Event('change'));
+  joinDialog.showModal();
+  showJoinStep(false);
+}
 for (const trigger of joinTriggers) trigger.addEventListener('click', openJoin);
 document.querySelector('#close-join').addEventListener('click', () => joinDialog.close());
+done.addEventListener('click', () => joinDialog.close());
 joinDialog.addEventListener('close', () => {
-  joinEmbed.replaceChildren();
   joinTrigger.focus({ preventScroll: true });
+});
+
+phone.addEventListener('input', () => phone.setCustomValidity(''));
+document.querySelector('#join-back').addEventListener('click', () => showJoinStep(false));
+destinationStep.addEventListener('change', () => {
+  const selected = joinForm.querySelector('[name="destination"]:checked')?.value === 'Other';
+  otherLabel.hidden = otherDestination.hidden = otherDestination.disabled = !selected;
+  otherDestination.required = selected;
+});
+
+joinForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (destinationStep.hidden) {
+    const digits = phone.value.replace(/\D/g, '');
+    if (!/^\+?[\d ().-]+$/.test(phone.value.trim()) || digits.length < 10 || digits.length > 15) {
+      phone.setCustomValidity('Enter a valid phone number, including the country code if needed.');
+      phone.reportValidity();
+      return;
+    }
+    showJoinStep(true);
+    return;
+  }
+
+  const fields = new FormData(joinForm);
+  fields.set('name', document.querySelector('#guest-name').value);
+  fields.set('phone', phone.value);
+  fields.set('community', aboutStep.querySelector('[name="community"]:checked').value);
+  joinSubmit.disabled = true;
+  document.querySelector('#join-back').disabled = true;
+  joinStatus.textContent = 'Submitting…';
+  try {
+    const response = await fetch('/api/community', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(fields)),
+    });
+    if (!response.ok) {
+      const result = await response.json();
+      joinStatus.textContent = result.error || 'Unable to save your signup. Please try again.';
+      return;
+    }
+    destinationStep.hidden = destinationStep.disabled = true;
+    joinForm.reset();
+    joinCount.parentElement.hidden = true;
+    joinTitle.textContent = 'You’re on the list';
+    joinSubtitle.textContent = 'Thanks for joining the OFF DUTY community.';
+    joinStatus.textContent = '';
+    done.hidden = false;
+    joinDialog.scrollTop = 0;
+    if (joinDialog.open) joinTitle.focus({ preventScroll: true });
+  } catch {
+    joinStatus.textContent = 'Unable to save your signup. Please try again.';
+  } finally {
+    joinSubmit.disabled = false;
+    document.querySelector('#join-back').disabled = false;
+  }
 });
 
 

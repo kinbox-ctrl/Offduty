@@ -1565,3 +1565,123 @@ body:has(.workation-detail[open]){overflow:hidden}
   main#experience .explore .xp-scenes span{font-size:.62rem;padding:1rem .4rem .3rem}
   main#experience .explore .xp-card{left:.75rem;right:.75rem;width:auto;bottom:4.9rem}
 }
+
+/* ===== Phone signature layer: tapes, stamp, ticket, poster cards, big wordmark ===== */
+.m-tape,.m-stamp,.workation-chips .m-stub{display:none}
+@keyframes m-tape{to{transform:translateX(-50%)}}
+@keyframes m-turn{to{rotate:360deg}}
+@media(max-width:760px){
+  /* ticker tapes */
+  .m-tape{display:block;position:absolute;left:-14%;width:128%;z-index:0;overflow:hidden;pointer-events:none;padding:.52rem 0;font:800 .7rem/1 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+  .m-tape>div{display:inline-flex;animation:m-tape 28s linear infinite;will-change:transform}
+  .m-tape span{padding-right:.9rem}
+  .m-tape--orange{background:var(--accent);color:#1b0e04;rotate:-5deg;box-shadow:0 .7rem 1.8rem #000a}
+  .m-tape--dark{background:#0e0e0ed9;color:var(--paper);border-block:1px solid #ffffff33;rotate:4deg}
+  .m-tape--dark>div{animation-direction:reverse;animation-duration:36s}
+  main#experience #film{overflow:hidden}
+  #film .m-tape--dark{top:43%}
+  #film .m-tape--orange{top:42%}
+  main#experience #contact{position:relative;overflow-x:clip}
+  #contact .m-tape{top:-1rem;rotate:-3deg;z-index:2}
+
+  /* turning stamp on the hero */
+  .m-stamp{display:grid;place-items:center;position:absolute;right:1.1rem;top:8.6rem;width:6.2rem;height:6.2rem;z-index:0;pointer-events:none;rotate:10deg}
+  .m-stamp svg{grid-area:1/1}
+  .m-stamp-ring{width:100%;height:100%;animation:m-turn 24s linear infinite}
+  .m-stamp-ring circle{fill:#0e0e0e66;stroke:var(--accent);stroke-width:1}
+  .m-stamp-ring circle+circle{fill:none;stroke-dasharray:2 4}
+  .m-stamp-ring text{fill:var(--paper);font:700 9.2px Arial,sans-serif;letter-spacing:.12em}
+  .m-stamp-mark{width:2.5rem;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+
+  /* hero type, a size up */
+  main#experience #film .hero-headlines{font-size:clamp(2.9rem,12.5vw,3.5rem);line-height:.98}
+
+  /* workation: poster behind the heading and a ticket for the facts */
+  main#experience .workation{position:relative}
+  main#experience .workation::before{content:"";position:absolute;inset:0 0 auto;height:26rem;z-index:0;background:linear-gradient(180deg,#0b0b0b99,#0b0b0bd9 55%,#0b0b0b),url("work-hero-poster.webp") center/cover;pointer-events:none}
+  main#experience .workation>*{position:relative;z-index:1}
+  main#experience .workation-chips{position:relative;grid-template-columns:1.25fr repeat(3,minmax(0,1fr));gap:0;margin-top:1.7rem;border-radius:1rem;background:linear-gradient(180deg,#fff8ea,#f1e4cd);color:#1b0e04;box-shadow:0 1.4rem 2.6rem #000b;rotate:-1.5deg;-webkit-mask:radial-gradient(circle .55rem at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle .55rem at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle .55rem at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle .55rem at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+  main#experience .workation-chips li{border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;color:#5c4a38;padding:.85rem .5rem;font-size:.62rem;line-height:1.25;border-left:1px dashed #1b0e0440;align-content:center}
+  main#experience .workation-chips b{color:#1b0e04;font-size:.98rem}
+  main#experience .workation-chips .m-stub{display:grid;gap:.3rem;border-left:0;padding:.85rem .5rem .85rem 1.1rem;background:var(--accent);color:#1b0e04}
+  .m-stub small{font:800 .52rem/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+  .m-stub b{font:italic 400 1rem/1 Georgia,serif!important;letter-spacing:-.02em}
+  .m-stub i{display:block;height:.75rem;margin-top:.15rem;background:repeating-linear-gradient(90deg,#1b0e04 0 2px,#0000 2px 4px,#1b0e04 4px 5px,#0000 5px 8px)}
+
+  /* who we serve: tall poster cards */
+  main#experience .audience-grid{gap:.8rem;grid-auto-columns:74%}
+  main#experience .audience-card{position:relative;height:23rem;border-radius:1.4rem;overflow:hidden;border:1px solid #ff8a3d55;background:#111}
+  main#experience .audience-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;opacity:1}
+  main#experience .audience-card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0000 35%,#0b0b0be6 82%)}
+  main#experience .audience-card::after{content:attr(data-no);position:absolute;top:.7rem;right:1rem;z-index:2;font:italic 400 3.4rem/1 Georgia,serif;color:transparent;-webkit-text-stroke:1px var(--paper)}
+  main#experience .audience-card-copy{position:absolute;inset:auto 0 0;z-index:2;padding:1.2rem 1.2rem 1.3rem;border:0;background:none}
+  main#experience .audience-card h3{font-size:1.75rem}
+  main#experience .audience-card p{font-size:.95rem}
+
+  /* footer: the wordmark as a sign-off */
+  main#experience>footer{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom))}
+  main#experience>footer .wordmark{font-size:16.5vw;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--paper);margin-bottom:.4rem}
+  main#experience>footer .wordmark i{-webkit-text-stroke:0;color:var(--accent)}
+}
+@media(prefers-reduced-motion:reduce){.m-tape>div,.m-stamp-ring{animation:none}}
+
+/* ===== Phones and narrow windows: scrolling lands on a full page, never halfway ===== */
+@media(max-width:899px){
+  html{scroll-snap-type:y mandatory}
+  main#experience>section{scroll-snap-align:start}
+  /* long sections are two pages: the second starts just under the section bar */
+  main#experience .community-arc,main#experience .closing-cards{scroll-snap-align:start;scroll-margin-top:5.4rem}
+  main#experience .community-slide{padding-bottom:max(5.5rem,calc(100svh - 40rem))}
+  main#experience .closing-invitation-copy{min-height:calc(100svh - 9rem);display:flex;flex-direction:column;justify-content:center}
+  main#experience>.audience{min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+  main#experience>footer{scroll-snap-align:end}
+}
+/* self-moving strips glide at a steady pace: no snapping, no eased jumps */
+.decor-strip.is-auto{scroll-snap-type:none;scroll-behavior:auto}
+.decor-strip.is-auto>*{scroll-snap-align:none}
+
+/* ===== Phones: The Getaway is one page — heading, strip, card and controls share the screen ===== */
+@media(max-width:899px){
+  main#experience .getaway{box-sizing:border-box;height:100svh;min-height:34rem;display:flex;flex-direction:column;padding-block:5.4rem calc(5.3rem + env(safe-area-inset-bottom))}
+  #getaway .slide-heading{margin:0;flex:none}
+  #getaway .slide-heading p:last-child{display:none}
+  main#experience #getaway-title{font-size:clamp(2rem,8.6vw,2.7rem);line-height:1}
+  main#experience .getaway .decor-strip{zoom:.6;flex:none;margin:.6rem calc(var(--edge,1.25rem) * -1.67) .4rem;padding:1.5rem calc(var(--edge,1.25rem) * 1.67) 1.7rem}
+  main#experience .getaway .destination-deck{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:0;width:100%}
+  main#experience .getaway .classic-stack{flex:1;min-height:0;--classic-card-width:min(74%,21rem)}
+  main#experience .getaway .classic-stack::before{aspect-ratio:auto;height:100%}
+  main#experience .getaway .classic-card{padding:.7rem}
+  main#experience .getaway .classic-card h3{font-size:1.45rem}
+  main#experience .getaway .classic-card p{font-size:.85rem;line-height:1.35;margin:.3rem 0 0}
+  main#experience .getaway .destination-controls{flex:none;margin-top:.7rem}
+  main#experience .getaway .destination-autoplay{display:none}
+  main#experience .getaway .classic-note{flex:none;margin-top:.45rem;font-size:.72rem}
+}
+/* short phones: a smaller strip leaves the card more room */
+@media(max-width:899px) and (max-height:700px){
+  main#experience .getaway .decor-strip{zoom:.44;margin:.5rem calc(var(--edge,1.25rem) * -2.27) .2rem;padding:1.4rem calc(var(--edge,1.25rem) * 2.27) 1.5rem}
+  main#experience .getaway{padding-top:5rem}
+}
+
+/* ===== Phones: Workations is one page — heading, ticket, buttons and the day reel share the screen ===== */
+@media(max-width:899px){
+  main#experience .workation{box-sizing:border-box;height:100svh;min-height:36rem;padding-block:5.4rem calc(5.3rem + env(safe-area-inset-bottom))}
+  main#experience .workation-hero{display:flex;flex-direction:column;gap:.9rem;height:100%;max-width:none}
+  main#experience .workation-copy{flex:none}
+  main#experience .workation h2{font-size:clamp(2.1rem,9vw,2.9rem)}
+  main#experience .workation h2 em{display:inline}
+  main#experience .workation-lead{margin-top:.6rem;font-size:1.05rem}
+  main#experience .workation-text{display:none}
+  main#experience .workation-chips{margin-top:1rem}
+  main#experience .workation-actions{margin-top:1rem}
+  main#experience .workation-actions .enter,main#experience .workation-actions .skip{min-height:2.9rem}
+  main#experience .workation-reels{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;width:100%;align-self:stretch}
+  main#experience .workation-reels-title,main#experience .workation-controls{display:none}
+  main#experience .workation-reel-track{flex:1;min-height:0;height:auto;width:100%;max-height:calc(56vw * 16 / 9 + 1rem)}
+  main#experience .workation-reel{top:.5rem;bottom:.5rem;width:auto;height:auto;padding:.7rem;border-radius:1rem}
+  main#experience .workation-reel-label{font-size:1rem}
+}
+@media(max-width:899px) and (max-height:700px){
+  main#experience .workation-lead{display:none}
+  main#experience .workation{padding-top:5rem}
+}
