@@ -22,7 +22,7 @@ function showJoinStep(destination) {
   // fixed markup only (no user input), so the orange italic accent matches the rest of the site
   joinTitle.innerHTML = destination ? 'Choose your favourite <em>destination</em>' : 'Be a Part of the<br>OFF DUTY <em>Community</em>';
   joinSubtitle.textContent = destination
-    ? 'Where would you most like to go on your next getaway?'
+    ? 'Where would you most like to go on your next getaway? Pick as many as you like.'
     : 'Choose your community and get exclusive updates on upcoming trips & experiences.';
   joinStatus.textContent = '';
   joinDialog.scrollTop = 0;
@@ -52,7 +52,8 @@ joinDialog.addEventListener('close', () => {
 phone.addEventListener('input', () => phone.setCustomValidity(''));
 document.querySelector('#join-back').addEventListener('click', () => showJoinStep(false));
 destinationStep.addEventListener('change', () => {
-  const selected = joinForm.querySelector('[name="destination"]:checked')?.value === 'Other';
+  const selected = Boolean(joinForm.querySelector('[name="destination"][value="Other"]:checked'));
+  joinStatus.textContent = '';
   otherLabel.hidden = otherDestination.hidden = otherDestination.disabled = !selected;
   otherDestination.required = selected;
 });
@@ -70,6 +71,11 @@ joinForm.addEventListener('submit', async (event) => {
     return;
   }
 
+  const picked = [...joinForm.querySelectorAll('[name="destination"]:checked')].map(input => input.value);
+  if (!picked.length) {
+    joinStatus.textContent = 'Please choose at least one destination.';
+    return;
+  }
   const fields = new FormData(joinForm);
   fields.set('name', document.querySelector('#guest-name').value);
   fields.set('phone', phone.value);
@@ -81,7 +87,7 @@ joinForm.addEventListener('submit', async (event) => {
     const response = await fetch('/api/community', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(fields)),
+      body: JSON.stringify({ ...Object.fromEntries(fields), destination: picked }),
     });
     if (!response.ok) {
       const result = await response.json();

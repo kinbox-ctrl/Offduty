@@ -14,10 +14,12 @@ function readSignup(body) {
   if (name.length < 2 || name.length > 100) return { error: 'Please enter your name.' };
   if (!/^\+?[\d ().-]+$/.test(phone) || digits.length < 10 || digits.length > 15) return { error: 'Enter a valid phone number, including the country code if needed.' };
   if (!COMMUNITIES.includes(b.community)) return { error: 'Please choose a community.' };
-  if (!DESTINATIONS.includes(b.destination)) return { error: 'Please choose a destination.' };
-  if (b.destination === 'Other' && !other) return { error: 'Tell us where you would like to go.' };
-  return { entry: { name, phone, community: b.community, destination: b.destination,
-    otherDestination: b.destination === 'Other' ? other : undefined, createdAt: new Date().toISOString() } };
+  // one destination or several; stored as a single comma-separated line
+  const picked = [...new Set([].concat(b.destination ?? []))];
+  if (!picked.length || !picked.every(d => DESTINATIONS.includes(d))) return { error: 'Please choose a destination.' };
+  if (picked.includes('Other') && !other) return { error: 'Tell us where you would like to go.' };
+  return { entry: { name, phone, community: b.community, destination: picked.join(', '),
+    otherDestination: picked.includes('Other') ? other : undefined, createdAt: new Date().toISOString() } };
 }
 const PARTNER_CATEGORIES = ['Hotels & Resorts', 'Property Owners', 'Creators & Influencers', 'Business & Experience Partners', 'Strategic Partnerships'];
 

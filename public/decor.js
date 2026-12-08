@@ -149,3 +149,14 @@
     for (const type of ['pointerup', 'pointercancel', 'pointerleave']) strip.addEventListener(type, resume, { passive: true });
   }
 })();
+
+// Hero highlights line: repeat the list so the scroll loops without a gap.
+(() => {
+  const run = document.querySelector('.hero-ticker-run'), list = run?.querySelector('ul');
+  if (!list) return;
+  for (let n = 0; n < 5; n++) {
+    const copy = list.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true'); copy.removeAttribute('aria-label');
+    run.append(copy);
+  }
+})();
