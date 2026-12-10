@@ -88,7 +88,7 @@
   };
   const film = document.querySelector('#film'), content = film?.querySelector('.film-content');
   if (film && content) {
-    content.before(
+    content.prepend(
       tape('m-tape--dark', ['Take a break', 'Make memories', 'Find your people', 'Go off duty']),
       tape('m-tape--orange', ['Manali', 'Shimla', 'Kasol', 'Jibhi', 'Bir Billing', 'McLeod Ganj', 'Sissu', 'Mussoorie', 'Nainital', 'Rishikesh']));
     const stamp = document.createElement('div');

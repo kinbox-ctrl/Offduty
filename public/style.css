@@ -89,7 +89,7 @@ body:has(.join-dialog[open]){overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .field-label,.choice-field legend{display:block;margin:.6rem 0 .5rem;padding:0;font-size:.9375rem}
 #join-form .choice-field{margin-top:1rem}
-#join-form input:not([type=radio]){display:block;width:100%;min-height:2.85rem;margin-bottom:.85rem;padding:.65rem 1rem;border:1px solid #ffffff38;border-radius:1.5rem;background:#ffffff0d;color:var(--paper);font:inherit}
+#join-form input:not([type=radio]):not([type=checkbox]){display:block;width:100%;min-height:2.85rem;margin-bottom:.85rem;padding:.65rem 1rem;border:1px solid #ffffff38;border-radius:1.5rem;background:#ffffff0d;color:var(--paper);font:inherit}
 #join-form input::placeholder{color:#c4c1bc}
 .community-options,.destination-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
 .destination-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
@@ -1215,3 +1215,6 @@ body:has(.package-detail[open]){overflow:hidden}
 .weekend-inclusions { display: grid; gap: .6rem; padding-left: 1.25rem; }
 .weekend-note { color: #c1bcb6; font-size: .9rem; }
 .weekend-signoff { color: var(--accent); font-weight: 700; }
+
+/* the hidden tick-box inside each option card stays 1px, so the pop-up never scrolls sideways */
+dialog .option-card input[name]{position:absolute;left:50%;top:50%;width:1px;height:1px;min-width:0;margin:0;padding:0;border:0;opacity:0}
