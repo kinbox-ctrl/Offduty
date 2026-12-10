@@ -1728,3 +1728,6 @@ body:has(.workation-detail[open]){overflow:hidden}
   .main-header.is-open .menu-toggle-lines i:nth-child(2){opacity:0}
 }
 @media(max-width:760px){.m-stamp{top:5.2rem}}
+
+/* Wide desktop: the scrolling strip stays hidden (the scattered photos take its place) */
+@media(min-width:1240px){.decor-strip,.decor-strip.is-auto{display:none}}
