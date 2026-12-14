@@ -1776,3 +1776,10 @@ body:has(.workation-detail[open]){overflow:hidden}
   main#experience .getaway .classic-stack{--classic-card-width:min(86%,24rem)}
   main#experience .getaway .destination-deck{padding-bottom:.4rem}
 }
+
+/* Getaway heading on phones: a little smaller and centred over the centred card (client note) */
+@media(max-width:899px){
+  main#experience .getaway .slide-heading{text-align:center}
+  main#experience .getaway .slide-heading .eyebrow{text-align:center}
+  main#experience #getaway-title{font-size:clamp(1.5rem,7.2vw,1.75rem);line-height:1.08;text-align:center;margin-inline:auto}
+}
