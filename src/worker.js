@@ -1,7 +1,8 @@
 // Cloudflare Worker: serves /public as static assets and handles the sign-up API.
 // Sign-ups are stored in the SIGNUPS KV namespace (key: signup:<time>:<id>);
 // partner enquiries go in the same namespace (key: partnership:<time>:<id>).
-const COMMUNITIES = ['Group Getaways', 'Solo Travellers', 'Couples Getaways', 'Creators & Influencers'];
+const COMMUNITIES = ['Founders & Entrepreneurs', 'Corporate Professionals', 'Content Creators & Influencers', 'Artists & Creatives', 'Doctors & Healthcare Professionals', 'Women Travellers', 'Students', 'Freelancers & Digital Nomads', 'Tech Professionals', 'Fitness & Wellness Enthusiasts', 'Photographers & Filmmakers', 'Others'];
+const TRAVELLING = ['Solo Traveller', 'Group Travellers', 'Couples'];
 const DESTINATIONS = ['Hills', 'Sea', 'Forests & Wildlife', 'Desert', 'Lakes & Rivers', 'Other'];
 
 // Returns { entry } when valid, or { error } with a message the form can show.
@@ -13,12 +14,15 @@ function readSignup(body) {
   const other = String(b.otherDestination || '').trim().slice(0, 100);
   if (name.length < 2 || name.length > 100) return { error: 'Please enter your name.' };
   if (!/^\+?[\d ().-]+$/.test(phone) || digits.length < 10 || digits.length > 15) return { error: 'Enter a valid phone number, including the country code if needed.' };
-  if (!COMMUNITIES.includes(b.community)) return { error: 'Please choose a community.' };
+  // one community or several; stored as a single comma-separated line
+  const communities = [...new Set([].concat(b.community ?? []))];
+  if (!communities.length || !communities.every(c => COMMUNITIES.includes(c))) return { error: 'Please choose a community.' };
+  if (!TRAVELLING.includes(b.travelling)) return { error: 'Please tell us how you are travelling.' };
   // one destination or several; stored as a single comma-separated line
   const picked = [...new Set([].concat(b.destination ?? []))];
   if (!picked.length || !picked.every(d => DESTINATIONS.includes(d))) return { error: 'Please choose a destination.' };
   if (picked.includes('Other') && !other) return { error: 'Tell us where you would like to go.' };
-  return { entry: { name, phone, community: b.community, destination: picked.join(', '),
+  return { entry: { name, phone, community: communities.join(', '), travelling: b.travelling, destination: picked.join(', '),
     otherDestination: picked.includes('Other') ? other : undefined, createdAt: new Date().toISOString() } };
 }
 const PARTNER_CATEGORIES = ['Hotels & Resorts', 'Property Owners', 'Creators & Influencers', 'Business & Experience Partners', 'Strategic Partnerships'];

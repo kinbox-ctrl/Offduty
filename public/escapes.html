@@ -6,9 +6,9 @@
   <meta name="description" content="Explore OFF DUTY weekend getaways and get updates on upcoming departures.">
   <title>All Escapes | OFF DUTY</title>
   <link rel="icon" type="image/png" href="/logo-mark-96.png">
-  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/style.css?v=10">
   <link rel="stylesheet" href="/escapes.css?v=14">
-  <script src="/community.js?v=7" defer></script>
+  <script src="/community.js?v=8" defer></script>
   <script src="/escapes.js?v=3" defer></script>
 </head>
 <body class="escapes-page">
@@ -391,32 +391,53 @@
   <div class="join-inner">
     <button class="close" id="close-join" type="button" aria-label="Close community signup">×</button>
     <div class="join-progress">
-      <span id="join-count">1 / 2</span>
-      <div class="progress-bars" aria-hidden="true"><i></i><i></i></div>
+      <span id="join-count">1 / 3</span>
+      <div class="progress-bars" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
     <header class="join-heading">
       <h2 id="join-title" tabindex="-1">Be a Part of the<br>OFF DUTY Community</h2>
-      <p id="join-subtitle">Choose your community and get exclusive updates on upcoming trips &amp; experiences.</p>
+      <p id="join-subtitle">Tell us about you and get exclusive updates on upcoming trips &amp; experiences.</p>
     </header>
     <form id="join-form">
       <fieldset id="join-about">
-        <legend class="sr-only">Step 1 of 2. Your details</legend>
+        <legend class="sr-only">Step 1 of 3. Your details</legend>
         <label class="field-label" for="guest-name">Name</label>
         <input id="guest-name" name="name" autocomplete="name" maxlength="100" placeholder="Enter your name" required>
         <label class="field-label" for="guest-phone">Mobile number</label>
         <input id="guest-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="Enter your number" required>
-        <label class="field-label" for="guest-community">Community</label>
-        <select id="guest-community" name="community" required>
-          <option value="" selected disabled hidden>Choose your community</option>
-          <option>Group Getaways</option>
-          <option>Solo Travellers</option>
-          <option>Couples Getaways</option>
-          <option value="Creators &amp; Influencers">Creators &amp; Influencers</option>
-        </select>
+        <fieldset class="choice-field chip-field">
+          <legend>How are you travelling?</legend>
+          <div class="chip-options">
+            <label class="chip"><input type="radio" name="travelling" value="Solo Traveller" required><span>Solo Traveller</span></label>
+            <label class="chip"><input type="radio" name="travelling" value="Group Travellers" required><span>Group Travellers</span></label>
+            <label class="chip"><input type="radio" name="travelling" value="Couples" required><span>Couples</span></label>
+          </div>
+        </fieldset>
         <button class="enter next" type="submit">Next</button>
       </fieldset>
+      <fieldset id="join-community" hidden disabled>
+        <legend class="sr-only">Step 2 of 3. Choose your community</legend>
+        <div class="chip-options chip-options--community">
+            <label class="chip"><input type="checkbox" name="community" value="Founders &amp; Entrepreneurs"><span>Founders &amp; Entrepreneurs</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Corporate Professionals"><span>Corporate Professionals</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Content Creators &amp; Influencers"><span>Content Creators &amp; Influencers</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Artists &amp; Creatives"><span>Artists &amp; Creatives</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Doctors &amp; Healthcare Professionals"><span>Doctors &amp; Healthcare Professionals</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Women Travellers"><span>Women Travellers</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Students"><span>Students</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Freelancers &amp; Digital Nomads"><span>Freelancers &amp; Digital Nomads</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Tech Professionals"><span>Tech Professionals</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Fitness &amp; Wellness Enthusiasts"><span>Fitness &amp; Wellness Enthusiasts</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Photographers &amp; Filmmakers"><span>Photographers &amp; Filmmakers</span></label>
+            <label class="chip"><input type="checkbox" name="community" value="Others"><span>Others</span></label>
+        </div>
+        <div class="form-actions">
+          <button class="skip" id="join-back-about" type="button">Back</button>
+          <button class="enter" type="submit">Next</button>
+        </div>
+      </fieldset>
       <fieldset id="join-destination" hidden disabled>
-        <legend class="sr-only">Step 2 of 2. Your destination preference</legend>
+        <legend class="sr-only">Step 3 of 3. Your destination preference</legend>
         <div class="destination-options">
           <label class="option-card"><input type="checkbox" name="destination" value="Hills" aria-label="Hills"><span aria-hidden="true">▲</span><strong>Hills</strong><small>Mountain air and valley views</small></label>
           <label class="option-card"><input type="checkbox" name="destination" value="Sea" aria-label="Sea"><span aria-hidden="true">≋</span><strong>Sea</strong><small>Beaches and coastal escapes</small></label>
