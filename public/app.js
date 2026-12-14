@@ -219,6 +219,56 @@ async function selectExperience(index) {
     }
   }
 
+  // Put a backdrop on screen: the first one for a pick sweeps out from its card, a later one just fades in.
+  const showBackdrop = (element, sweep) => {
+    for (const old of stage.querySelectorAll('.experience-backdrop.previous')) old.remove();
+    const previous = experienceBackdrop;
+    previous.classList.add('previous');
+    stage.insertBefore(element, stage.querySelector('.experience-stage-inner'));
+    experienceBackdrop = element;
+    playBackdrop();
+    if (reducedMotion.matches || !element.animate) {
+      previous.remove();
+      return;
+    }
+    let frames = [{opacity: 0}, {opacity: 1}];
+    let timing = {duration: 700, easing: 'ease'};
+    if (sweep) {
+      const scene = stage.getBoundingClientRect();
+      const tile = tileBounds.left >= railBounds.left && tileBounds.right <= railBounds.right
+        ? tileBounds : button.getBoundingClientRect();
+      const reveal = [
+        tile.top - scene.top, scene.right - tile.right,
+        scene.bottom - tile.bottom, tile.left - scene.left,
+      ].map(value => Math.max(0, value) + 'px').join(' ');
+      experienceCaption.animate([
+        {opacity: 0, transform: 'translateY(18px)'},
+        {opacity: 1, transform: 'translateY(0)'},
+      ], {duration: 760, delay: 220, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.2,1)'});
+      frames = [
+        {clipPath: 'inset(' + reveal + ' round 12px)', opacity: 0},
+        {opacity: 1, offset: .45},
+        {clipPath: 'inset(0)', opacity: 1},
+      ];
+      timing = {duration: 1200, easing: 'cubic-bezier(.33,.0,.15,1)'};
+    }
+    const motion = element.animate(frames, timing);
+    motion.finished.then(() => previous.remove(), () => previous.remove());
+  };
+
+  // The clip can take a while on a slow connection, so the background changes with the text straight away
+  // using this experience's photo; the clip takes over as soon as it has loaded.
+  let photoShown = false;
+  if (image instanceof HTMLVideoElement) {
+    const photo = new Image();
+    photo.className = 'experience-backdrop';
+    photo.alt = '';
+    photo.src = experiences[index].photos[0];
+    try { await photo.decode(); } catch {}
+    if (selection !== experienceSelection) { image.removeAttribute('src'); image.load(); return; }
+    if (photo.naturalWidth && image.readyState < 2) { showBackdrop(photo, true); photoShown = true; }
+  }
+
   try {
     await ready;
   } catch {
@@ -228,33 +278,7 @@ async function selectExperience(index) {
     if (image instanceof HTMLVideoElement) { image.removeAttribute('src'); image.load(); }
     return;
   }
-  for (const old of stage.querySelectorAll('.experience-backdrop.previous')) old.remove();
-  const previous = experienceBackdrop;
-  previous.classList.add('previous');
-  stage.insertBefore(image, stage.querySelector('.experience-stage-inner'));
-  experienceBackdrop = image;
-  playBackdrop();
-  if (reducedMotion.matches || !image.animate) {
-    previous.remove();
-    return;
-  }
-  const scene = stage.getBoundingClientRect();
-  const tile = tileBounds.left >= railBounds.left && tileBounds.right <= railBounds.right
-    ? tileBounds : button.getBoundingClientRect();
-  const reveal = [
-    tile.top - scene.top, scene.right - tile.right,
-    scene.bottom - tile.bottom, tile.left - scene.left,
-  ].map(value => Math.max(0, value) + 'px').join(' ');
-  experienceCaption.animate([
-    {opacity: 0, transform: 'translateY(18px)'},
-    {opacity: 1, transform: 'translateY(0)'},
-  ], {duration: 760, delay: 220, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.2,1)'});
-  const motion = image.animate([
-    {clipPath: 'inset(' + reveal + ' round 12px)', opacity: 0},
-    {opacity: 1, offset: .45},
-    {clipPath: 'inset(0)', opacity: 1},
-  ], {duration: 1200, easing: 'cubic-bezier(.33,.0,.15,1)'});
-  motion.finished.then(() => previous.remove(), () => previous.remove());
+  showBackdrop(image, !photoShown);
 }
 
 function stepExperience(direction) {

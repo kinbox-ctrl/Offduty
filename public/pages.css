@@ -62,7 +62,7 @@
 /* =====================================================================
    ABOUT US
    ===================================================================== */
-.about-hero{min-height:clamp(32rem,calc(100svh - 4.5rem),60rem)}
+.about-hero{min-height:clamp(32rem,calc(calc(var(--svh,1vh) * 100) - 4.5rem),60rem)}
 .about-hero::after{background:linear-gradient(90deg,#0e0e0ecc,#0e0e0e1a 75%),linear-gradient(0deg,#0e0e0e 0%,#0e0e0e99 26%,transparent 66%)}
 .about-hero-copy{max-width:none;padding:3.5rem var(--edge) clamp(3rem,7vw,5rem)}
 .about-hero h1{font-size:clamp(4.2rem,12vw,11rem);line-height:.8;letter-spacing:-.06em}

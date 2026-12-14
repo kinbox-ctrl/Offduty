@@ -79,7 +79,7 @@ joinForm.addEventListener('submit', async (event) => {
   const fields = new FormData(joinForm);
   fields.set('name', document.querySelector('#guest-name').value);
   fields.set('phone', phone.value);
-  fields.set('community', aboutStep.querySelector('[name="community"]:checked').value);
+  fields.set('community', aboutStep.querySelector('[name="community"]').value);
   joinSubmit.disabled = true;
   document.querySelector('#join-back').disabled = true;
   joinStatus.textContent = 'Submitting…';

@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore OFF DUTY weekend getaways and get updates on upcoming departures.">
   <title>All Escapes | OFF DUTY</title>
-  <link rel="icon" href="/logo.webp">
-  <link rel="stylesheet" href="/style.css?v=8">
-  <link rel="stylesheet" href="/escapes.css?v=13">
-  <script src="/community.js?v=6" defer></script>
+  <link rel="icon" type="image/png" href="/logo-mark-96.png">
+  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/escapes.css?v=14">
+  <script src="/community.js?v=7" defer></script>
   <script src="/escapes.js?v=3" defer></script>
 </head>
 <body class="escapes-page">
   <header class="top main-header">
-    <a class="wordmark" href="/#destinations" aria-label="OFF DUTY home">OFF<span>DUTY</span><i>.</i></a>
+    <a class="wordmark" href="/#destinations" aria-label="OFF DUTY home"><img class="brand-mark" src="/logo-mark-96.png" alt="" width="96" height="96">OFF<span>DUTY</span><i>.</i></a>
     <nav class="main-header-links" aria-label="Main navigation">
       <a href="/#destinations">Home</a>
       <a href="/#getaway">The Getaway</a>
@@ -405,15 +405,14 @@
         <input id="guest-name" name="name" autocomplete="name" maxlength="100" placeholder="Enter your name" required>
         <label class="field-label" for="guest-phone">Mobile number</label>
         <input id="guest-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="Enter your number" required>
-        <fieldset class="choice-field">
-          <legend>Choose community</legend>
-          <div class="community-options">
-            <label class="option-card"><input type="radio" name="community" value="Group Getaways" required><span aria-hidden="true">♧</span>Group Getaways</label>
-            <label class="option-card"><input type="radio" name="community" value="Solo Travellers"><span aria-hidden="true">♙</span>Solo Travellers</label>
-            <label class="option-card"><input type="radio" name="community" value="Couples Getaways"><span aria-hidden="true">♡</span>Couples Getaways</label>
-            <label class="option-card"><input type="radio" name="community" value="Creators &amp; Influencers"><span aria-hidden="true">☆</span>Creators &amp; Influencers</label>
-          </div>
-        </fieldset>
+        <label class="field-label" for="guest-community">Community</label>
+        <select id="guest-community" name="community" required>
+          <option value="" selected disabled hidden>Choose your community</option>
+          <option>Group Getaways</option>
+          <option>Solo Travellers</option>
+          <option>Couples Getaways</option>
+          <option value="Creators &amp; Influencers">Creators &amp; Influencers</option>
+        </select>
         <button class="enter next" type="submit">Next</button>
       </fieldset>
       <fieldset id="join-destination" hidden disabled>

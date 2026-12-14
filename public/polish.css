@@ -102,12 +102,12 @@ main.arriving{animation:arrive 1.1s cubic-bezier(.2,.7,.1,1)}
 .xp-places button[aria-selected="true"]{border-color:var(--accent);background:linear-gradient(180deg,#ff8a3d2e,#ff8a3d0d)}
 .xp-places button[aria-selected="true"] small{color:var(--accent)}
 
-.xp-stage{position:relative;overflow:hidden;border-radius:1.25rem;border:1px solid #ff8a3d55;background:#050505;aspect-ratio:16/9;max-height:min(78svh,52rem);width:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 2rem 5rem #0009,0 0 4rem #ff8a3d14;outline:none}
+.xp-stage{position:relative;overflow:hidden;border-radius:1.25rem;border:1px solid #ff8a3d55;background:#050505;aspect-ratio:16/9;max-height:min(calc(var(--svh,1vh) * 78),52rem);width:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 2rem 5rem #0009,0 0 4rem #ff8a3d14;outline:none}
 .xp-stage:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px #ff8a3d55}
 .xp-stage.grabbing{cursor:grabbing}
 .xp-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .xp-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#000000a6 0,transparent 22%,transparent 62%,#000000c9 100%)}
-@media(max-width:760px){.xp-stage{aspect-ratio:auto;height:min(74svh,38rem);border-radius:1rem}}
+@media(max-width:760px){.xp-stage{aspect-ratio:auto;height:min(calc(var(--svh,1vh) * 74),38rem);border-radius:1rem}}
 /* no WebGL: plain sliding photo */
 .xp-nogl .xp-stage{background:var(--xp-fallback) var(--xp-pos,50%) center/auto 100% no-repeat #050505}
 
@@ -173,7 +173,7 @@ main.arriving{animation:arrive 1.1s cubic-bezier(.2,.7,.1,1)}
 
 /* full screen */
 .xp-lock{overflow:hidden}
-.xp-full .xp-stage{position:fixed;inset:0;z-index:50;width:100vw;height:100svh;max-height:none;aspect-ratio:auto;border-radius:0;border:0}
+.xp-full .xp-stage{position:fixed;inset:0;z-index:50;width:100vw;height:calc(var(--svh,1vh) * 100);max-height:none;aspect-ratio:auto;border-radius:0;border:0}
 .xp-stage:fullscreen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;border:0}
 
 @media(prefers-reduced-motion:reduce){.xp-dot i,.xp-hint i::after{animation:none}}
@@ -436,8 +436,8 @@ main footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;heig
 @media(prefers-reduced-motion:reduce){.spark{animation:none}.note{transition:none}}
 .decor-side{inset:0}
 /* hero fills the whole first screen (no dark band under it) */
-#film{min-height:100svh}
-@media(max-width:700px){#film{min-height:100svh}}
+#film{min-height:calc(var(--svh,1vh) * 100)}
+@media(max-width:700px){#film{min-height:calc(var(--svh,1vh) * 100)}}
 .decor-side>*{position:absolute}
 /* stamp and ticket: simpler, reliable edges */
 .stamp{-webkit-mask:none;mask:none;padding:.3rem;background:#f6ecd8;border:.3rem dotted #f6ecd8;background-clip:padding-box;border-radius:.1rem}
@@ -746,29 +746,29 @@ main footer{border-top-color:transparent}
   main#experience .slide{scroll-margin-top:0}
   /* the getaway */
   /* experiences */
-  main#experience .experience-stage,main#experience .experience-stage-inner{min-height:100svh}
+  main#experience .experience-stage,main#experience .experience-stage-inner{min-height:calc(var(--svh,1vh) * 100)}
   /* step inside */
   /* destinations */
-  main#experience .destinations{min-height:100svh;max-width:none;align-content:center}
+  main#experience .destinations{min-height:calc(var(--svh,1vh) * 100);max-width:none;align-content:center}
   main#experience .destinations>*{max-width:88rem}
   /* escapes banner + who we serve share a screen */
   main#experience .escape-banner{scroll-snap-align:start;box-sizing:border-box;height:12rem;padding-block:4.6rem 1.4rem}
-  main#experience>.audience{scroll-snap-align:none;scroll-margin-top:12rem;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 12rem);padding-block:1.6rem}
+  main#experience>.audience{scroll-snap-align:none;scroll-margin-top:12rem;display:flex;flex-direction:column;justify-content:center;min-height:calc(calc(var(--svh,1vh) * 100) - 12rem);padding-block:1.6rem}
   main#experience .audience-heading{margin-bottom:1.4rem}
-  main#experience .audience-card img{aspect-ratio:auto;height:clamp(8rem,calc(100svh - 34rem),24rem)}
+  main#experience .audience-card img{aspect-ratio:auto;height:clamp(8rem,calc(calc(var(--svh,1vh) * 100) - 34rem),24rem)}
   /* community */
-  main#experience .community-slide{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100svh;padding-block:5rem 1.4rem}
+  main#experience .community-slide{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:calc(var(--svh,1vh) * 100);padding-block:5rem 1.4rem}
   main#experience .community-intro{margin:0}
   main#experience .community-slide .community-intro p:not(.eyebrow){margin:.7rem auto .6rem}
-  main#experience .community-arc{width:100%;--community-card-width:clamp(10rem,calc((100svh - 30.5rem)/1.43),21rem)}
-  main#experience .community-track{--community-card-width:clamp(10rem,calc((100svh - 30.5rem)/1.43),21rem)}
+  main#experience .community-arc{width:100%;--community-card-width:clamp(10rem,calc((calc(var(--svh,1vh) * 100) - 30.5rem)/1.43),21rem)}
+  main#experience .community-track{--community-card-width:clamp(10rem,calc((calc(var(--svh,1vh) * 100) - 30.5rem)/1.43),21rem)}
   /* about + contact */
-  main#experience .brand-info{max-width:96rem;margin-inline:auto;min-height:100svh;align-content:center;padding-block:5rem 2rem}
-  main#experience .brand-info-panel{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:54svh;padding:3.4rem}
+  main#experience .brand-info{max-width:96rem;margin-inline:auto;min-height:calc(var(--svh,1vh) * 100);align-content:center;padding-block:5rem 2rem}
+  main#experience .brand-info-panel{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:calc(var(--svh,1vh) * 54);padding:3.4rem}
   main#experience .brand-info-panel h2{font-size:4rem}
   main#experience .brand-info-panel p:not(.eyebrow){font-size:1.15rem;max-width:34rem}
   /* closing invitation + footer share the last screen */
-  main#experience .closing-invitation{min-height:calc(100svh - 6.2rem)}
+  main#experience .closing-invitation{min-height:calc(calc(var(--svh,1vh) * 100) - 6.2rem)}
   main#experience>footer{box-sizing:border-box;min-height:6.2rem}
   /* inner content uses one scalable width instead of fixed pixel caps */
   main#experience .audience-heading h2{font-size:3.4rem;line-height:1.05}
@@ -804,7 +804,7 @@ main footer{border-top-color:transparent}
 #getaway-title{font:400 clamp(2.6rem,6vw,5.4rem)/.94 Georgia,serif;letter-spacing:-.065em}
 #getaway-title em{font-style:italic;font-weight:400;color:var(--accent)}
 @media(min-width:900px) and (min-height:560px){
-  main#experience .getaway{min-height:100svh}
+  main#experience .getaway{min-height:calc(var(--svh,1vh) * 100)}
 }
 
 /* ============ "Find Your Next Escape" is its own page ============ */
@@ -814,7 +814,7 @@ main footer{border-top-color:transparent}
 .escape-banner .eyebrow{margin:0 0 .8rem;color:var(--accent);letter-spacing:.21em;font-size:.75rem;font-weight:700}
 .escape-banner h2 em{font-style:italic;color:var(--accent)}
 @media(min-width:900px) and (min-height:560px){
-  main#experience .escape-banner{height:100svh;flex-direction:column;justify-content:center;align-items:center;gap:2.2rem;text-align:center;padding-block:5rem 3rem;border-block:0;
+  main#experience .escape-banner{height:calc(var(--svh,1vh) * 100);flex-direction:column;justify-content:center;align-items:center;gap:2.2rem;text-align:center;padding-block:5rem 3rem;border-block:0;
     background:linear-gradient(180deg,#0e0e0e 0%,#0e0e0e99 26%,#0e0e0e8c 62%,#0e0e0e 100%),url("pano-manali-valley.webp") center 48%/cover}
   main#experience .escape-banner h2{font-size:6rem;line-height:.95}
   main#experience .escape-banner p:not(.eyebrow){margin:1.1rem auto 0;max-width:36rem;font-size:1.2rem}
@@ -823,8 +823,8 @@ main footer{border-top-color:transparent}
   main#experience .escape-facts strong{font-size:1.9rem}
   main#experience .escape-link{font-size:1rem;padding:1.15rem 2.2rem}
   /* …and so is Who We Serve */
-  main#experience>.audience{scroll-snap-align:start;scroll-margin-top:0;min-height:100svh;padding-block:5rem 1.6rem}
-  main#experience .audience-card img{height:clamp(8rem,calc(100svh - 26rem),30rem)}
+  main#experience>.audience{scroll-snap-align:start;scroll-margin-top:0;min-height:calc(var(--svh,1vh) * 100);padding-block:5rem 1.6rem}
+  main#experience .audience-card img{height:clamp(8rem,calc(calc(var(--svh,1vh) * 100) - 26rem),30rem)}
 }
 
 /* ============ Calmer carousel transitions (destinations and experiences) ============ */
@@ -848,7 +848,7 @@ main footer{border-top-color:transparent}
 
 /* Step Inside fits one screen on desktop: compact heading, viewer takes the rest of the height */
 @media(min-width:900px) and (min-height:560px){
-  main#experience .explore{box-sizing:border-box;height:100svh;min-height:0;padding-block:5.2rem 1rem;display:flex;flex-direction:column;overflow:hidden}
+  main#experience .explore{box-sizing:border-box;height:calc(var(--svh,1vh) * 100);min-height:0;padding-block:5.2rem 1rem;display:flex;flex-direction:column;overflow:hidden}
   main#experience .explore .slide-heading{flex:none;row-gap:.2rem}
   main#experience .explore .slide-heading>.eyebrow{margin-bottom:.5rem}
   main#experience .explore #explore-title{font-size:3.4rem;line-height:1;margin:0;white-space:nowrap}
@@ -1072,7 +1072,7 @@ main footer{border-top-color:transparent}
 .closing-about-copy p{margin:0;max-width:none;font-size:1rem;line-height:1.6;color:#e3d9c8}
 .closing-about-copy .experience-link{margin:0}
 body:has(.about-dialog[open]){overflow:hidden}
-.about-dialog{box-sizing:border-box;width:min(100% - 2rem,58rem);max-width:none;max-height:90svh;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #ffffff24;border-radius:1.2rem;background:#111;color:var(--paper);box-shadow:0 2rem 5rem #000000cc;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+.about-dialog{box-sizing:border-box;width:min(100% - 2rem,58rem);max-width:none;max-height:calc(var(--svh,1vh) * 90);padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #ffffff24;border-radius:1.2rem;background:#111;color:var(--paper);box-shadow:0 2rem 5rem #000000cc;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
 .about-dialog::backdrop{background:#000000bf;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .about-dialog>form{position:sticky;top:0;z-index:3;height:0;margin:0;padding:0;text-align:right;background:none}
 .about-dialog>form .close{position:relative;top:.8rem;right:.8rem;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid #ffffff40;background:#0e0e0ecc;color:#fff;font:400 1.4rem/1 Arial,sans-serif;cursor:pointer}
@@ -1083,7 +1083,7 @@ body:has(.about-dialog[open]){overflow:hidden}
 .about-dialog h3{font-size:clamp(1.7rem,4vw,2.6rem)}
 .about-dialog em{font-style:italic;color:var(--accent)}
 .about-dialog p{margin:.7rem 0 0;max-width:38rem;font-size:1.02rem;line-height:1.6;color:#e3d9c8}
-.about-hero{position:relative;display:grid;align-items:end;min-height:min(22rem,46svh);padding:2rem}
+.about-hero{position:relative;display:grid;align-items:end;min-height:min(22rem,calc(var(--svh,1vh) * 46));padding:2rem}
 .about-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .about-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0e0e0e33 0,#0e0e0e80 55%,#111 100%)}
 .about-hero>div{position:relative;z-index:1}
@@ -1322,10 +1322,10 @@ body:has(.about-dialog[open]){overflow:hidden}
 
   /* ---- cinematic, full-screen photo/video sections ---- */
   main#experience .experiences{padding:0}
-  main#experience .experience-stage{min-height:100svh;border:0;border-radius:0}
-  main#experience .experience-stage-inner{min-height:100svh;align-content:end;padding:5.6rem var(--edge) 2.2rem}
-  main#experience .destinations{min-height:100svh;display:grid;align-content:end;padding-top:5.6rem;padding-bottom:2.4rem}
-  main#experience .closing-invitation{min-height:100svh;padding-top:5.8rem}
+  main#experience .experience-stage{min-height:calc(var(--svh,1vh) * 100);border:0;border-radius:0}
+  main#experience .experience-stage-inner{min-height:calc(var(--svh,1vh) * 100);align-content:end;padding:5.6rem var(--edge) 2.2rem}
+  main#experience .destinations{min-height:calc(var(--svh,1vh) * 100);display:grid;align-content:end;padding-top:5.6rem;padding-bottom:2.4rem}
+  main#experience .closing-invitation{min-height:calc(var(--svh,1vh) * 100);padding-top:5.8rem}
 
   /* ---- floating action bar ---- */
   .mobile-dock{position:fixed;left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:.3rem;padding:.32rem;border-radius:999px;background:linear-gradient(180deg,#ffffff14,#ffffff05),#141414d1;border:1px solid #ffffff2b;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 1rem 2.4rem #000c,inset 0 1px 0 #ffffff26;translate:-50% 160%;opacity:0;transition:translate .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease;white-space:nowrap}
@@ -1424,7 +1424,7 @@ main#experience .workation{position:relative;isolation:isolate;overflow:clip;max
 @media(prefers-reduced-motion:reduce){.workation-reel{transition:none}}
 
 /* ---------- Explore Workations pop-up ---------- */
-.workation-detail{width:min(94vw,64rem);max-height:92svh;padding:0;border-radius:1.6rem;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;
+.workation-detail{width:min(94vw,64rem);max-height:calc(var(--svh,1vh) * 92);padding:0;border-radius:1.6rem;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;
   color:var(--paper);background:linear-gradient(180deg,#ffffff0a,#ffffff03),#111010f7;border:1px solid #ffffff21;box-shadow:inset 0 1px 0 #ffffff1f,0 2.5rem 6rem #000000d0}
 .workation-detail[open]{animation:wd-in .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes wd-in{from{opacity:0;transform:translateY(1.6rem) scale(.98)}}
@@ -1499,7 +1499,7 @@ body:has(.workation-detail[open]){overflow:hidden}
 .workation-closing p{margin:.8rem 0 1.4rem;color:#b9afa3}
 .workation-closing .enter{display:inline-flex;gap:.5rem;box-shadow:0 0 1.6rem #ff8a3d4d}
 @media(max-width:720px){
-  .workation-detail{width:100vw;max-width:100vw;max-height:94svh;margin:auto 0 0;border-radius:1.5rem 1.5rem 0 0;border-bottom:0}
+  .workation-detail{width:100vw;max-width:100vw;max-height:calc(var(--svh,1vh) * 94);margin:auto 0 0;border-radius:1.5rem 1.5rem 0 0;border-bottom:0}
   .workation-detail[open]{animation:wd-up .5s cubic-bezier(.2,.8,.2,1)}
   @keyframes wd-up{from{transform:translateY(100%)}}
   .workation-slider,.workation-collection{grid-template-columns:1fr}
@@ -1532,7 +1532,7 @@ body:has(.workation-detail[open]){overflow:hidden}
 
 /* ============ Step Inside on phones: one screen, edge-to-edge viewer, photo tiles ============ */
 @media(max-width:760px){
-  main#experience .explore{box-sizing:border-box;height:100svh;min-height:0;padding:4.7rem 0 calc(5.3rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+  main#experience .explore{box-sizing:border-box;height:calc(var(--svh,1vh) * 100);min-height:0;padding:4.7rem 0 calc(5.3rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
   main#experience .explore .slide-heading{flex:none;margin:0;padding-inline:var(--edge)}
   main#experience .explore .slide-heading>.eyebrow{margin:0 0 .35rem}
   main#experience .explore #explore-title{margin:0;font-size:clamp(1.8rem,8.4vw,2.3rem);line-height:1.02}
@@ -1631,8 +1631,8 @@ body:has(.workation-detail[open]){overflow:hidden}
   main#experience>section{scroll-snap-align:start}
   /* long sections are two pages: the second starts just under the section bar */
   main#experience .closing-cards{scroll-snap-align:start;scroll-margin-top:5.4rem}
-  main#experience .closing-invitation-copy{min-height:calc(100svh - 9rem);display:flex;flex-direction:column;justify-content:center}
-  main#experience>.audience{min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+  main#experience .closing-invitation-copy{min-height:calc(calc(var(--svh,1vh) * 100) - 9rem);display:flex;flex-direction:column;justify-content:center}
+  main#experience>.audience{min-height:calc(var(--svh,1vh) * 100);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
   main#experience>footer{scroll-snap-align:end}
 }
 /* self-moving strips glide at a steady pace: no snapping, no eased jumps */
@@ -1644,7 +1644,7 @@ body:has(.workation-detail[open]){overflow:hidden}
 
 /* ===== Phones: The Getaway is one page — heading, strip, card and controls share the screen ===== */
 @media(max-width:899px){
-  main#experience .getaway{box-sizing:border-box;height:100svh;min-height:34rem;display:flex;flex-direction:column;padding-block:5.4rem calc(5.3rem + env(safe-area-inset-bottom))}
+  main#experience .getaway{box-sizing:border-box;height:calc(var(--svh,1vh) * 100);min-height:34rem;display:flex;flex-direction:column;padding-block:5.4rem calc(5.3rem + env(safe-area-inset-bottom))}
   #getaway .slide-heading{margin:0;flex:none}
   #getaway .slide-heading p:last-child{display:none}
   main#experience #getaway-title{font-size:clamp(2rem,8.6vw,2.7rem);line-height:1}
@@ -1667,7 +1667,7 @@ body:has(.workation-detail[open]){overflow:hidden}
 
 /* ===== Phones: Workations is one page — heading, ticket, buttons and the day reel share the screen ===== */
 @media(max-width:899px){
-  main#experience .workation{box-sizing:border-box;height:100svh;min-height:36rem;padding-block:5.4rem calc(5.3rem + env(safe-area-inset-bottom))}
+  main#experience .workation{box-sizing:border-box;height:calc(var(--svh,1vh) * 100);min-height:36rem;padding-block:5.4rem calc(5.3rem + env(safe-area-inset-bottom))}
   main#experience .workation-hero{display:flex;flex-direction:column;gap:.9rem;height:100%;max-width:none}
   main#experience .workation-copy{flex:none}
   main#experience .workation h2{font-size:clamp(2.1rem,9vw,2.9rem)}
@@ -1690,13 +1690,13 @@ body:has(.workation-detail[open]){overflow:hidden}
 
 /* ===== Phones: Community is one page, so the card's name is never under the bottom bar ===== */
 @media(max-width:899px){
-  main#experience .community-slide{box-sizing:border-box;height:100svh;min-height:35rem;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding-block:5.4rem calc(5.4rem + env(safe-area-inset-bottom))}
+  main#experience .community-slide{box-sizing:border-box;height:calc(var(--svh,1vh) * 100);min-height:35rem;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding-block:5.4rem calc(5.4rem + env(safe-area-inset-bottom))}
   main#experience .community-intro{flex:none;margin:0}
   main#experience #community-title{font-size:clamp(2rem,8.6vw,2.7rem);line-height:1}
   main#experience .community-slide .community-intro p:not(.eyebrow){margin:.5rem auto 0;font-size:.95rem}
   main#experience .community-slide .decor-strip{zoom:.66;flex:none;margin:.5rem calc(var(--edge,1.25rem) * -1.52) .2rem;padding:1.3rem calc(var(--edge,1.25rem) * 1.52) 1.4rem}
   main#experience .community-arc{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center}
-  main#experience .community-arc,main#experience .community-track{--community-card-width:clamp(8rem,calc((100svh - 33.5rem) / 1.43),16rem)}
+  main#experience .community-arc,main#experience .community-track{--community-card-width:clamp(8rem,calc((calc(var(--svh,1vh) * 100) - 33.5rem) / 1.43),16rem)}
   main#experience .community-arrows{margin:.5rem 0 0}
   main#experience .community-arrows .community-autoplay,main#experience .community-slide>.enter{display:none}
 }
@@ -1748,7 +1748,7 @@ body:has(.workation-detail[open]){overflow:hidden}
   #film .film-content>.m-tape--orange{bottom:calc(100% + 2rem)}
   #film .film-content>.m-tape--dark{bottom:calc(100% + 1.4rem)}
   /* the card never runs under the floating bar on short screens */
-  main#experience .audience-card{height:min(23rem,calc(100svh - 20rem))}
+  main#experience .audience-card{height:min(23rem,calc(calc(var(--svh,1vh) * 100) - 20rem))}
 }
 @media(max-width:760px) and (max-height:720px){.m-stamp{display:none}}
 /* short phones: Destinations tightens up so its buttons sit above the floating bar on one page */
@@ -1758,4 +1758,21 @@ body:has(.workation-detail[open]){overflow:hidden}
   main#experience #destinations .scenic-copy .eyebrow{margin-bottom:.6rem}
   main#experience #destinations .scenic-track{--scenic-width:5.2rem}
   main#experience #destinations .scenic-browser .destination-controls{margin:.45rem 0}
+}
+
+/* ===== 14 Dec client notes ===== */
+#join-form select{min-height:3.15rem;margin-bottom:1.1rem;padding:.7rem 2.8rem .7rem 2.9rem;border-radius:.95rem;border-color:#ffffff2b;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a3d' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.2'/%3E%3Cpath d='M2.5 20c1-3.6 3.5-5.2 6.5-5.2s5.5 1.6 6.5 5.2'/%3E%3Ccircle cx='17' cy='9' r='2.4'/%3E%3Cpath d='M17.5 14.6c2 .4 3.4 1.9 4 4.4'/%3E%3C/svg%3E") no-repeat 1rem 50%/1.15rem,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center/1.1rem;background-color:#0e0e0ecc;font-size:1rem}
+@media(max-width:760px){
+  /* hero: a single orange tape, straight, resting on the highlights line */
+  #film>.m-tape--low{top:auto;bottom:3.45rem;left:0;width:100%;rotate:none;z-index:1;box-shadow:0 -.5rem 1.4rem #0008}
+  main#experience #film .film-content{padding-bottom:6.5rem}
+  /* footer sign-off: filled orange */
+  main#experience>footer .wordmark{color:var(--accent);-webkit-text-stroke:0}
+  main#experience>footer .wordmark i{color:var(--paper)}
+}
+@media(max-width:899px){
+  /* The Getaway: no buttons, counter or footnote; a bigger card that moves on its own (swipe still works) */
+  main#experience .getaway .destination-controls,main#experience .getaway .classic-note{display:none}
+  main#experience .getaway .classic-stack{--classic-card-width:min(86%,24rem)}
+  main#experience .getaway .destination-deck{padding-bottom:.4rem}
 }

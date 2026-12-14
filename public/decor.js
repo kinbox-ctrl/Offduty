@@ -88,9 +88,7 @@
   };
   const film = document.querySelector('#film'), content = film?.querySelector('.film-content');
   if (film && content) {
-    content.prepend(
-      tape('m-tape--dark', ['Take a break', 'Make memories', 'Find your people', 'Go off duty']),
-      tape('m-tape--orange', ['Manali', 'Shimla', 'Kasol', 'Jibhi', 'Bir Billing', 'McLeod Ganj', 'Sissu', 'Mussoorie', 'Nainital', 'Rishikesh']));
+    film.append(tape('m-tape--orange m-tape--low', ['Manali', 'Shimla', 'Kasol', 'Jibhi', 'Bir Billing', 'McLeod Ganj', 'Sissu', 'Mussoorie', 'Nainital', 'Rishikesh']));
     const stamp = document.createElement('div');
     stamp.className = 'm-stamp'; stamp.setAttribute('aria-hidden', 'true');
     stamp.innerHTML = '<svg class="m-stamp-ring" viewBox="0 0 120 120"><defs><path id="m-stamp-arc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="33"/><text><textPath href="#m-stamp-arc" textLength="284">TAKE A BREAK ✦ MAKE MEMORIES ✦ OFF DUTY ✦</textPath></text></svg>' +
