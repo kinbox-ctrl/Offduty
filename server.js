@@ -35,9 +35,8 @@ function readSignup(body) {
   if (!GENDERS.includes(b.gender)) return { error: 'Please select your gender.' };
   if (!OCCUPATIONS.includes(b.occupation)) return { error: 'Please tell us what you do.' };
   const company = String(b.company || '').trim().slice(0, 120);
-  if (company.length < 2) return { error: 'Please enter your university or company name.' };
   const instagram = handle(b.instagram, INSTAGRAM);
-  if (!/^[\w.]{1,30}$/.test(instagram)) return { error: 'Please enter a valid Instagram username.' };
+  if (instagram && !/^[\w.]{1,30}$/.test(instagram)) return { error: 'Please enter a valid Instagram username.' };
   const linkedin = handle(b.linkedin, LINKEDIN);
   if (linkedin && !/^[^\s<>"]{3,100}$/.test(linkedin)) return { error: 'Please enter a valid LinkedIn username.' };
   // one community or several; stored as a single comma-separated line
@@ -49,7 +48,7 @@ function readSignup(body) {
   if (!picked.length || !picked.every(d => DESTINATIONS.includes(d))) return { error: 'Please choose a destination.' };
   if (picked.includes('Other') && !other) return { error: 'Tell us where you would like to go.' };
   if (!BUDGETS.includes(b.budget)) return { error: 'Please choose a budget.' };
-  return { entry: { name, phone, age, gender: b.gender, occupation: b.occupation, company, instagram, linkedin: linkedin || undefined,
+  return { entry: { name, phone, age, gender: b.gender, occupation: b.occupation, company: company || undefined, instagram: instagram || undefined, linkedin: linkedin || undefined,
     community: communities.join(', '), travelling: b.travelling, destination: picked.join(', '),
     otherDestination: picked.includes('Other') ? other : undefined, budget: b.budget, createdAt: new Date().toISOString() } };
 }
