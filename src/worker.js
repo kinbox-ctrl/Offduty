@@ -2,7 +2,14 @@
 // Sign-ups are stored in the SIGNUPS KV namespace (key: signup:<time>:<id>);
 // partner enquiries go in the same namespace (key: partnership:<time>:<id>).
 const COMMUNITIES = ['Founders & Entrepreneurs', 'Corporate Professionals', 'Content Creators & Influencers', 'Artists & Creatives', 'Doctors & Healthcare Professionals', 'Women Travellers', 'Students', 'Freelancers & Digital Nomads', 'Tech Professionals', 'Fitness & Wellness Enthusiasts', 'Photographers & Filmmakers', 'Others'];
-const TRAVELLING = ['Solo Traveller', 'Group Travellers', 'Couples'];
+const TRAVELLING = ['Solo Traveller', 'Group Traveller', 'Couple'];
+const GENDERS = ['Female', 'Male', 'Non-binary', 'Prefer not to say'];
+const OCCUPATIONS = ['Student', 'Working Professional', 'Business Owner', 'Freelancer', 'Creator or Artist', 'Other'];
+const BUDGETS = ['Under ₹10,000', '₹10,000 – ₹14,999', '₹15,000 – ₹19,999', '₹20,000 – ₹29,999', '₹30,000 or more', "I'm flexible"];
+// accepts "@name", "name" or a pasted profile link
+const handle = (value, site) => String(value || '').trim().replace(site, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+const INSTAGRAM = /^(https?:\/\/)?(www\.)?instagram\.com\//i;
+const LINKEDIN = /^(https?:\/\/)?([a-z]+\.)?linkedin\.com\/(in\/)?/i;
 const DESTINATIONS = ['Hills', 'Sea', 'Forests & Wildlife', 'Desert', 'Lakes & Rivers', 'Other'];
 
 // Returns { entry } when valid, or { error } with a message the form can show.
@@ -14,6 +21,16 @@ function readSignup(body) {
   const other = String(b.otherDestination || '').trim().slice(0, 100);
   if (name.length < 2 || name.length > 100) return { error: 'Please enter your name.' };
   if (!/^\+?[\d ().-]+$/.test(phone) || digits.length < 10 || digits.length > 15) return { error: 'Enter a valid phone number, including the country code if needed.' };
+  const age = Number(b.age);
+  if (!Number.isInteger(age) || age < 10 || age > 100) return { error: 'Please enter your age in years.' };
+  if (!GENDERS.includes(b.gender)) return { error: 'Please select your gender.' };
+  if (!OCCUPATIONS.includes(b.occupation)) return { error: 'Please tell us what you do.' };
+  const company = String(b.company || '').trim().slice(0, 120);
+  if (company.length < 2) return { error: 'Please enter your university or company name.' };
+  const instagram = handle(b.instagram, INSTAGRAM);
+  if (!/^[\w.]{1,30}$/.test(instagram)) return { error: 'Please enter a valid Instagram username.' };
+  const linkedin = handle(b.linkedin, LINKEDIN);
+  if (linkedin && !/^[^\s<>"]{3,100}$/.test(linkedin)) return { error: 'Please enter a valid LinkedIn username.' };
   // one community or several; stored as a single comma-separated line
   const communities = [...new Set([].concat(b.community ?? []))];
   if (!communities.length || !communities.every(c => COMMUNITIES.includes(c))) return { error: 'Please choose a community.' };
@@ -22,8 +39,10 @@ function readSignup(body) {
   const picked = [...new Set([].concat(b.destination ?? []))];
   if (!picked.length || !picked.every(d => DESTINATIONS.includes(d))) return { error: 'Please choose a destination.' };
   if (picked.includes('Other') && !other) return { error: 'Tell us where you would like to go.' };
-  return { entry: { name, phone, community: communities.join(', '), travelling: b.travelling, destination: picked.join(', '),
-    otherDestination: picked.includes('Other') ? other : undefined, createdAt: new Date().toISOString() } };
+  if (!BUDGETS.includes(b.budget)) return { error: 'Please choose a budget.' };
+  return { entry: { name, phone, age, gender: b.gender, occupation: b.occupation, company, instagram, linkedin: linkedin || undefined,
+    community: communities.join(', '), travelling: b.travelling, destination: picked.join(', '),
+    otherDestination: picked.includes('Other') ? other : undefined, budget: b.budget, createdAt: new Date().toISOString() } };
 }
 const PARTNER_CATEGORIES = ['Hotels & Resorts', 'Property Owners', 'Creators & Influencers', 'Business & Experience Partners', 'Strategic Partnerships'];
 
