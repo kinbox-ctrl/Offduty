@@ -14,7 +14,7 @@ npm run dev      # auto-restart on changes
 
 ## Cloudflare
 
-The live site runs as a Cloudflare Worker (`src/worker.js` + `wrangler.jsonc`): `public/` is served as static assets and sign-ups go to the `SIGNUPS` KV namespace.
+The live site runs as a Cloudflare Worker (`src/worker.js` + `wrangler.jsonc`): `public/` is served as static assets and sign-ups go to the `SIGNUPS` KV namespace. Each saved form is also emailed to `MAIL_TO` (set in `wrangler.jsonc`).
 
 ```
 npm run cf:dev      # local Worker preview

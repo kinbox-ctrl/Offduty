@@ -62,7 +62,29 @@ function readPartnership(body) {
 }
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
-async function community(request, env) {
+// Emails a copy of a saved form to the team (MAIL_TO). The entry is already in KV,
+// so a mail problem is logged and never shown to the visitor.
+const LABELS = { name: 'Name', phone: 'Mobile', age: 'Age', gender: 'Gender', occupation: 'What they do', company: 'University / company',
+  instagram: 'Instagram', linkedin: 'LinkedIn', community: 'Community', travelling: 'Travelling as', destination: 'Destinations',
+  otherDestination: 'Somewhere else', budget: 'Budget per person', category: 'Category', organisation: 'Organisation', email: 'Email', message: 'Message' };
+async function notify(env, title, entry) {
+  if (!env.EMAIL || !env.MAIL_FROM || !env.MAIL_TO) return;
+  const lines = Object.entries(LABELS).filter(([key]) => entry[key]).map(([key, label]) => `${label}: ${entry[key]}`);
+  const sent = new Date(entry.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+  try {
+    await env.EMAIL.send({
+      to: env.MAIL_TO,
+      from: { email: env.MAIL_FROM, name: 'OFF DUTY website' },
+      ...(entry.email && { replyTo: entry.email }),
+      subject: `${title}: ${entry.name.replace(/\s+/g, ' ')}`,
+      text: `${title}\n\n${lines.join('\n')}\n\nSent from the OFF DUTY website on ${sent} (India time).`,
+    });
+  } catch (err) {
+    console.error('Form email failed', err);
+  }
+}
+
+async function community(request, env, ctx) {
   let body;
   try { body = await request.json(); } catch { body = {}; }
   const { entry, error } = readSignup(body);
@@ -73,10 +95,11 @@ async function community(request, env) {
     console.error(err);
     return json({ ok: false, error: 'Unable to save your signup. Please try again.' }, 500);
   }
+  ctx.waitUntil(notify(env, 'New community sign-up', entry));
   return json({ ok: true });
 }
 
-async function partnership(request, env) {
+async function partnership(request, env, ctx) {
   let body;
   try { body = await request.json(); } catch { body = {}; }
   const { entry, error } = readPartnership(body);
@@ -87,19 +110,20 @@ async function partnership(request, env) {
     console.error(err);
     return json({ ok: false, error: 'Unable to send your enquiry. Please try again.' }, 500);
   }
+  ctx.waitUntil(notify(env, 'New partner enquiry', entry));
   return json({ ok: true });
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/community') {
       if (request.method !== 'POST') return json({ ok: false }, 405);
-      return community(request, env);
+      return community(request, env, ctx);
     }
     if (url.pathname === '/api/partnership') {
       if (request.method !== 'POST') return json({ ok: false }, 405);
-      return partnership(request, env);
+      return partnership(request, env, ctx);
     }
     if (url.pathname === '/api/health') return json({ ok: true });
     return env.ASSETS.fetch(request);
