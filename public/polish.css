@@ -1783,3 +1783,15 @@ body:has(.workation-detail[open]){overflow:hidden}
   main#experience .getaway .slide-heading .eyebrow{text-align:center}
   main#experience #getaway-title{font-size:clamp(1.5rem,7.2vw,1.75rem);line-height:1.08;text-align:center;margin-inline:auto}
 }
+
+/* ---- Intro switch: slide it across, or tap ---- */
+.opening .opening-orbit .enter{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.enter:not(.is-on) .sw-thumb{cursor:grab}
+.opening .opening-orbit .enter.is-sliding,.enter.is-sliding .sw-thumb{cursor:grabbing}
+.opening .opening-orbit .enter.is-sliding .sw-thumb,.opening .opening-orbit .enter.is-sliding:hover .sw-thumb{left:calc(.38rem + var(--slide,0px));animation:none;transition:none}
+.opening .opening-orbit .enter.is-sliding::before{transform:none;clip-path:inset(0 calc(100% - 4.2rem - var(--slide,0px)) 0 0 round 999px);opacity:calc(.25 + var(--part,0)*.75);transition:none}
+.enter.is-sliding .sw-label{opacity:calc(1 - var(--part,0)*1.5)}
+@media(prefers-reduced-motion:no-preference){
+  .enter:not(.is-on):not(:hover) .sw-thumb{animation:sw-nudge 3.6s 1.6s ease-in-out infinite}
+  @keyframes sw-nudge{0%,62%,100%{translate:0}74%{translate:.7rem}84%{translate:0}91%{translate:.3rem}}
+}

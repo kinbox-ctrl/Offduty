@@ -109,7 +109,38 @@
   const swLabel = enterBtn?.querySelector('.sw-label');
   const passing = false;
   const resetSwitch = () => { opening.classList.remove('switched'); enterBtn.classList.remove('is-on'); if (swLabel) swLabel.textContent = 'Let’s go off duty'; };
+  // The switch can be slid across as well as tapped: past 60% it flips, short of that it springs back.
+  let grab = null, slid = false;
+  const endSlide = (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const done = e.type === 'pointerup' && grab.part >= .6;
+    grab = null;
+    enterBtn.classList.remove('is-sliding');
+    enterBtn.style.removeProperty('--slide'); enterBtn.style.removeProperty('--part');
+    if (done) enterBtn.click();
+    setTimeout(() => { slid = false; });   // after the browser's own click for this press
+  };
+  enterBtn?.addEventListener('pointerdown', (e) => {
+    if (grab || e.button || enterBtn.disabled || opening.classList.contains('switched')) return;
+    const thumb = enterBtn.querySelector('.sw-thumb');
+    slid = false;
+    grab = { id: e.pointerId, x: e.clientX, part: 0, room: enterBtn.clientWidth - thumb.offsetWidth - 12 };
+    enterBtn.setPointerCapture(e.pointerId);
+  });
+  enterBtn?.addEventListener('pointermove', (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const moved = e.clientX - grab.x;
+    if (!slid && Math.abs(moved) < 6) return;
+    slid = true;
+    const at = Math.min(grab.room, Math.max(0, moved));
+    grab.part = at / grab.room;
+    enterBtn.classList.add('is-sliding');
+    enterBtn.style.setProperty('--slide', at + 'px'); enterBtn.style.setProperty('--part', grab.part);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) enterBtn?.addEventListener(type, endSlide);
   document.addEventListener('click', (e) => {
+    // a slide that stopped short must not count as a tap
+    if (slid && e.isTrusted && e.target.closest?.('#enter')) { e.stopImmediatePropagation(); e.preventDefault(); return; }
     if (!enterBtn || !e.target.closest?.('#enter') || passing || reduced) return;
     e.stopImmediatePropagation(); e.preventDefault();
     if (opening.classList.contains('switched')) return;
