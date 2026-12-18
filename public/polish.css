@@ -1800,3 +1800,24 @@ body:has(.workation-detail[open]){overflow:hidden}
 .opening .opening-orbit .enter.is-hint:not(.is-on):not(.is-sliding) .sw-thumb{animation:sw-hint .9s cubic-bezier(.3,.8,.3,1)}
 @keyframes sw-hint{0%,100%{translate:0}45%{translate:5.5rem}}
 @media(pointer:coarse){.opening .opening-orbit .enter{letter-spacing:.14em}}
+
+/* touch screens: the thumb moves only with the finger (no hover shift, nudge or hint), and the page never steals the drag */
+.opening .opening-orbit .enter{touch-action:none}
+@media(hover:none),(pointer:coarse){
+  .opening .opening-orbit .enter:not(.is-on):not(.is-sliding) .sw-thumb,.opening .opening-orbit .enter:not(.is-on):not(.is-sliding):hover .sw-thumb{left:.38rem;animation:none}
+}
+
+/* Phones, Getaway cards: the caption shows for a moment, then fades so the video is clear */
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  main#experience .getaway .classic-card[data-position="front"]>div{animation:cap-away .6s 1.8s ease forwards}
+  main#experience .getaway .classic-card[data-position="front"]::after{animation:cap-shade .6s 1.8s ease forwards}
+  @keyframes cap-away{to{opacity:0;transform:translateY(.6rem)}}
+  @keyframes cap-shade{to{opacity:.25}}
+}
+
+/* Phones: the orange place-name strip is slimmer, and iPhones must not enlarge its text */
+.m-tape{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:760px){
+  #film>.m-tape--low{padding:.34rem 0;font-size:.58rem;letter-spacing:.16em;box-shadow:0 -.3rem 1rem #0006}
+  #film>.m-tape--low span{padding-right:.7rem}
+}

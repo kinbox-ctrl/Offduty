@@ -112,11 +112,11 @@
   const idleLabel = matchMedia('(pointer: coarse)').matches ? 'Slide to go off duty' : 'Let’s go off duty';
   if (swLabel) swLabel.textContent = idleLabel;
   const resetSwitch = () => { opening.classList.remove('switched'); enterBtn.classList.remove('is-on'); if (swLabel) swLabel.textContent = idleLabel; };
-  // The switch can be slid across as well as tapped: past 60% it flips, short of that it springs back.
+  // The switch can be slid across: the thumb stays under the finger, flips only at the far end, and springs back otherwise.
   let grab = null, slid = false, touchTap = false, fromSlide = false;
   const endSlide = (e) => {
     if (!grab || e.pointerId !== grab.id) return;
-    const done = e.type === 'pointerup' && grab.part >= .6;
+    const done = e.type === 'pointerup' && grab.part >= .92;
     grab = null;
     enterBtn.classList.remove('is-sliding');
     enterBtn.style.removeProperty('--slide'); enterBtn.style.removeProperty('--part');
@@ -133,9 +133,12 @@
   });
   enterBtn?.addEventListener('pointermove', (e) => {
     if (!grab || e.pointerId !== grab.id) return;
-    const moved = e.clientX - grab.x;
-    if (!slid && Math.abs(moved) < 6) return;
-    slid = true;
+    let moved = e.clientX - grab.x;
+    if (!slid) {
+      if (Math.abs(moved) < 6) return;
+      slid = true;
+      grab.x = e.clientX; moved = 0;   // start from where the finger is now, so the thumb never jumps
+    }
     const at = Math.min(grab.room, Math.max(0, moved));
     grab.part = at / grab.room;
     enterBtn.classList.add('is-sliding');
@@ -146,9 +149,6 @@
     // a slide that stopped short must not count as a tap
     if (!fromSlide && (slid || touchTap) && e.target.closest?.('#enter')) {
       e.stopImmediatePropagation(); e.preventDefault();
-      if (touchTap && !slid && !enterBtn.classList.contains('is-on')) {   // tapped: show the slide
-        enterBtn.classList.remove('is-hint'); void enterBtn.offsetWidth; enterBtn.classList.add('is-hint');
-      }
       touchTap = false;
       return;
     }

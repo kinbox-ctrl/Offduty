@@ -110,7 +110,8 @@ phone.addEventListener('input', () => {
   if (/^\+91/.test(phone.value)) phone.value = phone.value.replace(/^\+91[\s-]*/, '');
   countryCode.hidden = phone.value.trim().startsWith('+');
 });
-for (const input of [age, instagram]) input.addEventListener('input', () => input.setCustomValidity(''));
+const socials = [instagram, document.querySelector('#guest-linkedin'), document.querySelector('#guest-facebook')];
+for (const input of [age, ...socials]) input.addEventListener('input', () => { input.setCustomValidity(''); instagram.setCustomValidity(''); });
 
 function checkStep() {
   if (joinStep === 1) {
@@ -122,7 +123,8 @@ function checkStep() {
   }
   if (joinStep === 2) {
     const name = instagram.value.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
-    instagram.setCustomValidity(!instagram.value.trim() || /^[\w.]{1,30}$/.test(name) ? '' : 'Enter your Instagram username, for example offduty.trips');
+    instagram.setCustomValidity(!socials.some(input => input.value.trim()) ? 'Add at least one: Instagram, LinkedIn or Facebook.'
+      : !instagram.value.trim() || /^[\w.]{1,30}$/.test(name) ? '' : 'Enter your Instagram username, for example offduty.trips');
   }
   if (joinStep < 3) {
     const wrong = [...joinSteps[joinStep - 1].elements].find(field => field.willValidate && !field.validity.valid);
@@ -161,6 +163,7 @@ joinForm.addEventListener('submit', async (event) => {
     company: value('#guest-company'),
     instagram: value('#guest-instagram'),
     linkedin: value('#guest-linkedin'),
+    facebook: value('#guest-facebook'),
     community: ticked('community').map(input => input.value),
     destination: ticked('destination').map(input => input.value),
     otherDestination: otherDestination.hidden ? '' : otherDestination.value.trim(),

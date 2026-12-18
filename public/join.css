@@ -100,3 +100,6 @@
   .jn::before{background-image:linear-gradient(180deg,#1a0d1866 0,#12121226 35%,#121212a6 72%,#121212),linear-gradient(#ff6a1e40,#ff6a1e40),url("/hero-5.webp")}
   .jn-sheet{width:28rem;height:fit-content;max-height:86%;margin:auto;padding-bottom:1.5rem;border-radius:1.5rem}
 }
+
+/* one of the three social profiles is required */
+.jn .jn-group{margin:1.15rem 0 .15rem;font:700 .78rem/1.35 Arial,sans-serif;letter-spacing:.04em;color:#ff8a3d}
