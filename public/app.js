@@ -126,7 +126,10 @@ let experienceSelection = 0;
 // its photo only appears on the small card. Reduced motion (or a missing clip) keeps the photo.
 // Phones get the 720p file, larger screens 1080p; a clip only loads once that experience is shown.
 const smallScreen = matchMedia('(max-width: 760px)');
-const clipSource = clip => clip + (smallScreen.matches ? '' : '-hd') + '.mp4';   // phones 720p, larger screens 1080p
+// Sharp, large screens (1440p and up, not on data saver) get the 4K file for the clips that have one.
+const uhdScreen = Math.max(screen.width, screen.height) * devicePixelRatio >= 2560 && !navigator.connection?.saveData;
+const uhdClips = new Set(['exp-adventure', 'exp-music', 'film-mountain']);
+const clipSource = clip => clip + (smallScreen.matches ? '' : uhdScreen && uhdClips.has(clip) ? '-4k' : '-hd') + '.mp4';   // phones 720p, larger screens 1080p, big sharp screens 4K
 let filmVisible = false;
 function makeBackdrop(index, preload = 'auto') {
   const {clip, photos} = experiences[index];
@@ -368,7 +371,7 @@ let heroIndex = 0;
 let heroTimer;
 let filmInView = false;
 
-const heroSource = slide => slide.dataset.clip + (heroSmall.matches ? '-m' : '') + '.mp4';
+const heroSource = slide => slide.dataset.clip + (heroSmall.matches ? '-m' : uhdScreen && uhdClips.has(slide.dataset.clip) ? '-4k' : '') + '.mp4';
 function primeSlide(slide) {
   if (!slide.getAttribute('src')) { slide.src = heroSource(slide); slide.preload = 'auto'; slide.load(); }
 }

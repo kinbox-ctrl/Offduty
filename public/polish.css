@@ -1851,3 +1851,9 @@ body:has(.workation-detail[open]){overflow:hidden}
   .od-pin{transition:scale .35s cubic-bezier(.2,.8,.2,1) .15s;box-shadow:0 .2rem .5rem #00000080}
   .od-pile.is-welcome .od-snap{rotate:calc(var(--r) * 3)}
 }
+
+/* Phones: the intro photos hold still (the slow zoom shimmered on phone screens); they still cross-fade */
+@media(max-width:760px),(pointer:coarse){
+  .opening-slides img{animation:none;transform:none}
+  .opening-slides picture{transform:translateZ(0)}
+}
