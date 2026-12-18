@@ -1821,3 +1821,33 @@ body:has(.workation-detail[open]){overflow:hidden}
   #film>.m-tape--low{padding:.34rem 0;font-size:.58rem;letter-spacing:.16em;box-shadow:0 -.3rem 1rem #0006}
   #film>.m-tape--low span{padding-right:.7rem}
 }
+
+/* ===== Workation: wording matched to the reference site ===== */
+.workation-reel[data-slot="-3"]{--shift:0%;--scale:.5;opacity:0}
+.workation-reel>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.workation-reel-description{max-width:26rem;min-height:2.9em;margin:.7rem auto 0;text-align:center;color:#cfc4b3;font-size:.92rem;line-height:1.45}
+.workation-list ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:0;padding:0;list-style:none}
+.workation-list li{padding:.9rem 1rem;border:1px solid #ffffff17;border-radius:1rem;background:#ffffff06;color:#c4bab0;line-height:1.5;font-size:.95rem}
+.workation-list li strong{display:block;margin-bottom:.2rem;color:var(--paper);font:400 1.12rem/1.2 Georgia,serif;letter-spacing:-.02em}
+.workation-list .wl-lead{margin:-.6rem 0 1.1rem;color:#c4bab0}
+.workation-list .wl-note{margin:1rem 0 0;color:#a99e91;font-size:.82rem;line-height:1.5}
+.workation-itinerary li strong{color:var(--paper);font-weight:700}
+.workation-closing .wc-sign{margin:-.4rem 0 1.5rem;color:#cfc4b3}
+.workation-closing .wc-sign strong{display:block;margin-bottom:.3rem;color:var(--accent);font:700 .68rem/1 Arial,sans-serif;letter-spacing:.2em}
+@media(max-width:760px){.workation-reel-description{font-size:.82rem;min-height:2.8em;margin-top:.45rem}}
+
+/* Phones: the snapshot showcase after the switch, kept smooth.
+   No blurred backdrop, no per-photo filters, no bounce: only movement and fades, which phones draw without stutter. */
+@media(max-width:760px){
+  .od-pile .od-bg img,.od-pile.is-welcome .od-bg img{filter:none;scale:1;transition:opacity .6s ease}
+  .od-pile .od-bg::after{background:#080808;opacity:.88;transition:opacity 1.1s ease}
+  .od-pile.is-welcome .od-bg::after{background:#080808;opacity:.62}
+  .od-snap{scale:1.3;rotate:calc(var(--r) * 2);box-shadow:0 .7rem 1.3rem #000000b3;will-change:transform,opacity;backface-visibility:hidden;
+    transition:opacity .25s ease,scale .5s cubic-bezier(.2,.8,.2,1),rotate .5s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.5,0,.2,1)}
+  .od-snap.is-on{filter:none}
+  .od-snap::after{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s ease}
+  .od-snap.is-on:not(.is-new)::after{opacity:.3}
+  .od-snap.is-new{box-shadow:0 .7rem 1.3rem #000000b3,0 0 0 2px #ff8a3d}
+  .od-pin{transition:scale .35s cubic-bezier(.2,.8,.2,1) .15s;box-shadow:0 .2rem .5rem #00000080}
+  .od-pile.is-welcome .od-snap{rotate:calc(var(--r) * 3)}
+}

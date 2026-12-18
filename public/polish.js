@@ -176,7 +176,7 @@
   const STEP = 700, WELCOME = 2400;
   // warm the photos up while the visitor is still reading the intro
   if (!reduced) addEventListener('load', () => setTimeout(() => {
-    for (const src of [...SHOW.map((s) => s[0]), WELCOME_BG]) new Image().src = src;
+    for (const src of [...SHOW.map((s) => s[0]), WELCOME_BG]) { const im = new Image(); im.src = src; im.decode?.().catch(() => {}); }   // decoded ahead, so no photo stutters in
   }, 600));
 
   const HOLD = 800;

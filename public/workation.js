@@ -9,10 +9,11 @@
     if (attempt) attempt.catch(() => {});
   };
 
-  /* ---------- reel carousel: six moments of the day, one in focus ---------- */
+  /* ---------- reel carousel: seven highlights, one in focus ---------- */
   const track = workation.querySelector('.workation-reel-track');
   const reels = [...track.children];
   const count = workation.querySelector('.workation-reel-count');
+  const blurb = workation.querySelector('.workation-reel-description');
   const detail = workation.querySelector('.workation-detail');
   const SHOT = 6000;
   let active = 0, visible = false, hovering = false, timer, touch;
@@ -22,6 +23,7 @@
     const running = visible && !detail.open && !document.hidden;
     reels.forEach((reel, i) => {
       const video = reel.querySelector('video');
+      if (!video) return;   // a reel can be a still photo
       if (i === active && running && !calm.matches) play(video);
       else video.pause();
     });
@@ -45,8 +47,9 @@
     });
     // the next reel starts downloading early so the swap is instant
     const next = reels[(active + 1) % reels.length].querySelector('video');
-    if (!next.getAttribute('src')) { next.src = next.dataset.src; next.preload = 'auto'; }
+    if (next && !next.getAttribute('src')) { next.src = next.dataset.src; next.preload = 'auto'; }
     count.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(reels.length).padStart(2, '0');
+    blurb.textContent = reels[active].dataset.description;
     sync();
   }
 
