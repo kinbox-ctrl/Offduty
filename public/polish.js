@@ -108,22 +108,26 @@
   const enterBtn = document.querySelector('#enter');
   const swLabel = enterBtn?.querySelector('.sw-label');
   const passing = false;
-  const resetSwitch = () => { opening.classList.remove('switched'); enterBtn.classList.remove('is-on'); if (swLabel) swLabel.textContent = 'Let’s go off duty'; };
+  // on touch screens the switch has to be slid; a tap only shows which way it goes
+  const idleLabel = matchMedia('(pointer: coarse)').matches ? 'Slide to go off duty' : 'Let’s go off duty';
+  if (swLabel) swLabel.textContent = idleLabel;
+  const resetSwitch = () => { opening.classList.remove('switched'); enterBtn.classList.remove('is-on'); if (swLabel) swLabel.textContent = idleLabel; };
   // The switch can be slid across as well as tapped: past 60% it flips, short of that it springs back.
-  let grab = null, slid = false;
+  let grab = null, slid = false, touchTap = false, fromSlide = false;
   const endSlide = (e) => {
     if (!grab || e.pointerId !== grab.id) return;
     const done = e.type === 'pointerup' && grab.part >= .6;
     grab = null;
     enterBtn.classList.remove('is-sliding');
     enterBtn.style.removeProperty('--slide'); enterBtn.style.removeProperty('--part');
-    if (done) enterBtn.click();
+    if (done) { fromSlide = true; enterBtn.click(); fromSlide = false; }
+    setTimeout(() => { touchTap = false; }, 700);
     setTimeout(() => { slid = false; });   // after the browser's own click for this press
   };
   enterBtn?.addEventListener('pointerdown', (e) => {
     if (grab || e.button || enterBtn.disabled || opening.classList.contains('switched')) return;
     const thumb = enterBtn.querySelector('.sw-thumb');
-    slid = false;
+    slid = false; touchTap = e.pointerType !== 'mouse';
     grab = { id: e.pointerId, x: e.clientX, part: 0, room: enterBtn.clientWidth - thumb.offsetWidth - 12 };
     enterBtn.setPointerCapture(e.pointerId);
   });
@@ -140,7 +144,14 @@
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) enterBtn?.addEventListener(type, endSlide);
   document.addEventListener('click', (e) => {
     // a slide that stopped short must not count as a tap
-    if (slid && e.isTrusted && e.target.closest?.('#enter')) { e.stopImmediatePropagation(); e.preventDefault(); return; }
+    if (!fromSlide && (slid || touchTap) && e.target.closest?.('#enter')) {
+      e.stopImmediatePropagation(); e.preventDefault();
+      if (touchTap && !slid && !enterBtn.classList.contains('is-on')) {   // tapped: show the slide
+        enterBtn.classList.remove('is-hint'); void enterBtn.offsetWidth; enterBtn.classList.add('is-hint');
+      }
+      touchTap = false;
+      return;
+    }
     if (!enterBtn || !e.target.closest?.('#enter') || passing || reduced) return;
     e.stopImmediatePropagation(); e.preventDefault();
     if (opening.classList.contains('switched')) return;

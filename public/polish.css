@@ -1795,3 +1795,8 @@ body:has(.workation-detail[open]){overflow:hidden}
   .enter:not(.is-on):not(:hover) .sw-thumb{animation:sw-nudge 3.6s 1.6s ease-in-out infinite}
   @keyframes sw-nudge{0%,62%,100%{translate:0}74%{translate:.7rem}84%{translate:0}91%{translate:.3rem}}
 }
+
+/* tapped on a touch screen: the thumb runs out and back to show it slides */
+.opening .opening-orbit .enter.is-hint:not(.is-on):not(.is-sliding) .sw-thumb{animation:sw-hint .9s cubic-bezier(.3,.8,.3,1)}
+@keyframes sw-hint{0%,100%{translate:0}45%{translate:5.5rem}}
+@media(pointer:coarse){.opening .opening-orbit .enter{letter-spacing:.14em}}
