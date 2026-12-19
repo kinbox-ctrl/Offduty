@@ -15,5 +15,11 @@
   // Every saved form is also emailed to MAIL_TO (must be a verified destination address in this account).
   "send_email": [{ "name": "EMAIL", "destination_address": "contact@gooffduty.in", "allowed_sender_addresses": ["offduty@confidous.co.in"] }],
   "vars": { "MAIL_TO": "contact@gooffduty.in", "MAIL_FROM": "offduty@confidous.co.in" },
+  // The site's own address. The workers.dev address keeps working too.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "gooffduty.in", "custom_domain": true },
+    { "pattern": "www.gooffduty.in", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }
