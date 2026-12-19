@@ -108,8 +108,8 @@
   const enterBtn = document.querySelector('#enter');
   const swLabel = enterBtn?.querySelector('.sw-label');
   const passing = false;
-  // on touch screens the switch has to be slid; a tap only shows which way it goes
-  const idleLabel = matchMedia('(pointer: coarse)').matches ? 'Slide to go off duty' : 'Let’s go off duty';
+  // the switch has to be slid; a tap or click only shows which way it goes
+  const idleLabel = 'Slide to go off duty';
   if (swLabel) swLabel.textContent = idleLabel;
   const resetSwitch = () => { opening.classList.remove('switched'); enterBtn.classList.remove('is-on'); if (swLabel) swLabel.textContent = idleLabel; };
   // The switch can be slid across: the thumb stays under the finger, flips only at the far end, and springs back otherwise.
@@ -127,7 +127,7 @@
   enterBtn?.addEventListener('pointerdown', (e) => {
     if (grab || e.button || enterBtn.disabled || opening.classList.contains('switched')) return;
     const thumb = enterBtn.querySelector('.sw-thumb');
-    slid = false; touchTap = e.pointerType !== 'mouse';
+    slid = false; touchTap = true;   // every press, mouse included: only a slide (or the keyboard) flips it
     grab = { id: e.pointerId, x: e.clientX, part: 0, room: enterBtn.clientWidth - thumb.offsetWidth - 12 };
     enterBtn.setPointerCapture(e.pointerId);
   });

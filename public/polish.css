@@ -1857,3 +1857,6 @@ body:has(.workation-detail[open]){overflow:hidden}
   .opening-slides img{animation:none;transform:none}
   .opening-slides picture{transform:translateZ(0)}
 }
+
+/* slide-only everywhere: the longer "Slide to go off duty" label */
+.opening .opening-orbit .enter{letter-spacing:.14em}
