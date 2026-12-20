@@ -145,3 +145,7 @@
 
 /* The title takes focus when a stage opens (for screen readers); it must not draw a box */
 #join-title:focus,#join-title:focus-visible{outline:none}
+
+/* The site logo in place of the text name */
+.jn img.jn-brand{display:block;align-self:flex-start;width:auto;height:3.4rem;margin:-.3rem 0 0 -.2rem;filter:drop-shadow(0 2px 10px #000a)}
+@media(max-height:800px){.jn img.jn-brand{height:3rem}}
