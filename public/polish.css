@@ -1807,8 +1807,8 @@ body:has(.workation-detail[open]){overflow:hidden}
   .opening .opening-orbit .enter:not(.is-on):not(.is-sliding) .sw-thumb,.opening .opening-orbit .enter:not(.is-on):not(.is-sliding):hover .sw-thumb{left:.38rem;animation:none}
 }
 
-/* Phones, Getaway cards: the caption shows in full for a moment, then tucks into a small title tag in the corner so the video is clear */
-@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+/* Getaway cards, every screen size: the caption shows in full for a moment, then tucks into a small title tag in the corner so the video is clear */
+@media(prefers-reduced-motion:no-preference){
   main#experience .getaway .classic-card[data-position="front"]>div{max-width:100%;animation:cap-tuck .7s 1.8s cubic-bezier(.3,.7,.2,1) forwards}
   main#experience .getaway .classic-card[data-position="front"]>div h3{animation:cap-title .7s 1.8s cubic-bezier(.3,.7,.2,1) forwards}
   main#experience .getaway .classic-card[data-position="front"]>div p{max-height:4.5rem;overflow:hidden;animation:cap-line .5s 1.8s ease forwards}
@@ -1886,3 +1886,12 @@ main#experience .workation>dialog{position:fixed;z-index:auto}
 /* Intro tagline in brush lettering (the heading keeps the site serif) */
 .opening .intro-copy .tagline,.opening .intro-copy .tagline em{font-family:"Kaushan Script","Segoe Script",cursive;font-style:normal;font-weight:400;letter-spacing:0}
 .opening .intro-copy .tagline{line-height:1.3}
+
+/* Larger screens: cards change sooner there, so the caption tucks away sooner and the tag is a little bigger */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+  main#experience .getaway .classic-card[data-position="front"]>div,main#experience .getaway .classic-card[data-position="front"]>div h3,main#experience .getaway .classic-card[data-position="front"]>div p,main#experience .getaway .classic-card[data-position="front"]::after{animation-delay:1.1s}
+  main#experience .getaway .classic-card[data-position="front"]>div h3{animation-name:cap-title-wide}
+  main#experience .getaway .classic-card[data-position="front"]>div{animation-name:cap-tuck-wide}
+  @keyframes cap-title-wide{to{font-size:1.15rem}}
+  @keyframes cap-tuck-wide{to{max-width:62%;padding:.5rem .9rem .55rem;border-radius:.5rem}}
+}
