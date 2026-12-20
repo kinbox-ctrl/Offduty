@@ -142,3 +142,6 @@
 .join-page{margin:0;min-height:100vh;background:linear-gradient(#0a0a0acc,#0a0a0af2),#0a0a0a url("/hero-5.webp") center/cover fixed}
 .join-page #join::backdrop{background:#0000}
 .join-page #close-join{display:none}
+
+/* The title takes focus when a stage opens (for screen readers); it must not draw a box */
+#join-title:focus,#join-title:focus-visible{outline:none}

@@ -1874,3 +1874,11 @@ main#experience .workation>dialog{position:fixed;z-index:auto}
 #detail>form .close:hover{background:var(--accent);border-color:var(--accent);color:#1b0e04}
 /* phones turn a full page at a time: content is already in place when a page arrives, not fading in late */
 @media(max-width:899px),(pointer:coarse){.rise{opacity:1;translate:none;transition:none}}
+
+/* touch screens: the tap-feedback rule above must not replace the cards' own glide (they were jumping on phones) */
+@media(hover:none){
+  .destination-card.classic-card{transition:transform 1s cubic-bezier(.22,.8,.2,1),opacity .8s ease,box-shadow .8s ease,border-color .8s ease,scale .25s cubic-bezier(.2,.7,.1,1)}
+  .scenic-card:not(.scenic-wrap){transition:transform 1s cubic-bezier(.3,0,.15,1),border-color .25s,scale .25s cubic-bezier(.2,.7,.1,1)}
+  .community-card:not(.community-wrap){transition:transform .44s cubic-bezier(.23,.7,.2,1),opacity .35s ease,scale .25s cubic-bezier(.2,.7,.1,1)}
+}
+@media(hover:none) and (prefers-reduced-motion:reduce){.destination-card.classic-card,.scenic-card:not(.scenic-wrap),.community-card:not(.community-wrap){transition:none}}
