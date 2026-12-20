@@ -149,3 +149,116 @@
 /* The site logo in place of the text name */
 .jn img.jn-brand{display:block;align-self:flex-start;width:auto;height:3.4rem;margin:-.3rem 0 0 -.2rem;filter:drop-shadow(0 2px 10px #000a)}
 @media(max-height:800px){.jn img.jn-brand{height:3rem}}
+
+/* ── Summit look (matches the approved mockup): a glass card, icons on the trail, in the fields and on the travel choices ── */
+#join.join-dialog{--line:#ffffff38;--field:#0b090880;background:linear-gradient(180deg,#17110ed6,#0d0a09f2),#121212 url("/join-bg.webp") center/cover}
+#join .jn{background:none}
+#join .jn::before{content:none}
+.jn img.jn-brand{height:3.6rem;margin:-.4rem 0 0 -.3rem}
+.jn-progress,#join .jn-progress{margin-top:.5rem}
+#join .jn-progress span{font:400 .8rem/1 Arial,sans-serif;letter-spacing:.34em;color:#cfc8be}
+#join .jn-progress div{height:4.6rem;margin-top:1rem;padding-inline:1.25rem}
+#join .jn-progress div::before,#join .jn-progress div::after{left:0;top:1.34rem;height:1px;width:100%;background:linear-gradient(90deg,#ffffff59 85%,#fff0)}
+#join .jn-progress div::after{height:2px;top:calc(1.34rem - .5px);width:30%;background:linear-gradient(90deg,var(--accent) 55%,#ff8a3d00);transition:width .5s ease}
+#join[data-step="2"] .jn-progress div::after{width:62%}
+#join[data-step="3"] .jn-progress div::after{width:100%;background:linear-gradient(90deg,var(--accent) 88%,#ff8a3d00)}
+#join.join-dialog .jn-progress i:nth-child(n){width:2.7rem;height:2.7rem;border:1px solid #ffffff8c;background-color:#16110f;background-repeat:no-repeat;background-position:center;background-size:1.3rem;box-shadow:none}
+#join.join-dialog .jn-progress i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 19 9 7.5l3.2 5.5 2.300-3.500L21.500 19z'/%3E%3Cpath d='m7 11 2 1.500 2-1.500'/%3E%3C/svg%3E")}
+#join.join-dialog .jn-progress i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 7.5 9.5h2.500L6 15.500h5V21h2v-5.500h5L14 9.500h2.500z'/%3E%3C/svg%3E")}
+#join.join-dialog .jn-progress i:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4'/%3E%3C/svg%3E")}
+#join.join-dialog[data-step="1"] .jn-progress i:nth-child(1),#join.join-dialog[data-step="2"] .jn-progress i:nth-child(-n+2),#join.join-dialog[data-step="3"] .jn-progress i:nth-child(n){border-color:#ffb27a;background-color:var(--accent)}
+#join.join-dialog[data-step="1"] .jn-progress i:nth-child(1),#join.join-dialog[data-step="2"] .jn-progress i:nth-child(2),#join.join-dialog[data-step="3"] .jn-progress i:nth-child(3){box-shadow:0 0 0 5px #ff8a3d2e,0 0 1.6rem #ff8a3d99}
+#join .jn-progress i:nth-child(n)::after{top:3.4rem;left:50%;right:auto;translate:-50% 0;font:700 .74rem/1 Arial,sans-serif;letter-spacing:.09em;color:#f1ebe2}
+#join[data-step="1"] .jn-progress i:nth-child(1)::after,#join[data-step="2"] .jn-progress i:nth-child(2)::after,#join[data-step="3"] .jn-progress i:nth-child(3)::after{color:var(--accent)}
+#join #join-title{margin:.9rem 0 1.5rem;font-size:2.45rem;line-height:1.1}
+#join #join-title em{display:block;font-style:italic}
+#join #join-title::before{margin-bottom:.7rem;padding-bottom:.5rem;font-size:1.55rem;rotate:-1.5deg;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none' fill='none' stroke='%23ff8a3d' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2 5.5C30 2 70 1.5 118 4'/%3E%3C/svg%3E") no-repeat right bottom/46% .5rem}
+.jn label,.jn-travel legend{font-size:.98rem}
+#join .jn input:not([type=radio]):not([type=checkbox]),#join .jn select,#join .jn-phone{min-height:3.15rem;border-radius:.75rem;background-color:var(--field)}
+#join #guest-name,#join #guest-age,#join #guest-company,#join #guest-instagram,#join #guest-linkedin,#join #guest-facebook,#join .jn-phone{padding-left:3rem;background-repeat:no-repeat;background-position:1rem center;background-size:1.25rem}
+#join #guest-name{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M5 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1'/%3E%3C/svg%3E")}
+#join .jn-phone{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.6 3.5h2.6l1.4 4-1.9 1.4a11 11 0 0 0 6.4 6.4l1.4-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z'/%3E%3C/svg%3E")}
+#join #guest-age{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+#join #guest-company{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3.5' width='14' height='17' rx='1.5'/%3E%3Cpath d='M9 8h1M14 8h1M9 12h1M14 12h1M10 20.5v-4h4v4'/%3E%3C/svg%3E")}
+#join #guest-instagram,#join #guest-linkedin,#join #guest-facebook{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3.6'/%3E%3Cpath d='M15.6 8.4v5a2.4 2.4 0 0 0 4.8 0V12a8.4 8.4 0 1 0-3.3 6.7'/%3E%3C/svg%3E")}
+#join .jn-phone #guest-code{color:#d6d0c7}
+#join .jn-travel>div{grid-template-columns:1.12fr 1.2fr .9fr;gap:.85rem}
+#join .jn-travel label{min-height:3rem;border-radius:.75rem;font-size:.86rem;background:var(--field)}
+#join .jn-travel label span{display:inline-flex;align-items:center;gap:.55rem}
+#join .jn-travel label span::before{content:"";flex:none;width:1.2rem;height:1.2rem;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+#join .jn-travel label:nth-child(1){--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M5 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1'/%3E%3C/svg%3E")}
+#join .jn-travel label:nth-child(2){--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7.5' r='2.8'/%3E%3Cpath d='M6.8 18.5v-1.6a4.2 4.2 0 0 1 4.2-4.2h2a4.2 4.2 0 0 1 4.2 4.2v1.6'/%3E%3Ccircle cx='4.8' cy='10' r='1.9'/%3E%3Ccircle cx='19.2' cy='10' r='1.9'/%3E%3Cpath d='M1.5 17.5v-.8a3 3 0 0 1 3-3M22.5 17.5v-.8a3 3 0 0 0-3-3'/%3E%3C/svg%3E")}
+#join .jn-travel label:nth-child(3){--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='9' r='2.6'/%3E%3Ccircle cx='16' cy='9' r='2.6'/%3E%3Cpath d='M3 19v-.8a4.2 4.2 0 0 1 4.2-4.2h1.600M21 19v-.8a4.200 4.200 0 0 0-4.200-4.200h-1.600M12 20l-2.200-2.200a1.550 1.550 0 0 1 2.200-2.200 1.550 1.550 0 0 1 2.200 2.200z'/%3E%3C/svg%3E")}
+#join .jn-actions{padding-top:1.2rem}
+#join .jn-btn{min-height:3.6rem;font-size:1.12rem}
+#join .jn-btn--go{border:0;background:linear-gradient(180deg,#ffa257,#f57c1f);box-shadow:0 .6rem 1.6rem #f57c1f40,inset 0 1px 0 #ffffff59;color:#160b03}
+#join .jn-btn--go:hover{background:linear-gradient(180deg,#ffb06e,#ff8a3d)}
+@media(max-width:400px){#join .jn-travel>div{gap:.45rem}#join .jn-travel label{font-size:.76rem}#join .jn-travel label span{gap:.3rem}#join .jn-travel label span::before{width:1rem;height:1rem}#join #join-title{font-size:2.1rem}}
+@media(min-width:640px){#join.join-dialog{width:38rem;height:min(56rem,96%);border-color:#ffffff38;border-radius:1.75rem}.jn{padding:2rem 2.4rem}}
+
+/* ── The form's own page (join.gooffduty.in): heading on the left, the form as a glass card on the right ── */
+.join-page{margin:0;min-height:100vh;background:none;color:#f7f1e8;font-family:Arial,sans-serif}
+.join-page::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0807e0 0,#0a080799 34%,#0a08072e 62%,#0a080770),linear-gradient(180deg,#0a0807b8 0,#0a080700 24%,#0a080700 58%,#0a0807d9),#0a0a0a url("/join-bg.webp") center/cover}
+.jp-top{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.3rem clamp(1.2rem,5.2vw,5.4rem) .6rem}
+.jp-logo img{display:block;width:auto;height:3.6rem}
+.jp-top nav{display:flex;gap:clamp(1.5rem,2.8vw,2.9rem)}
+.jp-top nav a{color:#fff;font-size:1rem;text-decoration:none;transition:color .2s}
+.jp-top nav a:hover{color:var(--accent)}
+.join-page main{background:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38rem);gap:clamp(2rem,5vw,5rem);align-items:start;padding:.6rem clamp(1.2rem,5.2vw,5.4rem) 2.5rem}
+.jp-hero{padding-top:clamp(1.5rem,7vh,4.4rem)}
+.jp-eyebrow{display:flex;align-items:center;gap:1.2rem;margin:0;font-size:.9rem;letter-spacing:.42em;text-transform:uppercase;color:#e6dfd5}
+.jp-eyebrow i{font-style:normal;letter-spacing:0;color:#bdb6ac}
+.jp-eyebrow::after{content:"";flex:1;max-width:16rem;height:1px;background:linear-gradient(90deg,#ffffff66,#fff0)}
+.jp-hero h1{margin:1.2rem 0 0;font:400 clamp(2.6rem,5.5vw,5.1rem)/1.04 Georgia,Gelasio,serif;letter-spacing:-.03em;color:#fff3e2}
+.jp-hero h1 em{display:block;color:var(--accent)}
+.jp-lede{max-width:26rem;margin:1.7rem 0 0;font-size:1.18rem;line-height:1.55;color:#ece5db}
+.join-page #join.join-dialog{position:relative;inset:auto;display:block;width:auto;height:auto;margin:0;overflow:visible;border:1px solid #ffffff3d;border-radius:1.75rem;background:#16110e80;-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%);box-shadow:0 2rem 5rem #0009,inset 0 1px 0 #ffffff1f}
+.join-page .jn{min-height:0;padding:1.9rem 2.4rem 2.3rem}
+.join-page #close-join{display:none}
+@media(max-width:959px){
+  .jp-top nav{display:none}
+  .jp-logo img{height:3rem}
+  .join-page main{grid-template-columns:minmax(0,1fr);gap:1.6rem;padding-inline:1rem}
+  .join-page main>.jp-hero{padding-top:.8rem}
+  .jp-eyebrow{font-size:.72rem;letter-spacing:.32em;gap:.7rem}
+  .jp-hero h1{font-size:clamp(2.2rem,9.5vw,3.4rem)}
+  .jp-lede{margin-top:1rem;font-size:1rem}
+      .join-page #join.join-dialog{max-width:38rem;justify-self:center;width:100%}
+  .join-page .jn{padding:1.4rem 1.2rem 1.6rem}
+  .join-page::before{background:linear-gradient(180deg,#0a0807c7 0,#0a08078c 30%,#0a0807e6 75%),#0a0a0a url("/join-bg.webp") 62% top/auto 100vh no-repeat}
+}
+#join .jn .jn-phone input:not([type=radio]):not([type=checkbox]){background-color:#0000;min-height:3rem}
+@media(min-width:960px){.join-page #join #join-title{margin:.7rem 0 1.15rem}.join-page #join .jn input:not([type=radio]):not([type=checkbox]),.join-page #join .jn select,.join-page #join .jn-phone{margin-bottom:.95rem}.join-page #join .jn .jn-phone input:not([type=radio]):not([type=checkbox]){margin:0}.join-page .jn{padding:1.6rem 2.4rem 1.8rem}.join-page #join .jn-progress div{height:4.3rem}}
+@media(max-width:480px){#join .jn-travel>div{grid-template-columns:1fr 1.15fr 1fr;gap:.5rem}#join .jn-travel label{min-height:3.9rem;font-size:.78rem;white-space:nowrap}#join .jn-travel label span{flex-direction:column;gap:.3rem}#join .jn-travel label span::before{width:1.2rem;height:1.2rem}}
+#join .jn-travel label:has(:checked){border-color:var(--accent);background:var(--accent);color:#1b0e04}
+
+/* ── The hiker-at-sunset photo, a lighter glass card, softer fields ── */
+.join-page::before{background:linear-gradient(90deg,#0a0807b3 0,#0a080766 30%,#0a080700 58%,#0a080733),linear-gradient(180deg,#0a080799 0,#0a080700 20%,#0a080700 70%,#0a080799),#0a0a0a url("/join-bg.webp") center/cover}
+.join-page #join.join-dialog{background:linear-gradient(160deg,#2a1d1640,#0f0b0a66 55%,#0f0b0a80);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);border-color:#ffffff47;box-shadow:0 2.2rem 5.5rem #000000a6,inset 0 1px 0 #ffffff33,inset 0 0 0 1px #ffffff0a}
+#join.join-dialog{--line:#ffffff33;--field:#0c0a0973}
+#join .jn input:not([type=radio]):not([type=checkbox]),#join .jn select,#join .jn-phone,#join .jn-travel label,#join .jn-pick{box-shadow:inset 0 1px 0 #ffffff0f;transition:border-color .2s,box-shadow .2s,background-color .2s}
+#join .jn input:not([type=radio]):not([type=checkbox]):hover,#join .jn select:hover,#join .jn-phone:hover,#join .jn-travel label:hover{border-color:#ffffff73}
+#join .jn input:not([type=radio]):not([type=checkbox]):focus,#join .jn select:focus,#join .jn-phone:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #ff8a3d33,inset 0 1px 0 #ffffff0f}
+#join .jn .jn-phone input:not([type=radio]):not([type=checkbox]),#join .jn .jn-phone input:not([type=radio]):not([type=checkbox]):focus{box-shadow:none}
+#join .jn-pick{background:var(--field)}
+#join .jn-btn--go{transition:translate .2s,box-shadow .2s,background .2s}
+#join .jn-btn--go:hover{translate:0 -1px;box-shadow:0 .9rem 2rem #f57c1f66,inset 0 1px 0 #ffffff59}
+.jp-hero h1,.jp-lede,.jp-eyebrow{text-shadow:0 2px 1.2rem #0009}
+@media(max-width:959px){.join-page::before{background:linear-gradient(180deg,#0a0807a6 0,#0a080766 28%,#0a0807cc 70%),#0a0a0a url("/join-bg.webp") 52% top/auto 100vh no-repeat}}
+
+/* ── Bigger type so the page feels full ── */
+@media(min-width:960px){
+  .jp-top nav a{font-size:1.12rem;font-weight:700;letter-spacing:.01em}
+  .jp-logo img{height:4.2rem}
+  .jp-hero{padding-top:clamp(1.5rem,6vh,4rem)}
+  .jp-eyebrow{font-size:1.05rem;font-weight:700;letter-spacing:.46em}
+  .jp-eyebrow::after{max-width:none}
+  .jp-hero h1{margin-top:1.4rem;font-size:clamp(3.4rem,7.4vw,7.6rem);line-height:.98;letter-spacing:-.035em}
+  .jp-hero h1 em{margin-top:.08em}
+  .jp-lede{max-width:34rem;margin-top:2rem;font-size:clamp(1.25rem,1.55vw,1.6rem);line-height:1.5}
+}
+@media(max-width:959px){
+  .jp-eyebrow{font-size:.8rem;font-weight:700}
+  .jp-hero h1{font-size:clamp(2.7rem,12vw,4rem);line-height:1}
+  .jp-lede{font-size:1.1rem}
+}
