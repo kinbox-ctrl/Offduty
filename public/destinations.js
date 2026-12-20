@@ -34,6 +34,8 @@ document.querySelectorAll('.destination-deck:not(.classic-deck)').forEach(deck =
 
   function renderScenic(animate) {
     const activeCard = scenicCards[current];
+    // the next few thumbnails load ahead, so they are never blank when they slide in
+    for (let step = 0; step < 5; step++) { const ahead = scenicCards[(current + step) % scenicCards.length].querySelector('img'); if (ahead) ahead.loading = 'eager'; }
     const image = activeCard.querySelector('img');
     const cardBounds = activeCard.getBoundingClientRect();
     const bounds = backdrop.getBoundingClientRect();

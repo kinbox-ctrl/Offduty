@@ -461,3 +461,26 @@
     });
   }
 }
+
+/* The phone's Back button (and Instagram's in-app browser) closes an open pop-up instead of leaving the site */
+{
+  const openOnes = () => [...document.querySelectorAll('dialog[open]')];
+  new MutationObserver((changes) => {
+    if (!changes.some((c) => c.target.open)) return;
+    // one history step per stack of pop-ups; reuse a leftover step from a pop-up closed by its own button
+    if (history.state?.odPopup) history.replaceState({ odPopup: true }, '');
+    else history.pushState({ odPopup: true }, '');
+  }).observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
+  let fromBack = false;
+  addEventListener('popstate', () => {
+    const top = openOnes().pop();
+    if (!top) return;
+    fromBack = true; top.close(); fromBack = false;
+    if (openOnes().length) history.pushState({ odPopup: true }, '');   // a pop-up underneath keeps its own step
+  });
+  // closed by its own button: use up the step, so the next Back is not a dead press
+  document.addEventListener('close', (e) => {
+    if (fromBack || !(e.target instanceof HTMLDialogElement) || openOnes().length || !history.state?.odPopup) return;
+    history.back();
+  }, true);
+}

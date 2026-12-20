@@ -1860,3 +1860,13 @@ body:has(.workation-detail[open]){overflow:hidden}
 
 /* slide-only everywhere: the longer "Slide to go off duty" label */
 .opening .opening-orbit .enter{letter-spacing:.14em}
+
+/* ---- Pop-ups on phones ---- */
+/* the Workations pop-up stays pinned to the screen (the section's phone layout rule must not un-pin it) */
+main#experience .workation>dialog{position:fixed;z-index:auto}
+/* experience pop-up: a Back button that stays in view above the photo */
+#detail>form{position:sticky;top:0;right:auto;z-index:5;height:0;margin:0;padding:0}
+#detail>form .close{position:relative;top:.8rem;left:.8rem;width:auto;height:2.5rem;padding:0 1rem 0 .85rem;display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;border:1px solid #ffffff59;background:#0e0e0ee6;color:#fff8ea;font:700 .8rem/1 Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+#detail>form .close:hover{background:var(--accent);border-color:var(--accent);color:#1b0e04}
+/* phones turn a full page at a time: content is already in place when a page arrives, not fading in late */
+@media(max-width:899px),(pointer:coarse){.rise{opacity:1;translate:none;transition:none}}
