@@ -1,0 +1,21 @@
+{
+  // The join form on its own address. Same Worker code, sign-up store and mail as the main site.
+  // Deploy: npm run deploy:join
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "offduty-join",
+  "account_id": "7643492cc224f3df90740d2c4fc409ba",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./join-site",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [{ "binding": "SIGNUPS", "id": "b69ca3b68de24823a2c864ac1e81ec19" }],
+  "send_email": [{ "name": "EMAIL", "destination_address": "contact@gooffduty.in", "allowed_sender_addresses": ["offduty@confidous.co.in"] }],
+  "vars": { "MAIL_TO": "contact@gooffduty.in", "MAIL_FROM": "offduty@confidous.co.in" },
+  "workers_dev": true,
+  "routes": [{ "pattern": "join.gooffduty.in", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

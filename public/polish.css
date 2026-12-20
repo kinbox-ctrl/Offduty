@@ -1807,11 +1807,15 @@ body:has(.workation-detail[open]){overflow:hidden}
   .opening .opening-orbit .enter:not(.is-on):not(.is-sliding) .sw-thumb,.opening .opening-orbit .enter:not(.is-on):not(.is-sliding):hover .sw-thumb{left:.38rem;animation:none}
 }
 
-/* Phones, Getaway cards: the caption shows for a moment, then fades so the video is clear */
+/* Phones, Getaway cards: the caption shows in full for a moment, then tucks into a small title tag in the corner so the video is clear */
 @media(max-width:760px) and (prefers-reduced-motion:no-preference){
-  main#experience .getaway .classic-card[data-position="front"]>div{animation:cap-away .6s 1.8s ease forwards}
+  main#experience .getaway .classic-card[data-position="front"]>div{max-width:100%;animation:cap-tuck .7s 1.8s cubic-bezier(.3,.7,.2,1) forwards}
+  main#experience .getaway .classic-card[data-position="front"]>div h3{animation:cap-title .7s 1.8s cubic-bezier(.3,.7,.2,1) forwards}
+  main#experience .getaway .classic-card[data-position="front"]>div p{max-height:4.5rem;overflow:hidden;animation:cap-line .5s 1.8s ease forwards}
   main#experience .getaway .classic-card[data-position="front"]::after{animation:cap-shade .6s 1.8s ease forwards}
-  @keyframes cap-away{to{opacity:0;transform:translateY(.6rem)}}
+  @keyframes cap-tuck{to{max-width:78%;padding:.42rem .75rem .46rem;border-radius:.5rem}}
+  @keyframes cap-title{to{font-size:.98rem}}
+  @keyframes cap-line{to{max-height:0;margin:0;opacity:0}}
   @keyframes cap-shade{to{opacity:.25}}
 }
 

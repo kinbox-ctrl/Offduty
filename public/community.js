@@ -16,7 +16,7 @@ const joinProgress = document.querySelector('#join-progress');
 const joinCount = document.querySelector('#join-count');
 // fixed markup only (no user input)
 const joinTitles = ['Join the <i>OFF DUTY</i> <em>Community</em>', 'Tell us about <em>yourself</em>', 'Your <em>preferences</em>'];
-const joinButtons = ['→', 'Next', 'Join the community'];
+const joinButtons = ['Begin the journey', 'Onward', 'Join the community'];
 let joinTrigger;
 let joinStep = 1;
 
@@ -29,7 +29,7 @@ function showJoinStep(step) {
   joinProgress.hidden = joinSubmit.hidden = false;
   joinDone.hidden = joinSubtitle.hidden = true;
   joinBack.hidden = step === 1;
-  joinCount.textContent = `Step ${step}/3`;
+  joinCount.textContent = `Stage ${step} of 3`;
   joinTitle.innerHTML = joinTitles[step - 1];
   joinSubmit.textContent = joinButtons[step - 1];
   joinSubmit.setAttribute('aria-label', step === 1 ? 'Next' : joinButtons[step - 1]);
@@ -187,6 +187,7 @@ joinForm.addEventListener('submit', async (event) => {
     showPicks();
     joinSteps[2].hidden = joinSteps[2].disabled = true;
     joinProgress.hidden = joinSubmit.hidden = joinBack.hidden = true;
+    joinDialog.dataset.step = 'done';
     joinTitle.innerHTML = 'You’re on <em>the list</em>';
     joinSubtitle.textContent = 'Thanks for joining the OFF DUTY community.';
     joinSubtitle.hidden = joinDone.hidden = false;

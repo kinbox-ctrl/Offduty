@@ -8,7 +8,8 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "cf:dev": "wrangler dev",
-    "cf:deploy": "wrangler deploy"
+    "cf:deploy": "wrangler deploy",
+    "deploy:join": "node scripts/build-join.mjs && wrangler deploy -c wrangler.join.jsonc"
   },
   "engines": {
     "node": ">=18"
