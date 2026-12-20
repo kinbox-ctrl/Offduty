@@ -1,6 +1,6 @@
 .about-page{
   --about-gutter:clamp(1.25rem,7vw,7rem);
-  --about-serif:"Cormorant Garamond",Georgia,serif;
+  --about-serif:"Cormorant Garamond",Georgia,Gelasio,serif;
   color:#fff0e4;background:#10100f;
 }
 .about-top{

@@ -5,7 +5,7 @@
 
 :root{--gutter:clamp(1.25rem,6vw,6rem);--page:1500px;--edge:max(var(--gutter),calc((100% - var(--page))/2 + var(--gutter)))}
 .about-page,.partner-page{
-  --about-serif:Georgia,serif;
+  --about-serif:Georgia,Gelasio,serif;
   --glass:linear-gradient(180deg,#ffffff0f,#ffffff05),#14141499;
   --line:#ffffff1f;
   color:var(--paper);
@@ -17,7 +17,7 @@
   font-family:Arial,sans-serif;
 }
 .about-page em,.partner-page em{color:var(--accent);font-style:italic;font-weight:400}
-.about-page :is(h1,h2),.partner-page :is(h1,h2){font-family:Georgia,serif;font-weight:400;letter-spacing:-.05em;text-wrap:balance}
+.about-page :is(h1,h2),.partner-page :is(h1,h2){font-family:Georgia,Gelasio,serif;font-weight:400;letter-spacing:-.05em;text-wrap:balance}
 .about-page .eyebrow,.partner-page .eyebrow{color:var(--accent);letter-spacing:.21em;font-size:.8rem;font-weight:700;margin:0 0 1.1rem}
 .about-page p:not(.eyebrow),.partner-page p:not(.eyebrow){color:#e3d9c8}
 .about-width,.partner-width{max-width:none;padding-inline:var(--edge)}
@@ -49,7 +49,7 @@
 .page-note{position:absolute;z-index:3;width:12rem;padding:1.4rem 1.05rem 1.05rem;font:500 1.3rem/1.2 "Caveat","Segoe Print","Bradley Hand",cursive;color:#2a1c0f;background:linear-gradient(175deg,#ffc08f,#ff9d57);border-radius:.15rem .15rem .9rem .15rem;box-shadow:0 1.1rem 1.8rem #000a;rotate:var(--r,4deg)}
 .page-note b{display:block;font-size:1.5rem;margin-bottom:.15rem}
 .page-sticker{position:absolute;z-index:3;display:grid;place-items:center;width:5.8rem;aspect-ratio:1;border-radius:50%;text-align:center;rotate:var(--r,-12deg);background:radial-gradient(circle at 35% 30%,#ffb37a,#ff7a1f);color:#1b0e04;font:800 .6rem/1.15 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 .8rem 1.4rem #0009,inset 0 0 0 .22rem #ff8a3d,inset 0 0 0 .3rem #1b0e0440;outline:1.5px dashed #ffb98499;outline-offset:.3rem;animation:page-float 7s ease-in-out infinite}
-.page-sticker b{display:block;font:400 1.35rem/1 Georgia,serif;letter-spacing:-.02em;text-transform:none}
+.page-sticker b{display:block;font:400 1.35rem/1 Georgia,Gelasio,serif;letter-spacing:-.02em;text-transform:none}
 @keyframes page-float{50%{translate:0 -8px}}
 
 /* ---------- footer: ridge line, wordmark, tagline ---------- */
@@ -73,7 +73,7 @@
 .about-belief{position:relative}
 .about-belief h2{font-size:clamp(2.6rem,5.2vw,5rem);line-height:.98}
 .about-belief-lines p{font-size:clamp(1rem,1.3vw,1.15rem)}
-.about-belief-lines p:nth-child(2){font-family:Georgia,serif;font-style:italic;font-size:clamp(1.35rem,2vw,1.75rem);color:var(--paper)!important;letter-spacing:-.02em}
+.about-belief-lines p:nth-child(2){font-family:Georgia,Gelasio,serif;font-style:italic;font-size:clamp(1.35rem,2vw,1.75rem);color:var(--paper)!important;letter-spacing:-.02em}
 .about-belief-photo{overflow:visible;border-radius:.2rem;aspect-ratio:auto;max-height:none;justify-self:center;width:min(100%,32rem);clip-path:none!important}
 .about-belief-photo img{aspect-ratio:4/5;height:auto}
 .about-belief .page-sticker{right:calc(var(--edge) - 1rem);top:clamp(3rem,8vw,7rem)}
@@ -84,13 +84,13 @@
 .about-panel:hover{border-color:#fa944f;box-shadow:0 0 1.8rem #f8711633}
 .about-panel::after{background:linear-gradient(0deg,#0b0807f0,#0b080700 70%)}
 .about-panel div{inset:auto .9rem .9rem;padding:1rem 1.15rem 1.05rem;border-radius:.8rem;background:linear-gradient(180deg,#0c0c0c66,#0808089e);-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);border:1px solid #ffffff1c}
-.about-panel h3{font:400 clamp(1.7rem,2.6vw,2.4rem)/1 Georgia,serif;letter-spacing:-.04em;text-transform:none;color:var(--paper)}
+.about-panel h3{font:400 clamp(1.7rem,2.6vw,2.4rem)/1 Georgia,Gelasio,serif;letter-spacing:-.04em;text-transform:none;color:var(--paper)}
 .about-panel p{margin:.4rem 0 0;font-size:.95rem}
 
 .about-journey{background:radial-gradient(65% 60% at 50% 40%,#1c1612 0,transparent 75%)}
 .about-journey-frames button{border-radius:1rem;border:1px solid var(--line);cursor:pointer;transition:border-color .4s,box-shadow .4s}
 .about-journey-frames button[aria-pressed="true"]{border-color:#fa944f;box-shadow:0 0 1.8rem #f8711633}
-.about-journey-frames span{padding:.9rem 1rem;font:400 clamp(1.1rem,1.5vw,1.35rem)/1.1 Georgia,serif;letter-spacing:-.02em}
+.about-journey-frames span{padding:.9rem 1rem;font:400 clamp(1.1rem,1.5vw,1.35rem)/1.1 Georgia,Gelasio,serif;letter-spacing:-.02em}
 .about-journey-frames li:has([aria-pressed="true"])::before{background:var(--accent);box-shadow:0 0 .6rem var(--accent)}
 
 .about-vision-feature::after,.about-community-feature::after{background:linear-gradient(0deg,#0e0e0ef7 0%,#0e0e0e99 44%,#0e0e0e1a 100%)}
@@ -140,9 +140,9 @@
 
 .partner-types{gap:1rem;padding-bottom:clamp(3rem,7vw,5.5rem);counter-reset:ptype}
 .partner-types a{counter-increment:ptype;display:flex;flex-direction:column;min-height:13rem;padding:1.35rem 1.35rem 1.4rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 #ffffff1f;transition:border-color .35s,box-shadow .35s,transform .35s cubic-bezier(.2,.7,.1,1)}
-.partner-types a::before{content:"0" counter(ptype);font:400 2.4rem/1 Georgia,serif;letter-spacing:-.04em;color:#ff8a3d;opacity:.85;margin-bottom:auto;padding-bottom:1.4rem}
+.partner-types a::before{content:"0" counter(ptype);font:400 2.4rem/1 Georgia,Gelasio,serif;letter-spacing:-.04em;color:#ff8a3d;opacity:.85;margin-bottom:auto;padding-bottom:1.4rem}
 .partner-types a:hover{color:var(--paper);border-color:#fa944f;box-shadow:0 0 1.8rem #f8711633}
-.partner-types h2{font:400 clamp(1.35rem,1.8vw,1.65rem)/1.05 Georgia,serif;letter-spacing:-.03em;text-transform:none;margin:0}
+.partner-types h2{font:400 clamp(1.35rem,1.8vw,1.65rem)/1.05 Georgia,Gelasio,serif;letter-spacing:-.03em;text-transform:none;margin:0}
 .partner-types p{margin:.55rem 0 0;font-size:.92rem;line-height:1.5}
 .partner-types span{top:1.2rem;right:1.2rem;display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid #ff8a3d80;color:var(--accent);transition:background .3s,color .3s}
 .partner-types a:hover span{background:var(--accent);color:#1b0e04}
