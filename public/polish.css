@@ -1882,3 +1882,7 @@ main#experience .workation>dialog{position:fixed;z-index:auto}
   .community-card:not(.community-wrap){transition:transform .44s cubic-bezier(.23,.7,.2,1),opacity .35s ease,scale .25s cubic-bezier(.2,.7,.1,1)}
 }
 @media(hover:none) and (prefers-reduced-motion:reduce){.destination-card.classic-card,.scenic-card:not(.scenic-wrap),.community-card:not(.community-wrap){transition:none}}
+
+/* Intro tagline in brush lettering (the heading keeps the site serif) */
+.opening .intro-copy .tagline,.opening .intro-copy .tagline em{font-family:"Kaushan Script","Segoe Script",cursive;font-style:normal;font-weight:400;letter-spacing:0}
+.opening .intro-copy .tagline{line-height:1.3}
