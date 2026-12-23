@@ -80,8 +80,15 @@ for (const sheet of joinForm.querySelectorAll('.jn-sheet')) {
 joinSteps[2].addEventListener('change', showPicks);
 otherDestination.addEventListener('input', showPicks);
 
+// The form lives on its own address. Join buttons on the main site go there, carrying the destination the button was about.
+const joinAddress = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '/join' : 'https://join.gooffduty.in/';
 function openJoin(event) {
   joinTrigger = event.currentTarget;
+  if (!document.body.classList.contains('join-page')) {
+    const wanted = joinTrigger.dataset.destination;
+    location.href = joinAddress + (wanted ? '?destination=' + encodeURIComponent(wanted) : '');
+    return;
+  }
   // answers are kept if the pop-up was closed by accident; they are cleared after a successful sign-up
   if (joinTrigger.dataset.destination) {
     joinForm.querySelector('[name="destination"][value="Other"]').checked = true;

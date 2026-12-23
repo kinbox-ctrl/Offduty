@@ -6,6 +6,11 @@ joinDialog.addEventListener('close', () => {
   if (joinDialog.dataset.step === 'done') { location.href = 'https://gooffduty.in/'; return; }
   joinDialog.show();
 });
+const wanted = new URLSearchParams(location.search).get('destination');
+if (wanted) {
+  joinForm.querySelector('[name="destination"][value="Other"]').checked = true;
+  otherDestination.value = wanted.slice(0, 60);
+}
 showPicks();
 joinDialog.show();
 showJoinStep(1);
