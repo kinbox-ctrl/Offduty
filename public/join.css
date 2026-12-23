@@ -262,3 +262,6 @@
   .jp-hero h1{font-size:clamp(2.7rem,12vw,4rem);line-height:1}
   .jp-lede{font-size:1.1rem}
 }
+
+/* The stand-alone form page must scroll: the "no scrolling behind the pop-up" rule is for the pop-up only */
+body.join-page,body.join-page:has(.join-dialog[open]){overflow:visible;overflow-x:clip}
