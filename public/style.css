@@ -1237,4 +1237,7 @@ dialog .option-card input[name]{position:absolute;left:50%;top:50%;width:1px;hei
 .join-dialog[data-step="1"] .progress-bars i:last-child,.join-dialog[data-step="2"] .progress-bars i:last-child:last-child{background:#ffffff26;box-shadow:none}
 .join-dialog[data-step="2"] .progress-bars i:nth-child(2),.join-dialog[data-step="3"] .progress-bars i{background:var(--accent);box-shadow:0 0 .8rem #ff8a3d99}
 @media(max-width:385px){.chip{padding:.5rem .8rem;font-size:.8rem}}
+/* the company logo in every footer */
+footer .footer-logo{display:block;flex:none;width:auto;height:3.8rem}
+@media(max-width:700px){footer .footer-logo{height:auto;width:min(58vw,15rem)}}
 @supports(height:1svh){:root{--svh:1svh}}
