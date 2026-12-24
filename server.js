@@ -121,6 +121,14 @@ app.post('/api/partnership', async (req, res) => {
   }
 });
 
+// Admin panel (/admin). On the live site the key is a Cloudflare secret; this stand-in key is for the local preview only.
+const ADMIN_KEY = process.env.ADMIN_KEY || 'local-preview';
+app.get('/api/admin/responses', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  if ((req.get('Authorization') || '').replace(/^Bearer /, '') !== ADMIN_KEY) return res.status(401).json({ ok: false, error: 'That key is not right.' });
+  res.json({ ok: true, entries: await loadList(req.query.type === 'partnership' ? PARTNERSHIPS : SIGNUPS), cursor: null });
+});
+
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
 app.use((_req, res) => res.status(404).sendFile(path.join(__dirname, 'public', 'index.html')));

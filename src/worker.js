@@ -119,6 +119,27 @@ async function partnership(request, env, ctx) {
   return json({ ok: true });
 }
 
+// Admin panel (/admin): hands out the saved forms, a page at a time, to whoever holds the ADMIN_KEY secret.
+// The key is set with "wrangler secret put ADMIN_KEY" and is never in the code or the repository.
+async function sameKey(given, real) {
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([given, real].map(v => crypto.subtle.digest('SHA-256', enc.encode(v))));
+  const x = new Uint8Array(a), y = new Uint8Array(b);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
+async function responses(request, env, url) {
+  if (!env.ADMIN_KEY) return json({ ok: false, error: 'The admin key has not been set up yet.' }, 503);
+  const given = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
+  if (!given || !(await sameKey(given, env.ADMIN_KEY))) return json({ ok: false, error: 'That key is not right.' }, 401);
+  const type = url.searchParams.get('type') === 'partnership' ? 'partnership' : 'signup';
+  // 400 a page keeps each request well inside the Worker's per-request storage limit
+  const page = await env.SIGNUPS.list({ prefix: `${type}:`, limit: 400, cursor: url.searchParams.get('cursor') || undefined });
+  const entries = (await Promise.all(page.keys.map(k => env.SIGNUPS.get(k.name, 'json')))).filter(Boolean);
+  return json({ ok: true, entries, cursor: page.list_complete ? null : page.cursor });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -129,6 +150,10 @@ export default {
     if (url.pathname === '/api/partnership') {
       if (request.method !== 'POST') return json({ ok: false }, 405);
       return partnership(request, env, ctx);
+    }
+    if (url.pathname === '/api/admin/responses') {
+      if (request.method !== 'GET') return json({ ok: false }, 405);
+      return responses(request, env, url);
     }
     if (url.pathname === '/api/health') return json({ ok: true });
     return env.ASSETS.fetch(request);
