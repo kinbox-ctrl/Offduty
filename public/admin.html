@@ -43,6 +43,15 @@ td.long{white-space:normal;min-width:16rem}
 th{position:sticky;top:0;background:#161616;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 tr:last-child td{border-bottom:0}
 .empty{padding:2.5rem 1rem;text-align:center;color:var(--soft)}
+.more{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1rem;color:var(--soft);font-size:.9rem}
+dialog{border:1px solid var(--line);border-radius:.9rem;background:#121212;color:var(--paper);padding:1.5rem;width:min(26rem,calc(100vw - 2rem))}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{margin:0 0 .4rem;font-size:1.25rem}
+dialog p{margin:0 0 1rem;color:var(--soft);font-size:.9rem;line-height:1.5}
+dialog label{display:block;font-size:.85rem;color:var(--soft);margin-bottom:.4rem}
+dialog input{width:100%;padding:.8rem .9rem;border-radius:.6rem;border:1px solid var(--line);background:#1a1a1a;color:var(--paper);margin-bottom:.9rem}
+dialog .row{display:flex;gap:.6rem;justify-content:flex-end}
+dialog .note{margin:0 0 .9rem}
 </style>
 </head>
 <body>
@@ -50,8 +59,8 @@ tr:last-child td{border-bottom:0}
 <main>
   <form class="gate" id="gate">
     <h1>Form responses</h1>
-    <p class="lede">Enter the admin key to see and download everything sent through the website forms.</p>
-    <label for="key">Admin key</label>
+    <p class="lede">Enter the admin password to see and download everything sent through the website forms.</p>
+    <label for="key">Admin password</label>
     <input id="key" type="password" autocomplete="current-password" required>
     <button class="btn" id="open">Open</button>
     <p class="note" id="gate-note" role="alert"></p>
@@ -68,11 +77,26 @@ tr:last-child td{border-bottom:0}
       <input id="search" type="search" placeholder="Search name, phone, destination…" aria-label="Search responses">
       <button class="btn" id="download">Download spreadsheet</button>
       <button class="btn quiet" id="refresh">Refresh</button>
+      <button class="btn quiet" id="change">Change password</button>
       <button class="btn quiet" id="lock">Lock</button>
     </div>
     <div class="wrap"><table><thead id="head"></thead><tbody id="rows"></tbody></table><p class="empty" id="empty" hidden></p></div>
+    <div class="more"><span id="showing"></span><button class="btn quiet" id="more" hidden>Show 100 more</button></div>
     <p class="note" id="panel-note" role="status"></p>
   </section>
+
+  <dialog id="pw" aria-labelledby="pw-title">
+    <form id="pw-form">
+      <h2 id="pw-title">Change password</h2>
+      <p>At least 10 letters, numbers or symbols, with no spaces. The old password stops working straight away.</p>
+      <label for="pw-new">New password</label>
+      <input id="pw-new" type="password" autocomplete="new-password" minlength="10" maxlength="100" required>
+      <label for="pw-again">New password again</label>
+      <input id="pw-again" type="password" autocomplete="new-password" minlength="10" maxlength="100" required>
+      <p class="note" id="pw-note" role="alert"></p>
+      <div class="row"><button class="btn quiet" type="button" id="pw-cancel">Cancel</button><button class="btn" id="pw-save">Save password</button></div>
+    </form>
+  </dialog>
 </main>
 <script>
 const COLUMNS = {
@@ -83,9 +107,11 @@ const COLUMNS = {
 };
 const FILES = { signup: 'offduty-community-signups', partnership: 'offduty-partner-enquiries' };
 const $ = id => document.getElementById(id);
-const data = { signup: [], partnership: [] };
+// What is on screen for each list: the rows loaded so far, where the next page starts, and the counts
+const lists = { signup: { rows: [], cursor: null, total: 0, matching: 0 }, partnership: { rows: [], cursor: null, total: 0, matching: 0 } };
 let key = sessionStorage.getItem('offduty-admin') || '';
 let current = 'signup';
+const count = n => Number(n).toLocaleString('en-IN');
 
 // "2026-12-24 15:45" in India time, so the column sorts properly in a spreadsheet
 const india = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -97,41 +123,45 @@ function cell(entry, field) {
   return isNaN(when) ? String(value) : india.format(when).replace(',', '');
 }
 
-async function fetchAll(type) {
-  const all = [];
-  let cursor = '';
-  do {
-    const res = await fetch(`/api/admin/responses?type=${type}${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`, { headers: { Authorization: 'Bearer ' + key }, cache: 'no-store' });
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok || !body.ok) throw Object.assign(new Error(body.error || 'Could not load the responses. Please try again.'), { status: res.status });
-    all.push(...body.entries);
-    cursor = body.cursor;
-  } while (cursor);
-  return all.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))); // newest first
+async function ask(path, options = {}) {
+  let res;
+  try {
+    res = await fetch(path, { cache: 'no-store', ...options, headers: { Authorization: 'Bearer ' + key, ...options.headers } });
+  } catch {
+    // a password with letters a request cannot carry is simply a wrong one
+    throw Object.assign(new Error(/^[\x21-\x7e]*$/.test(key) ? 'Could not reach the site. Please check the connection.' : 'That password is not right.'), { status: /^[\x21-\x7e]*$/.test(key) ? 0 : 401 });
+  }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || !body.ok) throw Object.assign(new Error(body.error || 'Something went wrong. Please try again.'), { status: res.status });
+  return body;
 }
+const page = (type, q, cursor, limit) => ask(`/api/admin/responses?type=${type}&limit=${limit}${q ? '&q=' + encodeURIComponent(q) : ''}${cursor ? '&cursor=' + cursor : ''}`);
+const query = () => $('search').value.trim();
 
+// First page of a list (also brings the counts)
+async function first(type, q) {
+  const body = await page(type, q, 0, 100);
+  lists[type] = { rows: body.entries, cursor: body.cursor, total: body.total, matching: body.matching };
+}
 async function load() {
-  [data.signup, data.partnership] = await Promise.all([fetchAll('signup'), fetchAll('partnership')]);
-  $('count-signup').textContent = data.signup.length;
-  $('count-partnership').textContent = data.partnership.length;
+  const other = current === 'signup' ? 'partnership' : 'signup';
+  await Promise.all([first(current, query()), first(other, '')]);
   $('summary').textContent = `Loaded ${new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}. Newest first.`;
   draw();
 }
 
-function shown() {
-  const q = $('search').value.trim().toLowerCase();
-  if (!q) return data[current];
-  return data[current].filter(entry => COLUMNS[current].some(([field]) => cell(entry, field).toLowerCase().includes(q)));
-}
-
 function draw() {
-  const cols = COLUMNS[current], list = shown();
+  const cols = COLUMNS[current], list = lists[current], q = query();
+  $('count-signup').textContent = count(lists.signup.total);
+  $('count-partnership').textContent = count(lists.partnership.total);
   $('head').replaceChildren(row(cols.map(([, label]) => label), 'th'));
-  $('rows').replaceChildren(...list.map(entry => row(cols.map(([field]) => cell(entry, field)), 'td', cols)));
-  $('empty').hidden = list.length > 0;
-  $('empty').textContent = data[current].length ? 'Nothing matches that search.' : 'No responses yet.';
-  $('download').disabled = !data[current].length;
-  $('download').textContent = $('search').value.trim() && list.length !== data[current].length ? `Download these ${list.length}` : 'Download spreadsheet';
+  $('rows').replaceChildren(...list.rows.map(entry => row(cols.map(([field]) => cell(entry, field)), 'td', cols)));
+  $('empty').hidden = list.rows.length > 0;
+  $('empty').textContent = list.total ? 'Nothing matches that search.' : 'No responses yet.';
+  $('showing').textContent = list.rows.length ? `Showing ${count(list.rows.length)} of ${count(list.matching)}${q ? ' that match' : ''}` : '';
+  $('more').hidden = !list.cursor;
+  $('download').disabled = !list.matching;
+  $('download').textContent = q && list.matching ? `Download these ${count(list.matching)}` : 'Download spreadsheet';
   document.querySelectorAll('.tab').forEach(tab => tab.setAttribute('aria-selected', tab.dataset.type === current));
 }
 function row(values, tag, cols) {
@@ -145,51 +175,108 @@ function row(values, tag, cols) {
   return tr;
 }
 
-// A leading tab stops a spreadsheet treating "+91…" as a sum or "=…" as a formula
-const safe = text => /^[=+\-@]/.test(text) ? '\t' + text : text;
-const quote = text => '"' + safe(text).replace(/"/g, '""') + '"';
-function download() {
-  const cols = COLUMNS[current], list = shown();
-  if (!list.length) return;
-  const lines = [cols.map(([, label]) => quote(label)), ...list.map(entry => cols.map(([field]) => quote(cell(entry, field))))];
-  // The opening mark makes Excel read ₹ and other non-English letters correctly
-  const file = new Blob(['\ufeff' + lines.map(line => line.join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(file);
-  link.download = `${FILES[current]}-${india.format(new Date()).slice(0, 10)}.csv`;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+// Anything the panel does that talks to the site: shows progress and errors in one place, and locks on a wrong password
+let busy = false;
+async function run(note, work) {
+  if (busy) return;
+  busy = true;
+  try {
+    await work();
+    note.textContent = '';
+  } catch (err) {
+    const locked = [401, 429, 503].includes(err.status);
+    if (locked) lock();
+    (locked ? $('gate-note') : note).textContent = err.message;
+  } finally {
+    busy = false;
+  }
 }
 
 async function open(note) {
   note.textContent = 'Loading…';
-  try {
+  await run(note, async () => {
     await load();
     sessionStorage.setItem('offduty-admin', key);
     $('gate').hidden = true;
     $('panel').hidden = false;
-    note.textContent = '';
-  } catch (err) {
-    if (err.status === 401 || err.status === 503) lock();
-    (err.status === 401 || err.status === 503 ? $('gate-note') : note).textContent = err.message;
-  }
+  });
 }
 function lock() {
   key = '';
   sessionStorage.removeItem('offduty-admin');
-  data.signup = []; data.partnership = [];
+  lists.signup = { rows: [], cursor: null, total: 0, matching: 0 };
+  lists.partnership = { rows: [], cursor: null, total: 0, matching: 0 };
   $('rows').replaceChildren();
-  $('key').value = '';
+  $('key').value = $('search').value = '';
+  if ($('pw').open) $('pw').close();
   $('panel').hidden = true;
   $('gate').hidden = false;
 }
 
+const more = () => run($('panel-note'), async () => {
+  const list = lists[current];
+  const body = await page(current, query(), list.cursor, 100);
+  list.rows.push(...body.entries);
+  list.cursor = body.cursor;
+  draw();
+});
+const search = () => run($('panel-note'), async () => { await first(current, query()); draw(); });
+
+// A leading tab stops a spreadsheet treating "+91…" as a sum or "=…" as a formula
+const safe = text => /^[=+\-@]/.test(text) ? '\t' + text : text;
+const quote = text => '"' + safe(text).replace(/"/g, '""') + '"';
+// The spreadsheet is fetched 1,000 rows at a time, so it works the same for a hundred responses or a few lakh
+const download = () => run($('panel-note'), async () => {
+  const type = current, cols = COLUMNS[type], q = query(), want = lists[type].matching;
+  const parts = ['\ufeff' + cols.map(([, label]) => quote(label)).join(',') + '\r\n']; // the opening mark makes Excel read ₹ correctly
+  let cursor = 0, done = 0;
+  $('download').disabled = true;
+  try {
+    do {
+      const body = await page(type, q, cursor, 1000);
+      parts.push(body.entries.map(entry => cols.map(([field]) => quote(cell(entry, field))).join(',') + '\r\n').join(''));
+      done += body.entries.length;
+      cursor = body.cursor;
+      $('download').textContent = `Preparing ${count(done)} of ${count(Math.max(want, done))}…`;
+    } while (cursor);
+  } finally {
+    draw();
+  }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(parts, { type: 'text/csv;charset=utf-8' }));
+  link.download = `${FILES[type]}-${india.format(new Date()).slice(0, 10)}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+
+const savePassword = () => run($('pw-note'), async () => {
+  const fresh = $('pw-new').value;
+  if (fresh !== $('pw-again').value) throw new Error('The two passwords do not match.');
+  if (!/^[\x21-\x7e]{10,100}$/.test(fresh)) throw new Error('Use 10 to 100 letters, numbers or symbols, with no spaces.');
+  await ask('/api/admin/password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: fresh }) });
+  key = fresh;
+  sessionStorage.setItem('offduty-admin', key);
+  $('pw').close();
+  $('panel-note').textContent = 'Password changed. Use the new one from now on.';
+});
+
+let typing;
 $('gate').addEventListener('submit', event => { event.preventDefault(); key = $('key').value.trim(); open($('gate-note')); });
 $('refresh').addEventListener('click', () => open($('panel-note')));
 $('lock').addEventListener('click', lock);
 $('download').addEventListener('click', download);
-$('search').addEventListener('input', draw);
-document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => { current = tab.dataset.type; $('search').value = ''; draw(); }));
+$('more').addEventListener('click', more);
+$('search').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(search, 350); });
+$('change').addEventListener('click', () => { $('pw-form').reset(); $('pw-note').textContent = ''; $('pw').showModal(); });
+$('pw-cancel').addEventListener('click', () => $('pw').close());
+$('pw-form').addEventListener('submit', event => { event.preventDefault(); savePassword(); });
+document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+  if (current === tab.dataset.type) return;
+  current = tab.dataset.type;
+  $('search').value = '';
+  draw();
+  search(); // drops any search left on the list being opened
+}));
 if (key) open($('gate-note'));
 </script>
 </body>

@@ -12,6 +12,8 @@
   },
   // No id: wrangler creates the KV namespace automatically on first deploy.
   "kv_namespaces": [{ "binding": "SIGNUPS", "id": "b69ca3b68de24823a2c864ac1e81ec19" }],
+  // Every form is saved in this database; the admin page (/admin) reads from it. Tables are in schema.sql.
+  "d1_databases": [{ "binding": "DB", "database_name": "offduty-responses", "database_id": "985c07bf-0ccf-4752-9c79-992a7e64d856" }],
   // Every saved form is also emailed to MAIL_TO (must be a verified destination address in this account).
   "send_email": [{ "name": "EMAIL", "destination_address": "contact@gooffduty.in", "allowed_sender_addresses": ["offduty@confidous.co.in"] }],
   "vars": { "MAIL_TO": "contact@gooffduty.in", "MAIL_FROM": "offduty@confidous.co.in" },

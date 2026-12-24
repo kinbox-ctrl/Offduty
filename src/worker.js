@@ -1,6 +1,6 @@
 // Cloudflare Worker: serves /public as static assets and handles the sign-up API.
-// Sign-ups are stored in the SIGNUPS KV namespace (key: signup:<time>:<id>);
-// partner enquiries go in the same namespace (key: partnership:<time>:<id>).
+// Sign-ups and partner enquiries are stored in the DB database (tables signups and partnerships, see schema.sql).
+// The SIGNUPS KV namespace is the old store: its entries were copied across and it is no longer written to.
 const COMMUNITIES = ['Founders & Entrepreneurs', 'Corporate Professionals', 'Content Creators & Influencers', 'Artists & Creatives', 'Doctors & Healthcare Professionals', 'Women Travellers', 'Students', 'Freelancers & Digital Nomads', 'Tech Professionals', 'Fitness & Wellness Enthusiasts', 'Photographers & Filmmakers', 'Others'];
 const TRAVELLING = ['Solo Traveller', 'Group Traveller', 'Couple'];
 const GENDERS = ['Female', 'Male', 'Non-binary', 'Prefer not to say'];
@@ -95,7 +95,7 @@ async function community(request, env, ctx) {
   const { entry, error } = readSignup(body);
   if (error) return json({ ok: false, error }, 400);
   try {
-    await env.SIGNUPS.put(`signup:${entry.createdAt}:${crypto.randomUUID()}`, JSON.stringify(entry));
+    await save(env, 'signup', entry);
   } catch (err) {
     console.error(err);
     return json({ ok: false, error: 'Unable to save your signup. Please try again.' }, 500);
@@ -110,7 +110,7 @@ async function partnership(request, env, ctx) {
   const { entry, error } = readPartnership(body);
   if (error) return json({ ok: false, error }, 400);
   try {
-    await env.SIGNUPS.put(`partnership:${entry.createdAt}:${crypto.randomUUID()}`, JSON.stringify(entry));
+    await save(env, 'partnership', entry);
   } catch (err) {
     console.error(err);
     return json({ ok: false, error: 'Unable to send your enquiry. Please try again.' }, 500);
@@ -119,25 +119,84 @@ async function partnership(request, env, ctx) {
   return json({ ok: true });
 }
 
-// Admin panel (/admin): hands out the saved forms, a page at a time, to whoever holds the ADMIN_KEY secret.
-// The key is set with "wrangler secret put ADMIN_KEY" and is never in the code or the repository.
-async function sameKey(given, real) {
-  const enc = new TextEncoder();
-  const [a, b] = await Promise.all([given, real].map(v => crypto.subtle.digest('SHA-256', enc.encode(v))));
-  const x = new Uint8Array(a), y = new Uint8Array(b);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+// Where each form is kept (database tables are in schema.sql) and the columns saved for it.
+const TABLES = { signup: 'signups', partnership: 'partnerships' };
+const FIELDS = {
+  signup: ['createdAt', 'name', 'phone', 'age', 'gender', 'occupation', 'company', 'instagram', 'linkedin', 'facebook', 'community', 'travelling', 'destination', 'otherDestination', 'budget'],
+  partnership: ['createdAt', 'category', 'name', 'organisation', 'email', 'phone', 'message'],
+};
+function save(env, type, entry) {
+  const fields = FIELDS[type];
+  return env.DB.prepare(`INSERT INTO ${TABLES[type]} (${fields.join(',')}) VALUES (${fields.map(() => '?').join(',')})`).bind(...fields.map(f => entry[f] ?? null)).run();
+}
+
+// Admin panel (/admin). The password is the ADMIN_KEY secret until it is changed in the panel;
+// after that it is the one kept (salted and hashed) in the settings table, and ADMIN_KEY stops working.
+// Forgotten password: delete that row and ADMIN_KEY works again:
+//   npx wrangler d1 execute offduty-responses --remote --command "DELETE FROM settings WHERE name='password'"
+const sha = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, '0')).join('');
+function same(a, b) {
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < a.length && i < b.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
-async function responses(request, env, url) {
-  if (!env.ADMIN_KEY) return json({ ok: false, error: 'The admin key has not been set up yet.' }, 503);
+// Returns nothing when the request carries the right password, or the refusal to send back.
+async function refuse(request, env) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const since = Date.now() - 15 * 60 * 1000;
+  const [tries, stored] = await env.DB.batch([
+    env.DB.prepare('SELECT COUNT(*) AS n FROM attempts WHERE ip = ? AND at > ?').bind(ip, since),
+    env.DB.prepare("SELECT value FROM settings WHERE name = 'password'"),
+  ]);
+  if (tries.results[0].n >= 10) return json({ ok: false, error: 'Too many wrong tries. Please wait 15 minutes.' }, 429);
   const given = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
-  if (!given || !(await sameKey(given, env.ADMIN_KEY))) return json({ ok: false, error: 'That key is not right.' }, 401);
+  const saved = stored.results[0]?.value;
+  if (!saved && !env.ADMIN_KEY) return json({ ok: false, error: 'The admin password has not been set up yet.' }, 503);
+  if (given) {
+    const [salt, hash] = saved ? saved.split(':') : ['', await sha(env.ADMIN_KEY)];
+    if (same(await sha(salt + given), hash)) return;
+  }
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO attempts (ip, at) VALUES (?, ?)').bind(ip, Date.now()),
+    env.DB.prepare('DELETE FROM attempts WHERE at <= ?').bind(since),
+  ]);
+  return json({ ok: false, error: 'That password is not right.' }, 401);
+}
+
+// One page of saved forms, newest first. ?q= searches every column, ?cursor= continues after the last row seen,
+// ?limit= is 100 for the panel and up to 1000 for the spreadsheet download.
+async function responses(request, env, url) {
+  const refused = await refuse(request, env);
+  if (refused) return refused;
   const type = url.searchParams.get('type') === 'partnership' ? 'partnership' : 'signup';
-  // 400 a page keeps each request well inside the Worker's per-request storage limit
-  const page = await env.SIGNUPS.list({ prefix: `${type}:`, limit: 400, cursor: url.searchParams.get('cursor') || undefined });
-  const entries = (await Promise.all(page.keys.map(k => env.SIGNUPS.get(k.name, 'json')))).filter(Boolean);
-  return json({ ok: true, entries, cursor: page.list_complete ? null : page.cursor });
+  const table = TABLES[type];
+  const q = (url.searchParams.get('q') || '').trim().slice(0, 80);
+  const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit'), 10) || 100, 1), 1000);
+  const cursor = parseInt(url.searchParams.get('cursor'), 10) || 0;
+  const pattern = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
+  const match = `(${FIELDS[type].map(f => `${f} LIKE ?1 ESCAPE '\\'`).join(' OR ')})`;
+  const where = [q && match, cursor && `id < ?${q ? 2 : 1}`].filter(Boolean);
+  const args = [q && pattern, cursor].filter(Boolean);
+  const rows = env.DB.prepare(`SELECT id, ${FIELDS[type].join(', ')} FROM ${table}${where.length ? ` WHERE ${where.join(' AND ')}` : ''} ORDER BY id DESC LIMIT ${limit}`).bind(...args);
+  const total = env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table}`);
+  const matching = q ? env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE ${match}`).bind(pattern) : total;
+  // counts are only needed with the first page
+  const [found, all, some] = await env.DB.batch(cursor ? [rows] : [rows, total, matching]);
+  const entries = found.results;
+  return json({ ok: true, entries, cursor: entries.length === limit ? entries[entries.length - 1].id : null,
+    ...(all && { total: all.results[0].n, matching: some.results[0].n }) });
+}
+
+async function changePassword(request, env) {
+  const refused = await refuse(request, env);
+  if (refused) return refused;
+  let body;
+  try { body = await request.json(); } catch { body = {}; }
+  const password = String(body.password || '');
+  if (!/^[\x21-\x7e]{10,100}$/.test(password)) return json({ ok: false, error: 'Use 10 to 100 letters, numbers or symbols, with no spaces.' }, 400);
+  const salt = crypto.randomUUID();
+  await env.DB.prepare("INSERT INTO settings (name, value) VALUES ('password', ?) ON CONFLICT(name) DO UPDATE SET value = excluded.value").bind(`${salt}:${await sha(salt + password)}`).run();
+  return json({ ok: true });
 }
 
 export default {
@@ -153,7 +212,11 @@ export default {
     }
     if (url.pathname === '/api/admin/responses') {
       if (request.method !== 'GET') return json({ ok: false }, 405);
-      return responses(request, env, url);
+      return responses(request, env, url).catch(err => (console.error(err), json({ ok: false, error: 'Could not read the responses. Please try again.' }, 500)));
+    }
+    if (url.pathname === '/api/admin/password') {
+      if (request.method !== 'POST') return json({ ok: false }, 405);
+      return changePassword(request, env).catch(err => (console.error(err), json({ ok: false, error: 'Could not change the password. Please try again.' }, 500)));
     }
     if (url.pathname === '/api/health') return json({ ok: true });
     return env.ASSETS.fetch(request);

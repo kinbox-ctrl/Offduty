@@ -121,12 +121,30 @@ app.post('/api/partnership', async (req, res) => {
   }
 });
 
-// Admin panel (/admin). On the live site the key is a Cloudflare secret; this stand-in key is for the local preview only.
-const ADMIN_KEY = process.env.ADMIN_KEY || 'local-preview';
-app.get('/api/admin/responses', async (req, res) => {
+// Admin panel (/admin). The live site keeps forms in a Cloudflare database and checks a real password;
+// this is a stand-in for the local preview only, answering in the same shape from the JSON files.
+let adminKey = process.env.ADMIN_KEY || 'local-preview';
+const allowed = (req, res) => {
   res.set('Cache-Control', 'no-store');
-  if ((req.get('Authorization') || '').replace(/^Bearer /, '') !== ADMIN_KEY) return res.status(401).json({ ok: false, error: 'That key is not right.' });
-  res.json({ ok: true, entries: await loadList(req.query.type === 'partnership' ? PARTNERSHIPS : SIGNUPS), cursor: null });
+  if ((req.get('Authorization') || '').replace(/^Bearer /, '') === adminKey) return true;
+  res.status(401).json({ ok: false, error: 'That password is not right.' });
+};
+app.get('/api/admin/responses', async (req, res) => {
+  if (!allowed(req, res)) return;
+  const all = (await loadList(req.query.type === 'partnership' ? PARTNERSHIPS : SIGNUPS)).map((entry, i) => ({ id: i + 1, ...entry })).reverse();
+  const q = String(req.query.q || '').trim().toLowerCase();
+  const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 100, 1), 1000);
+  const cursor = parseInt(req.query.cursor, 10) || 0;
+  const matching = q ? all.filter(entry => Object.values(entry).some(v => String(v).toLowerCase().includes(q))) : all;
+  const entries = matching.filter(entry => !cursor || entry.id < cursor).slice(0, limit);
+  res.json({ ok: true, entries, cursor: entries.length === limit ? entries[entries.length - 1].id : null, ...(!cursor && { total: all.length, matching: matching.length }) });
+});
+app.post('/api/admin/password', (req, res) => {
+  if (!allowed(req, res)) return;
+  const password = String(req.body?.password || '');
+  if (!/^[\x21-\x7e]{10,100}$/.test(password)) return res.status(400).json({ ok: false, error: 'Use 10 to 100 letters, numbers or symbols, with no spaces.' });
+  adminKey = password; // forgotten again when the preview server restarts
+  res.json({ ok: true });
 });
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
